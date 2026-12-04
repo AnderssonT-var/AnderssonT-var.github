@@ -1,0 +1,108 @@
+{
+  "esquema": 1,
+  "version": 2026120401,
+  "actualizado": "2026-12-04",
+  "sbu": {
+    "2020": "400",
+    "2021": "400",
+    "2022": "425",
+    "2023": "450",
+    "2024": "460",
+    "2025": "470",
+    "2026": "482",
+    "2027": "500"
+  },
+  "iess": {
+    "personal": "9.45",
+    "patronal": "11.15",
+    "iece": "0.50",
+    "secap": "0.50",
+    "fondosReserva": "8.33"
+  },
+  "topeUtilidadesSbu": 24,
+  "impuestoRenta": {
+    "2025": {
+      "resolucion": "NAC-DGERCGC24-00000041",
+      "provisional": false,
+      "tramos": [
+        { "desde": "0", "hasta": "12081", "impuestoBase": "0", "porcentaje": "0" },
+        { "desde": "12081", "hasta": "15387", "impuestoBase": "0", "porcentaje": "5" },
+        { "desde": "15387", "hasta": "19978", "impuestoBase": "165", "porcentaje": "10" },
+        { "desde": "19978", "hasta": "26422", "impuestoBase": "624", "porcentaje": "12" },
+        { "desde": "26422", "hasta": "34770", "impuestoBase": "1398", "porcentaje": "15" },
+        { "desde": "34770", "hasta": "46089", "impuestoBase": "2650", "porcentaje": "20" },
+        { "desde": "46089", "hasta": "61359", "impuestoBase": "4914", "porcentaje": "25" },
+        { "desde": "61359", "hasta": "81817", "impuestoBase": "8731", "porcentaje": "30" },
+        { "desde": "81817", "hasta": "108810", "impuestoBase": "14869", "porcentaje": "35" },
+        { "desde": "108810", "impuestoBase": "24316", "porcentaje": "37" }
+      ],
+      "canastaBasica": "798.31",
+      "rebajaPorcentaje": "18",
+      "canastasPorCargas": [7, 9, 11, 14, 17, 20]
+    },
+    "2026": {
+      "resolucion": "NAC-DGERCGC25-00000043",
+      "provisional": false,
+      "tramos": [
+        { "desde": "0", "hasta": "12208", "impuestoBase": "0", "porcentaje": "0" },
+        { "desde": "12208", "hasta": "15549", "impuestoBase": "0", "porcentaje": "5" },
+        { "desde": "15549", "hasta": "20188", "impuestoBase": "167", "porcentaje": "10" },
+        { "desde": "20188", "hasta": "26700", "impuestoBase": "631", "porcentaje": "12" },
+        { "desde": "26700", "hasta": "35136", "impuestoBase": "1412", "porcentaje": "15" },
+        { "desde": "35136", "hasta": "46575", "impuestoBase": "2678", "porcentaje": "20" },
+        { "desde": "46575", "hasta": "62005", "impuestoBase": "4965", "porcentaje": "25" },
+        { "desde": "62005", "hasta": "82679", "impuestoBase": "8823", "porcentaje": "30" },
+        { "desde": "82679", "hasta": "109956", "impuestoBase": "15025", "porcentaje": "35" },
+        { "desde": "109956", "impuestoBase": "24572", "porcentaje": "37" }
+      ],
+      "canastaBasica": "821.80",
+      "rebajaPorcentaje": "18",
+      "canastasPorCargas": [7, 9, 11, 14, 17, 20]
+    },
+    "2027": {
+      "resolucion": "Provisional: tabla 2026 hasta que el SRI publique la de 2027",
+      "provisional": true,
+      "tramos": [
+        { "desde": "0", "hasta": "12208", "impuestoBase": "0", "porcentaje": "0" },
+        { "desde": "12208", "hasta": "15549", "impuestoBase": "0", "porcentaje": "5" },
+        { "desde": "15549", "hasta": "20188", "impuestoBase": "167", "porcentaje": "10" },
+        { "desde": "20188", "hasta": "26700", "impuestoBase": "631", "porcentaje": "12" },
+        { "desde": "26700", "hasta": "35136", "impuestoBase": "1412", "porcentaje": "15" },
+        { "desde": "35136", "hasta": "46575", "impuestoBase": "2678", "porcentaje": "20" },
+        { "desde": "46575", "hasta": "62005", "impuestoBase": "4965", "porcentaje": "25" },
+        { "desde": "62005", "hasta": "82679", "impuestoBase": "8823", "porcentaje": "30" },
+        { "desde": "82679", "hasta": "109956", "impuestoBase": "15025", "porcentaje": "35" },
+        { "desde": "109956", "impuestoBase": "24572", "porcentaje": "37" }
+      ],
+      "canastaBasica": "821.80",
+      "rebajaPorcentaje": "18",
+      "canastasPorCargas": [7, 9, 11, 14, 17, 20]
+    }
+  },
+  "fechas": {
+    "decimoTercero": "12-24",
+    "decimoCuartoSierraAmazonia": "08-15",
+    "decimoCuartoCostaGalapagos": "03-15",
+    "utilidades": "04-15",
+    "diaPagoIess": 15,
+    "formulario107": "01-31",
+    "irAnualPorNovenoDigito": {
+      "1": "03-10",
+      "2": "03-12",
+      "3": "03-14",
+      "4": "03-16",
+      "5": "03-18",
+      "6": "03-20",
+      "7": "03-22",
+      "8": "03-24",
+      "9": "03-26",
+      "0": "03-28"
+    }
+  },
+  "normas": {
+    "sbu2026": "Acuerdo Ministerial MDT-2025-195",
+    "sbu2027": "Decreto Ejecutivo 538 (23-nov-2026)",
+    "ir2026": "Resolución SRI NAC-DGERCGC25-00000043",
+    "iess": "Resolución IESS C.D. 501 / C.D. 515 (9,45 % + 11,15 %)"
+  }
+}

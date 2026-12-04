@@ -46,14 +46,15 @@
 </header>
 <nav class="tabbar" aria-label="Pestañas"><ul><li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Inicio</a></li><li><a href="servicios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg>Servicios</a></li><li><a href="productos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4zM8 7V5h8v2"/></svg>Productos</a></li><li><a href="labs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Labs</a></li><li><a href="contacto.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Contacto</a></li></ul></nav>
 <main>
-<section class="phead"><div class="gridbg"></div><div class="orb"></div><div class="wrap"><p class="no">AHORRO · PRIVACIDAD</p><h1 data-split>Tus datos se quedan <em>en tu teléfono.</em></h1><p class="lead rv">Política de privacidad de Ahorro, la app de metas y retos de ahorro de Tovel para Android y iPhone.</p></div></section>
+<section class="phead"><div class="gridbg"></div><div class="orb"></div><div class="wrap"><p class="no">AHORRO · PRIVACIDAD</p><h1 data-split>Tus metas, <em>bajo tu control.</em></h1><p class="lead rv">Política de privacidad de Ahorro, la app de metas y retos de ahorro de Tovel para Android y iPhone.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><article class="legaltx" lang="es">
 <p class="upd">ÚLTIMA ACTUALIZACIÓN: 4 DE DICIEMBRE DE 2026</p>
 
 <h2>En resumen</h2>
 <ul>
-<li>Ahorro <strong>no tiene servidores, cuentas ni registro</strong>. No pedimos tu nombre, correo ni teléfono.</li>
-<li>Tus metas, casillas, depósitos, fotos de portada y ajustes se guardan <strong>solo en tu teléfono</strong>. Tovel no los recibe ni puede verlos.</li>
+<li>Ahorro <strong>no tiene cuentas ni registro</strong>. No pedimos tu correo ni tu teléfono.</li>
+<li>Tus metas personales, casillas, depósitos, fotos de portada y ajustes se guardan <strong>solo en tu teléfono</strong>. Tovel no los recibe ni puede verlos.</li>
+<li>Si usas las <strong>metas compartidas</strong>, el nombre que elijas, esas metas y sus aportes se guardan en <strong>Firebase (Google Cloud)</strong> para que los vean solo sus integrantes. Puedes borrarlos cuando quieras desde la app.</li>
 <li>La versión gratis muestra un banner de <strong>Google AdMob</strong>, que puede usar el identificador de publicidad del teléfono según tu consentimiento.</li>
 <li>La compra de <strong>Ahorro Pro</strong> la procesa <strong>Google Play</strong>. Tovel no ve tu tarjeta ni tus datos de pago.</li>
 </ul>
@@ -82,6 +83,18 @@
 <h3>Respaldo</h3>
 <p>Con Ahorro Pro puedes exportar un archivo de respaldo (JSON) y guardarlo donde tú decidas. Ese archivo es tuyo; Tovel no lo recibe. Además, la copia de seguridad automática de Android puede guardar los datos de la app en tu propia cuenta de Google, según la configuración de tu teléfono.</p>
 
+<h2 id="compartidas">Metas compartidas y cómo borrar tus datos</h2>
+<p>Las metas compartidas son opcionales. Si creas una o te unes con un código de invitación, la app guarda en Cloud Firestore (Firebase, un servicio de Google que Tovel usa como proveedor):</p>
+<ul>
+<li>El <strong>nombre</strong> que escribes para que los demás te reconozcan (puede ser un apodo).</li>
+<li>La <strong>meta compartida</strong>: nombre, monto, moneda, color, ícono y su código de invitación.</li>
+<li>Tus <strong>aportes</strong>: monto, fecha y la nota opcional.</li>
+<li>Un <strong>identificador anónimo</strong> creado por Firebase Authentication para reconocer tu teléfono. No usa tu correo, tu número ni tu cuenta de Google.</li>
+</ul>
+<p>Solo los integrantes de cada meta pueden ver esos datos; las reglas de seguridad de la base de datos lo impiden a cualquier otra persona. El moderador (quien creó la meta) puede editarla, quitar integrantes o eliminarla para todos. Si sales o te quitan, tus aportes anteriores siguen visibles en el historial de esa meta.</p>
+<p>Para recibir avisos de aportes, la app revisa las metas compartidas mientras está abierta y, con la app cerrada, aproximadamente cada 15 minutos. Las notificaciones se muestran en tu teléfono.</p>
+<p><strong>Borrar tus datos:</strong> en la app, ve a <strong>Ajustes → Metas compartidas → Borrar mis datos compartidos</strong>. Sales de todas las metas compartidas, se borran tus aportes, se eliminan las metas que moderas y se elimina tu identificador anónimo. También puedes pedirlo escribiendo a <a href="mailto:anderssontoapanta@gmail.com">anderssontoapanta@gmail.com</a>; lo atendemos en un plazo máximo de 30 días. Firebase conserva copias de seguridad técnicas por un tiempo limitado según la <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">política de privacidad de Firebase</a>.</p>
+
 <h2>Anuncios (Google AdMob)</h2>
 <p>La versión gratis muestra un banner discreto de Google AdMob. Antes de cargar anuncios, la app te pide el consentimiento cuando la ley lo exige (por ejemplo, en el Espacio Económico Europeo y el Reino Unido) mediante la plataforma de consentimiento de Google (UMP). Puedes cambiar tu elección en <strong>Ajustes → Opciones de privacidad de anuncios</strong>.</p>
 <p>Google puede recopilar el identificador de publicidad del dispositivo, datos aproximados del dispositivo y de la interacción con los anuncios para mostrarlos, medirlos y evitar fraudes. Ese tratamiento lo hace Google según su <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">política de publicidad</a> y su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad</a>. Puedes restablecer o eliminar el identificador de publicidad en los ajustes de tu teléfono. Con Ahorro Pro no se muestran anuncios ni se inicializa AdMob.</p>
@@ -93,7 +106,7 @@
 <p>Ahorro no está dirigida a niños menores de 13 años y no recopila datos personales de nadie a sabiendas.</p>
 
 <h2>Tus derechos</h2>
-<p>Como tus datos están solo en tu teléfono, tú los controlas: puedes editarlos o borrarlos en la app, exportarlos o eliminar todo desinstalando Ahorro. Para los datos de anuncios, usa las opciones de privacidad de la app o los ajustes de Google.</p>
+<p>Tus metas personales están solo en tu teléfono: puedes editarlas o borrarlas en la app, exportarlas o eliminar todo desinstalando Ahorro. Los datos de las metas compartidas los puedes borrar desde Ajustes o pidiéndolo por correo (ver arriba). Para los datos de anuncios, usa las opciones de privacidad de la app o los ajustes de Google.</p>
 
 <h2>Cambios</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en esta misma página con su fecha.</p>
@@ -104,8 +117,9 @@
 <h2>Privacy policy (English)</h2>
 <p class="upd">LAST UPDATED: DECEMBER 4, 2026</p>
 <ul>
-<li>Ahorro has <strong>no servers, accounts or sign-up</strong>. We don’t ask for your name, email or phone number.</li>
-<li>Your goals, boxes, deposits, cover photos and settings are stored <strong>only on your phone</strong>. Tovel never receives or sees them.</li>
+<li>Ahorro has <strong>no accounts or sign-up</strong>. We don’t ask for your email or phone number.</li>
+<li>Your personal goals, boxes, deposits, cover photos and settings are stored <strong>only on your phone</strong>. Tovel never receives or sees them.</li>
+<li><strong>Shared goals</strong> are optional. If you create or join one with an invite code, the name you choose, the shared goal (name, amount, currency, color, icon, invite code), your contributions (amount, date, optional note) and an anonymous Firebase Authentication identifier are stored in Cloud Firestore (Firebase, a Google service used by Tovel as a provider). Only that goal’s members can see them; the moderator can edit the goal, remove members or delete it. To delete your shared data, go to <strong>Settings → Shared goals → Delete my shared data</strong> (you leave every shared goal, your contributions are deleted, goals you moderate are removed and your anonymous identifier is deleted), or email us; we handle requests within 30 days.</li>
 <li>Cover photos come from the system photo picker (the app only gets the photo you choose). The biometric lock is verified by Android; Ahorro never receives your fingerprint or face.</li>
 <li>Backups you export (Ahorro Pro) are files you keep wherever you choose. Android’s automatic backup may store the app’s data in your own Google account, depending on your phone settings.</li>
 <li>The free version shows a <strong>Google AdMob</strong> banner. Where required by law, the app asks for consent first using Google’s User Messaging Platform; you can change it in <strong>Settings → Ad privacy options</strong>. Google may collect the device’s advertising ID and device/interaction data to serve and measure ads, under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Ahorro Pro shows no ads.</li>

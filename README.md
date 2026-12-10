@@ -2,7 +2,7 @@
 
 Sitio de **Tovel**, empresa de software de Quito, Ecuador, fundada por Andersson Efraín Toapanta Vélez (el nombre une **TO**apanta + **VEL**ez). Cada sistema lleva la firma *Desarrollado por A.T.*
 
-Sitio: https://anderssont-var.github.io/AnderssonT-var.github/
+Sitio: https://tovelsoftware.com/
 
 ## Estructura
 El sitio de la empresa está dividido en pestañas que comparten estilos y comportamiento:

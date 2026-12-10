@@ -1,0 +1,4 @@
+# Tovel en Hostinger (GitHub Pages ignora este archivo)
+ErrorDocument 404 /404.html
+RedirectMatch 404 ^/\.git
+Options -Indexes

@@ -1,4 +1,6 @@
 # Tovel en Hostinger (GitHub Pages ignora este archivo)
 ErrorDocument 404 /404.html
-RedirectMatch 404 ^/\.git
 Options -Indexes
+# Carpetas y archivos internos del repositorio: no se sirven
+RedirectMatch 404 ^/(\.git|\.agents|\.claude|graphify-out|contact_form)(/|$)
+RedirectMatch 404 ^/(CLAUDE\.md|skills-lock\.json|README\.md)$

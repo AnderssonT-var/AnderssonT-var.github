@@ -4998,9 +4998,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796938736.6672955,
-    "seen": 1796938738.6629791,
-    "ast_hash": "3c5d57deb35f6f105265ba73fcf539f0",
+    "mtime": 1796939954.9420574,
+    "seen": 1796939987.6876166,
+    "ast_hash": "b26f5fbb2575a43b9ffce8c399c3626b",
     "semantic_hash": ""
   },
   "labs.html": {
@@ -9063,6 +9063,18 @@
     "mtime": 1796867212.6637275,
     "seen": 1796938672.2981768,
     "ast_hash": "49ec4569533918871bb0aae92e267229",
+    "semantic_hash": ""
+  },
+  "oficina/index.html": {
+    "mtime": 1796939954.9413383,
+    "seen": 1796939987.6876202,
+    "ast_hash": "7c736f9a593052bfdc8934c5398cadcc",
+    "semantic_hash": ""
+  },
+  "img/tovel/oficina.jpg": {
+    "mtime": 1796939955.0407283,
+    "seen": 1796939987.6882806,
+    "ast_hash": "692d060cbaa99c113ae6938d6bd21cc0",
     "semantic_hash": ""
   }
 }

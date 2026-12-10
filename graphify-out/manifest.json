@@ -2934,9 +2934,9 @@
     "semantic_hash": ""
   },
   "demos/facmit/index.html": {
-    "mtime": 1796781211.9412231,
-    "seen": 1796865064.64309,
-    "ast_hash": "88cebcf5d056f960972305eedbece481",
+    "mtime": 1796866075.7047017,
+    "seen": 1796866077.2245436,
+    "ast_hash": "11933cee3e4114b3d5b9944d3bb04e1f",
     "semantic_hash": ""
   },
   "demos/fitcoach/index.html": {
@@ -4986,9 +4986,9 @@
     "semantic_hash": ""
   },
   "desarrollador/index.html": {
-    "mtime": 1796865057.6607003,
-    "seen": 1796865064.6434073,
-    "ast_hash": "fb5abd8e7b434e04734263b71e46dd22",
+    "mtime": 1796866075.6807017,
+    "seen": 1796866077.2248697,
+    "ast_hash": "73900fca5fe22781b3d71b7a88a649a2",
     "semantic_hash": ""
   },
   "futuro/indexfuturo.html": {
@@ -4998,9 +4998,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796865057.6585681,
-    "seen": 1796865064.6434097,
-    "ast_hash": "ade946ebdcd44a9647e8d1e589f3d923",
+    "mtime": 1796866075.6807017,
+    "seen": 1796866077.2248719,
+    "ast_hash": "8b399bc7e84e45acfef956c88d68364e",
     "semantic_hash": ""
   },
   "labs.html": {
@@ -5034,9 +5034,9 @@
     "semantic_hash": ""
   },
   "productos.html": {
-    "mtime": 1796865057.6561267,
-    "seen": 1796865064.6434152,
-    "ast_hash": "926ce40553680d6b82be554733e86b3b",
+    "mtime": 1796866075.6807017,
+    "seen": 1796866077.224878,
+    "ast_hash": "2cac07d636ad09c016097267d8ccce39",
     "semantic_hash": ""
   },
   "resume.html": {
@@ -5532,45 +5532,45 @@
     "semantic_hash": ""
   },
   "demos/facmit/img/agregar.jpg": {
-    "mtime": 1796522222.593308,
-    "seen": 1796865064.6434927,
-    "ast_hash": "e5a2eb368804973a51c314ab517721f3",
+    "mtime": 1796866075.6967018,
+    "seen": 1796866077.224953,
+    "ast_hash": "54cf448a19349aedfe7b944b3b510ce2",
     "semantic_hash": ""
   },
   "demos/facmit/img/anulacion.jpg": {
-    "mtime": 1796522222.593646,
-    "seen": 1796865064.6434934,
-    "ast_hash": "bb30be15b5dc889ac30376d0911a59fb",
+    "mtime": 1796866075.6967018,
+    "seen": 1796866077.224954,
+    "ast_hash": "09f2553e90dc6a33452c3ee3a1e64469",
     "semantic_hash": ""
   },
   "demos/facmit/img/autorizaciones.jpg": {
-    "mtime": 1796522222.593646,
-    "seen": 1796865064.6434941,
-    "ast_hash": "7a3c71074e1abf937697a1fbfc748a51",
+    "mtime": 1796866075.6967018,
+    "seen": 1796866077.2249546,
+    "ast_hash": "08f520f16256bbe25a3b61b78bd7c7b4",
     "semantic_hash": ""
   },
   "demos/facmit/img/autorrelleno.jpg": {
-    "mtime": 1796522222.593646,
-    "seen": 1796865064.643495,
-    "ast_hash": "2ba8538bcc0ee7a2e65bacfb7299a6be",
+    "mtime": 1796866075.6967018,
+    "seen": 1796866077.2249563,
+    "ast_hash": "47abe93cacb685a4c567638cf3060ed8",
     "semantic_hash": ""
   },
   "demos/facmit/img/factura.jpg": {
-    "mtime": 1796522222.593646,
-    "seen": 1796865064.643496,
-    "ast_hash": "e881c14ad4a4f61c18457707c973beab",
+    "mtime": 1796866075.7007017,
+    "seen": 1796866077.2249572,
+    "ast_hash": "ffa3d8f188de1ffdf4ecebc4861839bf",
     "semantic_hash": ""
   },
   "demos/facmit/img/guia.jpg": {
-    "mtime": 1796522222.593646,
-    "seen": 1796865064.643497,
-    "ast_hash": "afd3de99f95972d715c2e8ba6d41b7e8",
+    "mtime": 1796866075.7007017,
+    "seen": 1796866077.2249582,
+    "ast_hash": "c45a0163443daeb3736000082ca73232",
     "semantic_hash": ""
   },
   "demos/facmit/img/inicio.jpg": {
-    "mtime": 1796522222.593646,
-    "seen": 1796865064.6434977,
-    "ast_hash": "b0be970ae81a7f292cc12beaa72711b9",
+    "mtime": 1796866075.7007017,
+    "seen": 1796866077.2249591,
+    "ast_hash": "5a89ddf7db9495b63a0d2b6ca68a38dd",
     "semantic_hash": ""
   },
   "demos/facmit/img/login.jpg": {
@@ -5580,39 +5580,39 @@
     "semantic_hash": ""
   },
   "demos/facmit/img/produccion.jpg": {
-    "mtime": 1796522222.5936704,
-    "seen": 1796865064.6434996,
-    "ast_hash": "0b85217b02537143d5038eefd4cb10db",
+    "mtime": 1796866075.7007017,
+    "seen": 1796866077.224961,
+    "ast_hash": "576fe08d66d5c30f4ee913a0a7f710e5",
     "semantic_hash": ""
   },
   "demos/facmit/img/reportes.jpg": {
-    "mtime": 1796522222.5936704,
-    "seen": 1796865064.6435008,
-    "ast_hash": "bead35c783d66901db7950431ab02848",
+    "mtime": 1796866075.7007017,
+    "seen": 1796866077.2249622,
+    "ast_hash": "090dc3469c4c05a47e11344008796f95",
     "semantic_hash": ""
   },
   "demos/facmit/img/respaldos.jpg": {
-    "mtime": 1796522222.5936704,
-    "seen": 1796865064.6435015,
-    "ast_hash": "caf997cdf89d026716885d2065f389d1",
+    "mtime": 1796866075.7007017,
+    "seen": 1796866077.2249634,
+    "ast_hash": "2174ac0566f90ff8c25de2e851105f5e",
     "semantic_hash": ""
   },
   "demos/facmit/img/retencion.jpg": {
-    "mtime": 1796522222.5936704,
-    "seen": 1796865064.6435022,
-    "ast_hash": "792b8d7577e294fb161d614ade9df79a",
+    "mtime": 1796866075.7007017,
+    "seen": 1796866077.2249644,
+    "ast_hash": "891427a96c59c97e0044f60a2778faad",
     "semantic_hash": ""
   },
   "demos/facmit/img/ride.jpg": {
-    "mtime": 1796522222.5936704,
-    "seen": 1796865064.6435032,
-    "ast_hash": "dfe0f28b945cf756dccad3bf80c89995",
+    "mtime": 1796866075.7047017,
+    "seen": 1796866077.2249653,
+    "ast_hash": "419c7d6c81df76127f8eb0c143f0cfa5",
     "semantic_hash": ""
   },
   "demos/facmit/img/usuarios.jpg": {
-    "mtime": 1796522222.5936704,
-    "seen": 1796865064.6435041,
-    "ast_hash": "8d2dfd5c1d8b8289af22b8e546b212db",
+    "mtime": 1796866075.7047017,
+    "seen": 1796866077.224966,
+    "ast_hash": "3cbb2c3c4bf1c85b00fdbc9bee222d32",
     "semantic_hash": ""
   },
   "demos/fitcoach/ejercicios/1-0.webp": {
@@ -8844,9 +8844,9 @@
     "semantic_hash": ""
   },
   "img/proyectos/fitcoach.jpg": {
-    "mtime": 1796522222.6967595,
-    "seen": 1796865064.6440675,
-    "ast_hash": "90a2d4db36614eeb5b4ff80514170526",
+    "mtime": 1796866075.6807017,
+    "seen": 1796866077.2255,
+    "ast_hash": "4945b33a8637efcb4fc5ea9bc0362940",
     "semantic_hash": ""
   },
   "img/proyectos/gestor.jpg": {

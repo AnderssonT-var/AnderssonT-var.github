@@ -4998,9 +4998,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796969400.0944958,
-    "seen": 1796969413.4873545,
-    "ast_hash": "f622e4a9b3fb83a7810829bdad3c237f",
+    "mtime": 1796971091.147521,
+    "seen": 1796971177.594164,
+    "ast_hash": "a0d3bc8f4971a6412b3f98afd0624f1b",
     "semantic_hash": ""
   },
   "labs.html": {
@@ -9129,6 +9129,24 @@
     "mtime": 1796969102.204041,
     "seen": 1796969413.4883282,
     "ast_hash": "57ce1d6b35f86f37e9c07823adcb9db9",
+    "semantic_hash": ""
+  },
+  "img/inicio/ahorro.webp": {
+    "mtime": 1796970543.198889,
+    "seen": 1796971177.5949707,
+    "ast_hash": "3e3f33be6b19ce35c36f9549249c6fc4",
+    "semantic_hash": ""
+  },
+  "img/inicio/gestor.webp": {
+    "mtime": 1796970543.062889,
+    "seen": 1796971177.5949779,
+    "ast_hash": "e7b0cdf7fc14b1ec09e91598d32e99bd",
+    "semantic_hash": ""
+  },
+  "img/inicio/tovelmedical.webp": {
+    "mtime": 1796970542.942889,
+    "seen": 1796971177.5949848,
+    "ast_hash": "84ad32e722ff715d25b5c64f376de9b5",
     "semantic_hash": ""
   }
 }

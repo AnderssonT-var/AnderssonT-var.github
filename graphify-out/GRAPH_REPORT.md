@@ -1,17 +1,17 @@
-# Graph Report - anderssont-var.github  (2026-12-09)
+# Graph Report - anderssont-var.github  (2026-12-11)
 
 ## Corpus Check
-- 483 files · ~1,422,121 words
+- 484 files · ~1,453,323 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 51 file(s) not represented in the graph (top: .ttf 21, .woff2 8, .eot 7)
+- Unclassified: 52 file(s) not represented in the graph (top: .ttf 21, .woff2 8, .eot 7)
 
 ## Summary
-- 5973 nodes · 12162 edges · 393 communities (364 shown, 29 thin omitted)
+- 5978 nodes · 12169 edges · 394 communities (365 shown, 29 thin omitted)
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 1293 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e737cdb4`
+- Built from commit: `45dca67a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -395,6 +395,7 @@
 - Jp
 - ce
 - Yy
+- marco.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `Wp()` - 394 edges
@@ -423,7 +424,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (393 total, 29 thin omitted)
+## Communities (394 total, 29 thin omitted)
 
 ### Community 0 - "index-Bkby_RM7.js"
 Cohesion: 0.02
@@ -431,7 +432,7 @@ Nodes (133): $3(), $4, A1, Ac(), Al(), Au(), B0, B2 (+125 more)
 
 ### Community 1 - "prueva.js"
 Cohesion: 0.02
-Nodes (49): addClass(), App, changeSemestre(), controlAvance(), controlPorcentaje(), Course, createCheckboxOrRadio(), createErrorMessage() (+41 more)
+Nodes (46): addClass(), App, changeSemestre(), controlAvance(), controlPorcentaje(), Course, createCheckboxOrRadio(), createErrorMessage() (+38 more)
 
 ### Community 2 - "a"
 Cohesion: 0.08
@@ -518,8 +519,8 @@ Cohesion: 0.05
 Nodes (36): 10. Usability Testing and Analytics, 11. Multi-Page Forms, 1. Semantic Structure and Form Element, 2. Accessible Labeling and State, 3. Autofill and Input Hints, 4. Constraints and Validation, 5. Responsive Design and Typography, 6. Styling Form Controls (+28 more)
 
 ### Community 23 - "RequestAjax2"
-Cohesion: 0.07
-Nodes (29): addRowTable(), Agregando(), alumnoNotifications(), Borrar_Fila(), Borrar_Todo(), ClassRegistrationSave(), confirmarMatricula(), confirmarRetiroCurso() (+21 more)
+Cohesion: 0.06
+Nodes (31): addRowTable(), Agregando(), alumnoNotifications(), Borrar_Fila(), Borrar_Todo(), ClassRegistrationSave(), confirmarMatricula(), confirmarRetiroCurso() (+23 more)
 
 ### Community 24 - "Choreographing Motion"
 Cohesion: 0.06
@@ -838,8 +839,8 @@ Cohesion: 0.14
 Nodes (13): Core Markup, Fallbacks, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for Popover, Hover preview, Indicating the Current Page, Narrow Layout: Popover Navigation, Nested Site Navigation (+5 more)
 
 ### Community 104 - "api.js"
-Cohesion: 0.30
-Nodes (12): api, clone(), fail(), orders(), request(), sampleTracking(), saveOrders(), stamp() (+4 more)
+Cohesion: 0.27
+Nodes (13): api, clone(), fail(), orders(), request(), sampleTracking(), saveOrders(), stamp() (+5 more)
 
 ### Community 105 - "pago.js"
 Cohesion: 0.19
@@ -1881,6 +1882,10 @@ Nodes (3): Cf(), Fp(), Jp()
 Cohesion: 0.40
 Nodes (5): de(), de(), de(), ce(), le()
 
+### Community 393 - "marco.js"
+Cohesion: 0.70
+Nodes (4): abre(), pinta(), setApps(), setMenu()
+
 ## Knowledge Gaps
 - **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1888,16 +1893,16 @@ Nodes (5): de(), de(), de(), ce(), le()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `j2()` connect `J` to `index-Bkby_RM7.js`, `prueva.js`, `a`, `jm`, `RequestAjax2`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Are the 39 inferred relationships involving `Wp()` (e.g. with `ah()` and `ap()`) actually correct?**
   _`Wp()` has 39 INFERRED edges - model-reasoned connections that need verification._
 - **Should `index-Bkby_RM7.js` be split into smaller, more focused modules?**
   _Cohesion score 0.018624526324276386 - nodes in this community are weakly interconnected._
 - **Why does `Wp()` connect `Wp` to `it`, `o`, `dr`, `index-D0ZbCpDb.js`, `Jp`, `Bt`, `we`, `om`, `fm`, `cm`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `prueva.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.02045793252946755 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.020794758581398662 - nodes in this community are weakly interconnected._
 - **Why does `Agregando()` connect `RequestAjax2` to `J`, `prueva.js`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `a` be split into smaller, more focused modules?**
   _Cohesion score 0.08464912280701754 - nodes in this community are weakly interconnected._

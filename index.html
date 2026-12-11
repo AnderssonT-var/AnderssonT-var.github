@@ -73,7 +73,7 @@ h1,h2,h3,.d{font-family:"Inter Tight",Inter,system-ui,sans-serif;color:var(--ink
 .hc{position:relative;height:100%;border-radius:var(--hr,26px);overflow:hidden;background:#0b0b0b;color:#fff;isolation:isolate}
 .sl{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}.sl.on{opacity:1;visibility:visible;transition:opacity 1s}
 .sc{position:relative;z-index:2;padding:86px 22px 0;max-width:640px}
-.sc .eye{color:#fff;font-size:14px;opacity:.92}.sc h2{color:#fff;font-size:clamp(34px,5.2vw,68px);font-weight:800;margin:10px 0 14px}.sc p.t{font-size:clamp(15px,1.35vw,18.5px);line-height:1.5;color:#fffffff0;max-width:520px}.sc .btn{margin-top:22px}
+.sc .eye{color:#fff;font-size:14px;opacity:.92}.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hcta .btn{margin-top:0}.sc .nt{margin-top:14px;font-size:13.5px;color:#ffffffc8}.sc h1,.sc h2{color:#fff;font-size:clamp(34px,5.2vw,68px);font-weight:800;margin:10px 0 14px}.sc p.t{font-size:clamp(15px,1.35vw,18.5px);line-height:1.5;color:#fffffff0;max-width:520px}.sc .btn{margin-top:22px}
 .sl.on .sc>*{animation:up .9s var(--e) both;animation-delay:calc(var(--n)*90ms + .2s)}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
 .dev{position:absolute;z-index:1;left:7%;right:-58%;bottom:7%;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -20px #000c,0 0 0 1px #ffffff26;transform:perspective(1300px) rotateX(9deg) rotateY(-13deg) rotateZ(2.5deg);transform-origin:20% 100%}
@@ -96,7 +96,7 @@ h1,h2,h3,.d{font-family:"Inter Tight",Inter,system-ui,sans-serif;color:var(--ink
 
 /* hoja de presentación */
 .intro{position:relative;z-index:2;background:#fff;border-radius:28px 28px 0 0;margin-top:-26px;padding:clamp(44px,6vw,84px) 0 clamp(30px,4vw,50px);text-align:center}
-.intro h1{font-size:clamp(34px,5.6vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1}.intro h1 em{font-style:normal;color:var(--cta)}
+.intro h2{font-size:clamp(34px,5.6vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:8px}.intro h2 em{font-style:normal;color:var(--cta)}
 .intro p.t{max-width:600px;margin:18px auto 0;color:var(--mut);font-size:clamp(16px,1.4vw,19px)}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(30px,4vw,48px);border-block:1px solid var(--line)}
 .nums div{padding:22px 12px;border-left:1px solid var(--line)}.nums div:first-child{border-left:0}
@@ -207,22 +207,16 @@ dialog.os button{position:absolute;top:10px;right:10px;z-index:2;min-height:38px
 </style>
 </head>
 <body id="top">
-<div class="pro" id="oferta">
-  <svg viewBox="0 0 58 58" aria-hidden="true"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="7" fill="#FFB627"/></svg>
-  <p>La primera reunión y la cotización no tienen costo.</p>
-  <a class="btn p s" href="#contacto">Cotizar mi proyecto</a>
-</div>
-
 <div class="nav" id="nav">
   <button class="ib mb" id="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
   <a class="logo" href="#top" aria-label="Tovel, inicio"><svg viewBox="0 0 58 58" aria-hidden="true"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="7" fill="#FFB627"/></svg>tovel</a>
-  <nav class="nl" aria-label="Principal"><a href="#soluciones">Soluciones</a><a href="#demos">Pruébalo</a><a href="#proceso">Proceso</a><a href="#planes">Planes</a><a href="#estudio">Estudio</a></nav>
+  <nav class="nl" aria-label="Principal"><a href="servicios.html">Servicios</a><a href="productos.html">Productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a><a href="desarrollador/">El desarrollador</a></nav>
   <span class="sp"></span>
   <button class="ib gd" id="gd" aria-expanded="false" aria-controls="apps" aria-label="Ver todos los productos"><i></i></button>
   <a class="btn" href="#contacto">Cotizar</a>
 </div>
 <div class="menu" id="menu">
-  <a href="#produccion" style="--i:0">Productos</a><a href="#soluciones" style="--i:1">Soluciones</a><a href="#demos" style="--i:2">Pruébalo</a><a href="#proceso" style="--i:3">Proceso</a><a href="#planes" style="--i:4">Planes</a><a href="#estudio" style="--i:5">Estudio</a><a href="desarrollador/" style="--i:6">El desarrollador</a><a href="#contacto" style="--i:7">Contacto</a>
+  <a href="#top" style="--i:0">Inicio</a><a href="servicios.html" style="--i:1">Servicios</a><a href="productos.html" style="--i:2">Productos</a><a href="labs.html" style="--i:3">Labs</a><a href="oficina/" style="--i:4">Simulador</a><a href="desarrollador/" style="--i:5">El desarrollador</a><a href="#contacto" style="--i:6">Contacto</a>
 </div>
 <div class="apps" id="apps">
   <h3>Productos de Tovel</h3>
@@ -238,9 +232,13 @@ dialog.os button{position:absolute;top:10px;right:10px;z-index:2;min-height:38px
 <div class="hw">
   <section class="hero" id="produccion" aria-roledescription="carrusel" aria-label="Productos en producción">
     <div class="hc">
-      <article class="sl on" style="--bg:radial-gradient(120% 90% at 80% 100%,#1b2f86,#0a1238 60%)">
+      <article class="sl on" style="--bg:radial-gradient(120% 90% at 80% 100%,#c8431f,#14110F 62%)">
+        <div class="sc"><p class="eye" style="--n:0">Tovel · Empresa de software · Quito, Ecuador</p><h1 style="--n:1">Software que enciende tu negocio.</h1><p class="t" style="--n:2">Diseñamos, construimos y alojamos sistemas web a medida, productos por licencia, apps y prototipos electrónicos. Del circuito a la nube.</p><div class="hcta" style="--n:3"><a class="btn w" href="#contacto">Cuéntanos tu idea</a><a class="btn o" href="#soluciones">Ver qué hacemos</a></div><p class="nt" style="--n:4">La primera reunión y la cotización no tienen costo.</p></div>
+        <div class="dev"><img src="img/inicio/simulador.webp" width="1100" height="578" alt="La torre de Tovel" fetchpriority="high"></div>
+      </article>
+      <article class="sl" style="--bg:radial-gradient(120% 90% at 80% 100%,#1b2f86,#0a1238 60%)">
         <div class="sc"><p class="eye" style="--n:0">Facmit</p><h2 style="--n:1">Factura al SRI aunque se vaya el internet.</h2><p class="t" style="--n:2">Programa para Windows, app para Android, portal web y nube. Todos los comprobantes del SRI, inventario y punto de venta.</p><a class="btn w" style="--n:3" href="https://facmit.com">Probar Facmit</a></div>
-        <div class="dev"><img src="img/inicio/facmit.webp" width="1100" height="688" alt="Página de Facmit" fetchpriority="high"></div>
+        <div class="dev"><img src="img/inicio/facmit.webp" width="1100" height="688" alt="Página de Facmit" loading="lazy"></div>
       </article>
       <article class="sl" style="--bg:radial-gradient(120% 90% at 80% 100%,#0f5a3a,#08130e 62%)">
         <div class="sc"><p class="eye" style="--n:0">VYTRAFIT</p><h2 style="--n:1">Cada entrenador con su marca y sus clientes.</h2><p class="t" style="--n:2">Rutinas individuales, 1.326 ejercicios con animación, planificación por semanas y control de pagos.</p><a class="btn w" style="--n:3" href="https://vytra.fit">Conocer VYTRAFIT</a></div>
@@ -257,7 +255,8 @@ dialog.os button{position:absolute;top:10px;right:10px;z-index:2;min-height:38px
       <div class="hb">
         <button class="pz" id="pz" aria-label="Pausar las historias"></button>
         <div class="hks" id="hks" role="tablist" aria-label="Elegir producto">
-          <button class="hk on" role="tab"><span class="key">Fa</span>Facturación SRI<u></u></button>
+          <button class="hk on" role="tab"><span class="key">T</span>Tovel<u></u></button>
+          <button class="hk" role="tab"><span class="key">Fa</span>Facturación SRI<u></u></button>
           <button class="hk" role="tab"><span class="key">Vy</span>Entrenadores<u></u></button>
           <button class="hk" role="tab"><span class="key">Ra</span>Gimnasios<u></u></button>
           <button class="hk" role="tab"><span class="key">Ck</span>Tienda en línea<u></u></button>
@@ -266,11 +265,12 @@ dialog.os button{position:absolute;top:10px;right:10px;z-index:2;min-height:38px
     </div>
   </section>
   <section class="intro"><div class="wrap">
-    <h1 class="rv">Software que <em>enciende</em> tu negocio.</h1>
-    <p class="t rv">Tovel diseña, construye y aloja sistemas web, productos por licencia y prototipos electrónicos desde Quito, Ecuador. Del circuito a la nube.</p>
+    <p class="eye rv">Quiénes somos</p>
+    <h2 class="rv">Hacemos el recorrido <em>completo</em>.</h2>
+    <p class="t rv">Somos una empresa de software de Quito. Entendemos el negocio, diseñamos, programamos, publicamos y damos soporte, siempre con código propio. Hoy cinco sistemas nuestros trabajan con clientes reales.</p>
     <div class="nums rv">
       <div><b><span class="cnt" data-to="10">10</span>+</b><span>sistemas construidos desde cero</span></div>
-      <div><b class="cnt" data-to="5">5</b><span>en producción, trabajando hoy con clientes</span></div>
+      <div><b class="cnt" data-to="5">5</b><span>sistemas en producción</span></div>
       <div><b class="cnt" data-to="5">5</b><span>líneas de trabajo</span></div>
       <div><b class="cnt" data-to="6">6</b><span>años de oficio programando</span></div>
     </div>
@@ -357,11 +357,11 @@ dialog.os button{position:absolute;top:10px;right:10px;z-index:2;min-height:38px
 
 <footer style="z-index:3"><div class="wrap">
   <div class="fas">
-    <details class="fa"><summary>Tovel</summary><div><a href="servicios.html">Servicios</a><a href="productos.html">Todos los productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a></div></details>
+    <details class="fa"><summary>Tovel</summary><div><a href="#top">Inicio</a><a href="servicios.html">Servicios</a><a href="productos.html">Todos los productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a></div></details>
     <details class="fa"><summary>En producción</summary><div><a href="https://facmit.com">Facmit</a><a href="https://vytra.fit">VYTRAFIT</a><a href="https://radicalapparel.club">RADICAL</a><a href="https://clickshopse.com">Click S&amp;E</a></div></details>
     <details class="fa"><summary>El desarrollador</summary><div><a href="desarrollador/">Perfil</a><a href="https://github.com/AnderssonT-var">GitHub</a><a href="contacto.html">Contacto</a></div></details>
   </div>
-  <div class="fb"><span>© 2026 Tovel · Quito, Ecuador</span><span>Desarrollado por <b>A.T.</b></span></div>
+  <div class="fb"><span>© 2026 Tovel · Quito, Ecuador</span><span>Desarrollado por <a href="desarrollador/" style="text-decoration:none"><b>A.T.</b></a></span></div>
 </div><span class="gw" id="gw" aria-hidden="true">tovel<i>.</i></span></footer>
 
 <dialog class="os" id="osd" aria-label="Tovel OS"><button type="button" id="osc">Cerrar</button></dialog>
@@ -371,7 +371,7 @@ dialog.os button{position:absolute;top:10px;right:10px;z-index:2;min-height:38px
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)],cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* barra, menú y productos */
-const nav=$('nav'),mb=$('mb'),menu=$('menu'),gd=$('gd'),apps=$('apps'),pro=$('oferta');
+const nav=$('nav'),mb=$('mb'),menu=$('menu'),gd=$('gd'),apps=$('apps'),pro=null;
 const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.body.style.overflow=o?'hidden':'';if(o)setApps(false);pinta()};
 const setApps=o=>{apps.classList.toggle('open',o);gd.setAttribute('aria-expanded',o);if(o){apps.style.top=nav.getBoundingClientRect().bottom+8+'px'}};
 mb.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
@@ -402,8 +402,8 @@ need.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')pickNeed(e.targ
 const pies=$$('.fa'),abre=()=>{if(innerWidth>=800)pies.forEach(d=>d.open=true)};abre();addEventListener('resize',abre);
 /* todo lo que depende del desplazamiento, en un solo cuadro */
 const sks=$$('.sk'),sts=$$('.st'),prh=$('prh'),pr=$('proceso'),gw=$('gw'),cnts=$$('.cnt');let contado=quieto,pend=false;
-function pinta(){pend=false;const vh=innerHeight,y=scrollY,ph=pro.offsetHeight;
-  nav.classList.toggle('pg',y>ph-4||menu.classList.contains('open'));
+function pinta(){pend=false;const vh=innerHeight,y=scrollY,ph=0;
+  nav.classList.toggle('pg',y>6||menu.classList.contains('open'));
   if(quieto)return;
   const k=cl((y-ph*.2)/Math.max(80,ph));hero.style.setProperty('--hm',8*(1-k)+'px');hero.style.setProperty('--hr',26*(1-k)+'px');
   if(y>ph+hero.offsetHeight+200)hero.classList.add('fuera');else hero.classList.remove('fuera');

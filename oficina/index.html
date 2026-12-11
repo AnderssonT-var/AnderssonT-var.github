@@ -328,7 +328,7 @@ function tick() {
   slots.forEach((s) => { const sp = s.active ? 5.5 : 1.3, amp = s.active ? 0.045 : 0.03; s.b.position.y = Math.abs(Math.sin(t * sp * 0.5 + s.t)) * amp; s.b.rotation.y = 0.55 + Math.sin(t * 0.6 + s.t) * 0.12; s.ant.material.emissiveIntensity = s.active ? 1.1 + Math.sin(t * 6 + s.t) * 0.9 : 0.25; s.b.scale.setScalar(sel === s.id ? 1.12 : 1); });
   renderer.render(scene, cam);
   const hid = !!lift;
-  tags.forEach((el, i) => { const s = slots[i]; s.b.getWorldPosition(v); v.y += 1.75; v.project(cam); el.style.left = ((v.x + 1) / 2 * innerWidth).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight).toFixed(1) + 'px'; el.style.visibility = hid ? 'hidden' : ''; });
+  tags.forEach((el, i) => { const s = slots[i]; s.b.getWorldPosition(v); v.y += 1.75 - s.b.position.y; v.project(cam); el.style.left = ((v.x + 1) / 2 * innerWidth).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight).toFixed(1) + 'px'; el.style.visibility = hid ? 'hidden' : ''; });
   requestAnimationFrame(tick);
 }
 base(); Object.assign(st, go); resize(); tick();

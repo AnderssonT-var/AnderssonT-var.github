@@ -4,133 +4,142 @@
 <script>if(location.hostname==='anderssont-var.github.io')location.replace('https://tovelsoftware.com'+location.pathname.replace(/^\/AnderssonT-var\.github/i,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://tovelsoftware.com/oficina/">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Oficina virtual · Tovel</title>
 <link rel="icon" href="../img/tovel/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="any">
-<meta name="description" content="La oficina virtual de Tovel: cada proyecto es una planta y cada área tiene su agente de IA. Mira en qué se trabajó últimamente.">
+<meta name="description" content="Entra con tu personaje a la oficina de Tovel: camina por las instalaciones, habla con los agentes de cada área y sube por el ascensor a la planta de cada proyecto.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tovel">
-<meta property="og:title" content="La oficina virtual de Tovel">
-<meta property="og:description" content="Cada proyecto es una planta y cada área tiene su agente de IA. Recórrela en 3D.">
+<meta property="og:title" content="La oficina de Tovel, para recorrerla como un juego">
+<meta property="og:description" content="Crea tu personaje, camina por las instalaciones y habla con los agentes de cada área.">
 <meta property="og:image" content="https://tovelsoftware.com/img/tovel/oficina.jpg">
 <meta property="og:url" content="https://tovelsoftware.com/oficina/">
 <meta name="theme-color" content="#F3ECE0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3ECE0;--card:#FFFDF8;--line:#DDD3C2;--ink:#14161A;--mut:#6B6760;--brand:#F2542D;--acc:#FFB627;--c:#F2542D;--term:#12141A;
---disp:'Space Grotesk',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--sh:0 10px 30px rgba(60,40,20,.14)}
+:root{--bg:#F3ECE0;--card:#FFFDF8;--line:#DDD3C2;--ink:#14161A;--mut:#6B6760;--brand:#F2542D;--acc:#FFB627;--c:#F2542D;--k:#F2542D;--term:#12141A;
+--disp:'Space Grotesk',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hard:3px 3px 0 var(--ink)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overscroll-behavior:none}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
 a{color:inherit}
 :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c.drag{cursor:grabbing}
-.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:14px 16px;pointer-events:none;z-index:6}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+/* Barra superior */
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:12px 14px;pointer-events:none;z-index:6}
 .top>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:9px;font:700 19px var(--disp);letter-spacing:-.02em;text-decoration:none}
-.brand small{font:600 11px var(--mono);color:var(--mut);border:1.5px solid var(--line);border-radius:6px;padding:2px 7px;letter-spacing:0;background:var(--card)}
+.brand{display:flex;align-items:center;gap:8px;font:700 19px var(--disp);letter-spacing:-.02em;text-decoration:none;margin-right:4px}
 .grow{flex:1}
-.pill{min-height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 2px 8px rgba(60,40,20,.08)}
-.pill:hover{border-color:var(--ink)}
-/* Plantas */
-.floors{position:fixed;left:16px;top:70px;width:264px;max-height:calc(100% - 96px);z-index:5;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
-.floors h2{margin:0;padding:12px 14px 8px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.flist{overflow-y:auto;padding:0 8px 8px;display:flex;flex-direction:column;gap:5px}
-.fl{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:12px;border:1.5px solid transparent;width:100%}
-.fl:hover{background:#F6EFE3}.fl.on{background:#FFF3E6;border-color:var(--k)}
-.fl i{width:28px;height:28px;border-radius:9px;background:var(--k);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex:none;font-style:normal}
-.fl span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.fl b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fl em{font-style:normal;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl u{text-decoration:none;font:600 11px var(--mono);color:var(--mut);background:#F1E9DB;border-radius:99px;padding:2px 7px;flex:none}
-.fl.on u{background:var(--k);color:#fff}
-.note{margin:0;padding:10px 14px 12px;border-top:1.5px solid var(--line);font-size:11.5px;line-height:1.45;color:var(--mut)}.note b{color:var(--ink)}
+.chip{min-height:42px;padding:0 13px;border-radius:13px;background:var(--card);border:2px solid var(--ink);box-shadow:var(--hard);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chip.sq{width:42px;justify-content:center;padding:0;font:700 17px var(--disp)}
+.chip i{width:26px;height:26px;border-radius:8px;background:var(--k);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);font-style:normal;flex:none}
+.chip span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.chip em{font:500 11px var(--mono);font-style:normal;color:var(--mut);overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.chip .star{color:var(--acc);font-size:16px;-webkit-text-stroke:1px var(--ink)}
 /* Etiquetas sobre la escena */
 .labels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.tag{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
-.tag button{pointer-events:auto}
-.nm{position:absolute;left:0;bottom:0;transform:translateX(-50%);z-index:2;padding:3px 10px;border-radius:99px;background:var(--ink);color:#fff;font:600 12px var(--sans);white-space:nowrap;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.nm i{width:7px;height:7px;border-radius:50%;background:var(--k)}.nm .sm{display:none}
-.tag.idle .nm{background:var(--card);color:var(--mut);border:1.5px solid var(--line);box-shadow:none}
-.bub{position:absolute;left:0;bottom:31px;transform:translateX(-50%);z-index:1;width:196px;padding:8px 10px;border-radius:12px;background:var(--card);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--k);font-size:12px;line-height:1.35}
-.bub::after{content:'';position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;background:var(--card);border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.tag{position:absolute;left:0;top:0;width:0;height:0}
+.nm{position:absolute;left:0;bottom:0;transform:translateX(-50%);z-index:2;padding:2px 9px;border-radius:99px;background:var(--ink);color:#fff;font:600 11.5px var(--sans);white-space:nowrap;display:flex;align-items:center;gap:5px;pointer-events:none}
+.nm i{width:7px;height:7px;border-radius:50%;background:var(--k)}
+.nm u{text-decoration:none;background:var(--acc);color:var(--ink);border-radius:99px;width:15px;height:15px;display:grid;place-items:center;font:700 11px var(--mono);margin-right:-4px;animation:pop 1s ease-in-out infinite alternate}
+@keyframes pop{to{transform:translateY(-3px)}}
+.tag.idle .nm{background:var(--card);color:var(--mut);border:1.5px solid var(--line)}
+.tag.me .nm{background:var(--brand);font-weight:700}
+.bub{position:absolute;left:0;bottom:27px;transform:translateX(-50%);z-index:1;width:190px;padding:7px 10px;border-radius:12px;background:var(--card);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--k);font-size:12px;line-height:1.35;display:none}
+.tag.near .bub.has{display:block}
+.bub::after{content:'';position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-5px;background:var(--card);border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .bub small{display:block;font:600 10px var(--mono);letter-spacing:.05em;color:var(--mut);margin-bottom:2px;text-transform:uppercase}
-.bub:hover{z-index:3}.bub small b.ar{background:var(--k)}
-.bub small b{color:#fff;background:#1E9E5A;border-radius:4px;padding:1px 5px;margin-right:5px}
+.bub small b{color:#fff;background:#1E9E5A;border-radius:4px;padding:1px 5px;margin-right:5px}.bub small b.ar{background:var(--k)}
 .bub span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
-.labels.focus .tag:not(.on){opacity:.25}.labels.focus .tag:not(.on) .bub{display:none}
-/* Panel del agente */
-.panel{position:fixed;top:70px;right:16px;bottom:16px;width:min(410px,calc(100vw - 32px));z-index:7;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .36s cubic-bezier(.2,.8,.2,1);overflow:hidden}
-.panel.open{transform:none}
-.p-head{padding:16px 16px 12px;display:flex;gap:12px;align-items:center;border-bottom:1.5px solid var(--line)}
-.ava{width:44px;height:44px;border-radius:14px;background:var(--c);display:grid;place-items:center;color:#fff;flex:none}
-.p-head h1{margin:0;font:700 20px/1.15 var(--disp);letter-spacing:-.02em}
-.p-head code{font:500 12px var(--mono);color:var(--mut)}
-.x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}.x:hover{border-color:var(--ink)}
-.p-body{padding:14px 16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
-.p-body>p{margin:0;font-size:14.5px}
-h3{margin:0 0 8px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.term{background:var(--term);color:#D6DBE4;border-radius:12px;padding:10px 12px;font:12.5px/1.55 var(--mono);display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
-.term .l{display:flex;flex-direction:column}
-.term .h{color:#7C8494;font-size:11px}.term .h a{color:#7CC4FF;text-decoration:none}.term .h a:hover{text-decoration:underline}
-.term .ok{color:#7CF3C8}.term .dim{color:#7C8494}
-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-li{position:relative;padding-left:15px;font-size:14px}
-li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c)}
-.no li::before{background:none;border:1.5px solid var(--mut)}
-.ask{font-size:13.5px;color:var(--mut);border-left:2.5px solid var(--c);padding-left:10px}
-.intro{position:fixed;left:296px;top:74px;z-index:3;max-width:min(520px,calc(100vw - 330px));transition:opacity .3s;pointer-events:none}
-.intro h1{margin:0;font:700 clamp(22px,3vw,32px)/1.1 var(--disp);letter-spacing:-.025em}
-.intro p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.intro .st{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 11.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);color:var(--mut);pointer-events:auto;text-decoration:none}
-.intro .st i{width:7px;height:7px;border-radius:50%;background:#1E9E5A}.intro .st.off i{background:#B9B1A3}
-body.sel .intro{opacity:0}
-.sig{position:fixed;right:16px;bottom:12px;font:500 11px var(--mono);color:var(--mut);z-index:3}.sig b{color:var(--brand)}
-.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-size:12.5px;color:var(--mut);z-index:3;white-space:nowrap;transition:opacity .4s}.hint.off{opacity:0;pointer-events:none}
-.nogl{display:none}
-body.nogl #c,body.nogl .labels,body.nogl .hint{display:none}
-body.nogl .nogl{display:flex;flex-direction:column;gap:8px;position:fixed;left:296px;right:16px;top:150px;bottom:16px;overflow:auto;z-index:1}
-.nogl button{padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line)}.nogl b{display:block}.nogl span{color:var(--mut);font-size:13.5px}
-@media (max-width:859px){
- .floors{left:0;right:0;top:auto;bottom:0;width:auto;max-height:none;border-radius:0;border:0;border-top:1.5px solid var(--line);box-shadow:0 -6px 20px rgba(60,40,20,.1);padding-bottom:env(safe-area-inset-bottom)}
- .floors h2,.note{display:none}.flist{flex-direction:row;overflow-x:auto;padding:10px 12px;scrollbar-width:none}.flist::-webkit-scrollbar{display:none}
- .fl{width:auto;flex:none;min-height:48px;border-color:var(--line);background:var(--card)}.fl em{display:none}.fl u{display:none}
- .intro{left:16px;top:64px;max-width:calc(100vw - 32px)}.intro p{font-size:13px}
- .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:66vh;border-radius:20px 20px 0 0;border-width:1.5px 0 0;transform:translateY(105%)}
- .hint{bottom:86px}.nm{font-size:11px;padding:2px 8px;gap:5px}.nm .lg{display:none}.nm .sm{display:inline}.sig{display:none}.bub{display:none}.tag.on .bub{display:none}.brand small{display:none}.top{gap:8px}.pill{padding:0 12px}
- body.nogl .nogl{left:16px;top:150px;bottom:86px}
-}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+body.talk .bub{display:none!important}
+/* Acción */
+#prompt{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;min-height:48px;padding:0 16px 0 10px;border-radius:14px;background:var(--acc);border:2px solid var(--ink);box-shadow:var(--hard);font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+#prompt kbd{font:700 13px var(--mono);background:var(--ink);color:#fff;border-radius:7px;padding:4px 9px}
+#joy{display:none;position:fixed;left:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;background:rgba(255,253,248,.7);border:2px solid var(--ink);z-index:5;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--brand);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+@media (pointer:coarse){#joy{display:block}#prompt kbd{display:none}#prompt{padding-left:16px}}
+body.talk #joy,body.talk #prompt,body.pause #joy,body.pause #prompt{display:none}
+/* Diálogo */
+#dlg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(700px,calc(100vw - 24px));max-height:62vh;z-index:7;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--c);display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:text;user-select:text}
+.d-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.ava{width:38px;height:38px;border-radius:12px;background:var(--c);border:2px solid var(--ink);display:grid;place-items:center;color:#fff;flex:none}
+.d-head b{font:700 17px/1.15 var(--disp);display:block}.d-head code{font:500 11.5px var(--mono);color:var(--mut)}
+.x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:none;background:var(--card)}
+.d-body{padding:13px 15px;overflow-y:auto;font-size:14.5px;display:flex;flex-direction:column;gap:9px}
+.d-body p{margin:0}
+.d-body ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.d-body li{position:relative;padding-left:15px}.d-body li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.term{background:var(--term);color:#D6DBE4;border-radius:12px;padding:10px 12px;font:12.5px/1.5 var(--mono);display:flex;flex-direction:column;gap:7px}
+.term .l{display:flex;flex-direction:column}.term .h{color:#7C8494;font-size:11px}.term .h a{color:#7CC4FF;text-decoration:none}.term .ok{color:#7CF3C8}.term .dim{color:#9AA1AD}
+.d-opts{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 13px;border-top:1.5px solid var(--line)}
+.opt{min-height:40px;padding:0 13px;border-radius:11px;border:2px solid var(--ink);background:var(--card);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center}
+.opt.on{background:var(--ink);color:#fff}.opt.go{background:var(--acc)}
+/* Ventanas */
+.ov{position:fixed;inset:0;z-index:9;background:rgba(20,22,26,.45);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.card{width:min(440px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:20px;display:flex;flex-direction:column;gap:13px}
+.card h1{margin:0;font:700 26px/1.1 var(--disp);letter-spacing:-.025em}.card h2{margin:0;font:700 19px var(--disp)}
+.card p{margin:0;color:var(--mut);font-size:14px}.card p b{color:var(--ink)}
+.card label{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:6px}
+.card input{width:100%;height:46px;border-radius:12px;border:2px solid var(--ink);padding:0 13px;font:600 16px var(--sans);background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+.sw{display:flex;gap:9px}.sw button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--s)}.sw button.on{box-shadow:0 0 0 3px var(--card),0 0 0 5.5px var(--ink)}
+.big{min-height:52px;border-radius:14px;background:var(--brand);color:#fff;border:2px solid var(--ink);box-shadow:var(--hard);font:700 16px var(--disp);display:flex;align-items:center;justify-content:center;gap:8px}
+.big:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.big.sec{background:var(--card);color:var(--ink)}
+.keys{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink)}.keys kbd{font:700 11.5px var(--mono);background:var(--ink);color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px}
+.touch{display:none}@media (pointer:coarse){.touch{display:flex}.mouse{display:none}}
+.flist{display:flex;flex-direction:column;gap:6px}
+.fl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);width:100%}
+.fl:hover{border-color:var(--ink)}.fl.on{background:#FFF3E6;border-color:var(--ink)}
+.fl i{width:30px;height:30px;border-radius:9px;background:var(--k);color:#fff;display:grid;place-items:center;font:700 12.5px var(--mono);flex:none;font-style:normal;border:2px solid var(--ink)}
+.fl span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.fl b{font-size:14.5px}.fl em{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl u{text-decoration:none;font-size:15px}
+#mis{position:fixed;top:66px;right:14px;width:min(300px,calc(100vw - 28px));z-index:6;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--hard);padding:14px;display:flex;flex-direction:column;gap:9px}
+#mis h2{margin:0;font:700 16px var(--disp)}
+.mi{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.3}.mi i{width:20px;height:20px;border-radius:6px;border:2px solid var(--ink);flex:none;display:grid;place-items:center;font:700 12px var(--mono);font-style:normal}
+.mi.ok i{background:#1E9E5A;color:#fff}.mi.ok span{color:var(--mut);text-decoration:line-through}.mi b{font:600 12px var(--mono);margin-left:4px}
+#toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-20px);z-index:8;padding:9px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#fade{position:fixed;inset:0;background:var(--ink);z-index:8;opacity:0;pointer-events:none;transition:opacity .28s}#fade.on{opacity:1}
+.sig{position:fixed;right:14px;bottom:10px;font:500 11px var(--mono);color:var(--mut);z-index:3}.sig b{color:var(--brand)}
+@media (max-width:699px){.brand span,.lg{display:none}.sig{display:none}#prompt{left:auto;right:14px;transform:none;bottom:calc(46px + env(safe-area-inset-bottom));max-width:calc(100vw - 170px);overflow:hidden;text-overflow:ellipsis}#dlg{bottom:0;width:100vw;border-radius:20px 20px 0 0;border-width:2px 0 0;box-shadow:none;max-height:66vh;padding-bottom:env(safe-area-inset-bottom)}.bub{width:164px;font-size:11.5px}.chip{padding:0 10px}.chip em{max-width:34vw}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
-<body>
-<canvas id="c" aria-label="Oficina de Tovel en 3D: agentes en sus escritorios"></canvas>
+<body class="pause">
+<canvas id="c" aria-label="Oficina de Tovel en 3D"></canvas>
 <div class="labels" id="labels"></div>
 <div class="top">
-  <a class="brand" href="../" aria-label="Volver al sitio de Tovel"><svg width="26" height="26" viewBox="8 12 46 44" role="img" aria-label="Tovel"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="19" r="5" fill="#FFB627"/></svg>tovel <small>oficina</small></a>
+  <a class="brand" href="../" aria-label="Volver al sitio de Tovel"><svg width="26" height="26" viewBox="8 12 46 44" role="img" aria-label="Tovel"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="19" r="5" fill="#FFB627"/></svg><span>tovel</span></a>
+  <button class="chip" id="b-floor" aria-label="Cambiar de planta"><i id="f-num"></i><span><b id="f-name"></b><em id="f-st"></em></span></button>
   <span class="grow"></span>
-  <a class="pill" href="../">← Sitio</a><button class="pill" id="home">Vista general</button>
+  <button class="chip" id="b-mis"><b class="star">★</b><b id="m-count">0/4</b><b class="lg">misiones</b></button>
+  <button class="chip sq" id="b-help" aria-label="Ayuda y controles">?</button>
 </div>
-<div class="intro"><h1 id="f-name"></h1><p id="f-sub"></p><a class="st" id="f-st" target="_blank" rel="noopener"><i></i><span></span></a></div>
-<aside class="floors" aria-label="Plantas del edificio">
-  <h2>Plantas · un proyecto por planta</h2>
-  <div class="flist" id="flist"></div>
-  <p class="note"><b>Qué es real:</b> los globos muestran los últimos cambios publicados en GitHub, agrupados por área. Es una vitrina: los agentes no están trabajando en vivo aquí.</p>
-</aside>
-<div class="hint" id="hint">Arrastra para girar · toca un agente</div>
-<div class="nogl" id="nogl"></div>
+<button id="prompt" hidden><kbd>E</kbd><span></span></button>
+<div id="joy" aria-hidden="true"><i></i></div>
+<aside id="mis" hidden><h2>Misiones</h2><div id="mis-list"></div></aside>
+<section id="dlg" hidden aria-live="polite">
+  <div class="d-head"><span class="ava"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V5M9.5 14h.01M14.5 14h.01"/><circle cx="12" cy="4" r="1"/></svg></span><div><b id="d-name"></b><code id="d-file"></code></div><button class="x" id="d-close" aria-label="Cerrar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="d-body" id="d-body"></div>
+  <div class="d-opts" id="d-opts"></div>
+</section>
+<div class="ov" id="ov-floors" hidden><div class="card"><h2>Ascensor · elige la planta</h2><div class="flist" id="flist"></div><button class="big sec" data-close>Quedarme aquí</button></div></div>
+<div class="ov" id="ov-help" hidden><div class="card"><h2>Cómo se juega</h2>
+  <div class="keys mouse"><span><kbd>W A S D</kbd>o las flechas: caminar</span><span><kbd>Shift</kbd>correr</span><span><kbd>E</kbd>hablar, usar el ascensor, tomar café</span><span><kbd>Clic</kbd>ir a un punto o a un agente · arrastra para girar la cámara</span></div>
+  <div class="keys touch"><span>Usa la palanca o toca el piso para caminar.</span><span>Toca a un agente para ir a hablarle.</span><span>Arrastra para girar la cámara y pellizca para acercar.</span></div>
+  <p><b>Qué es real:</b> lo que te cuentan los agentes son los últimos cambios publicados en GitHub de cada proyecto, agrupados por área. Los agentes de esta oficina son personajes: no están trabajando en vivo aquí.</p>
+  <button class="big sec" id="b-char">Cambiar mi personaje</button><button class="big" data-close>Seguir</button></div></div>
+<div class="ov" id="ov-start"><div class="card">
+  <h1>Oficina de Tovel</h1><p>Entra con tu personaje, camina por las instalaciones, habla con los agentes de cada área y sube por el ascensor a la planta de cada proyecto.</p>
+  <div><label for="p-name">Tu nombre</label><input id="p-name" maxlength="14" placeholder="Visitante" autocomplete="off" enterkeyhint="go"></div>
+  <div><label>Color de tu camiseta</label><div class="sw" id="sw"></div></div>
+  <button class="big" id="b-start">Entrar a la oficina →</button>
+</div></div>
+<div id="toast"></div><div id="fade"></div>
 <div class="sig">Desarrollado por <b>A.T.</b></div>
-<aside class="panel" id="panel" aria-live="polite">
-  <div class="p-head"><span class="ava"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V5M9.5 14h.01M14.5 14h.01"/><circle cx="12" cy="4" r="1"/></svg></span><div><h1 id="a-name"></h1><code id="a-file"></code></div><button class="x" id="close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="p-body">
-    <p id="a-res"></p>
-    <section><h3 id="a-acth">Actividad</h3><div class="term" id="a-term"></div></section>
-    <div class="ask" id="a-ask"></div>
-    <section><h3>Puede</h3><ul id="a-puede"></ul></section>
-    <section class="no"><h3>No hace</h3><ul id="a-lim"></ul></section>
-  </div>
-</aside>
 <script>window.AREAS=[{"id": "direccion", "nombre": "Dirección", "color": "#F2542D", "lema": "Decide qué se hace, en qué orden y con qué dinero.", "hace": ["Fija las prioridades de cada semana entre productos, clientes e ideas.", "Lleva los costos: hosting, dominios, cuentas de desarrollador y renovaciones.", "Aprueba lo que sale a producción y lo que se le promete a un cliente."], "procesos": ["Revisión semanal: qué se terminó, qué sigue y qué se pospone.", "Antes de un gasto o una publicación: visto bueno de Andersson."], "agente": {"archivo": "tovel-direccion", "nombre": "Agente de Dirección", "resumen": "Ordena prioridades, prepara el resumen de la semana y avisa de vencimientos y renovaciones.", "pide": "«Dame el estado de Tovel esta semana y qué vence pronto».", "puede": ["Leer la memoria de Tovel y resumir avances por proyecto.", "Listar renovaciones y vencimientos próximos.", "Proponer prioridades con sus razones."], "limites": ["No decide por Andersson: propone y espera el visto bueno.", "No gasta dinero ni cambia planes de pago."]}}, {"id": "desarrollo", "nombre": "Desarrollo", "color": "#4C9AFF", "lema": "Construye y mantiene los productos.", "hace": ["Programa Facmit, VYTRAFIT, RADICAL, Click S&E y las apps móviles.", "Corrige errores y publica versiones nuevas.", "Mantiene el código ordenado y subido a GitHub."], "procesos": ["Cada cambio: rama o commit claro, pruebas y registro en la memoria.", "Versiones: número, notas de la versión y respaldo antes de publicar."], "agente": {"archivo": "tovel-desarrollo", "nombre": "Agente de Desarrollo", "resumen": "Escribe y corrige código en los repos de Tovel siguiendo las reglas de cada proyecto.", "pide": "«Corrige este error de Facmit y deja la versión lista para revisar».", "puede": ["Leer y modificar el código de los repos.", "Ejecutar pruebas y compilar.", "Subir cambios a GitHub."], "limites": ["No sube a producción sin visto bueno.", "No publica en Google Play ni en App Store.", "No toca llaves de firma ni credenciales de pago."]}}, {"id": "infraestructura", "nombre": "Infraestructura", "color": "#19B5A5", "lema": "Mantiene todo en línea.", "hace": ["Administra el hosting, los dominios y los certificados.", "Despliega los sitios y vigila que respondan.", "Cuida los respaldos."], "procesos": ["Despliegue: subir a GitHub, traer el cambio al hosting y comprobar en línea.", "Revisión mensual de respaldos, certificados y espacio."], "agente": {"archivo": "tovel-infraestructura", "nombre": "Agente de Infraestructura", "resumen": "Revisa el estado de los sitios, despliega cambios aprobados y prepara respaldos.", "pide": "«Revisa que todos los sitios respondan y dime si algo está por vencer».", "puede": ["Consultar el hosting y los dominios.", "Desplegar un cambio ya aprobado.", "Comprobar sitios en línea."], "limites": ["No cambia DNS, dominios ni planes sin visto bueno.", "No borra sitios, bases de datos ni respaldos."]}}, {"id": "diseno", "nombre": "Diseño", "color": "#A78BFA", "lema": "Cuida cómo se ve y cómo se usa.", "hace": ["Mantiene la marca Tovel: colores, tipografías y logo.", "Diseña interfaces y prototipos antes de programar.", "Prepara capturas e imágenes para el sitio y las tiendas."], "procesos": ["Primero prototipo, luego código.", "Todo lo nuevo usa el sistema de diseño de Tovel."], "agente": {"archivo": "tovel-diseno", "nombre": "Agente de Diseño", "resumen": "Propone y arma interfaces con la marca Tovel y revisa que lo construido se vea bien.", "pide": "«Hazme el prototipo de esta pantalla con la marca Tovel».", "puede": ["Crear prototipos y maquetas.", "Revisar una pantalla y proponer mejoras.", "Generar capturas actualizadas."], "limites": ["No copia logos, íconos ni diseños de otras marcas.", "No cambia la marca sin visto bueno."]}}, {"id": "calidad", "nombre": "Calidad", "color": "#22C55E", "lema": "Nada sale sin probarse.", "hace": ["Prueba cada versión en computadora y celular antes de publicarla.", "Revisa seguridad: accesos, datos de clientes y dependencias.", "Lleva la lista de errores conocidos."], "procesos": ["Lista de comprobación antes de cada publicación.", "Informe de pruebas guardado en el repositorio."], "agente": {"archivo": "tovel-calidad", "nombre": "Agente de Calidad", "resumen": "Prueba lo construido, busca fallos y riesgos de seguridad, y escribe el informe.", "pide": "«Prueba esta versión como lo haría un cliente y dime qué falla».", "puede": ["Ejecutar pruebas y recorrer las pantallas.", "Revisar el código en busca de riesgos.", "Escribir el informe de pruebas."], "limites": ["No corrige a escondidas: informa y deja la corrección a Desarrollo.", "No aprueba una publicación; solo recomienda."]}}, {"id": "labs", "nombre": "Labs", "color": "#FFB627", "lema": "Prueba ideas nuevas.", "hace": ["Prototipos de robótica y electrónica.", "Juegos y experimentos, como los de Roblox.", "Explora herramientas antes de usarlas en un producto."], "procesos": ["Cada experimento tiene una pregunta, un plazo corto y una conclusión escrita.", "Lo que funciona pasa a Desarrollo; lo que no, se archiva."], "agente": {"archivo": "tovel-labs", "nombre": "Agente de Labs", "resumen": "Investiga, arma prototipos rápidos y resume qué sirve y qué no.", "pide": "«Investiga si esta idea es viable y hazme una prueba pequeña».", "puede": ["Investigar y comparar opciones.", "Construir prototipos desechables.", "Escribir la conclusión del experimento."], "limites": ["No mezcla experimentos con productos en producción.", "No publica juegos ni gasta moneda virtual o real."]}}, {"id": "ventas", "nombre": "Recepción y Ventas", "color": "#F472B6", "lema": "La puerta de entrada de los clientes.", "hace": ["Atiende a quien llega por la web o por WhatsApp.", "Prepara cotizaciones y propuestas.", "Explica planes y precios de cada producto."], "procesos": ["Cada contacto se anota con su necesidad y el siguiente paso.", "Las cotizaciones usan los precios vigentes de cada producto."], "agente": {"archivo": "tovel-ventas", "nombre": "Agente de Ventas", "resumen": "Redacta respuestas y cotizaciones con la voz de Tovel para que Andersson las envíe.", "pide": "«Prepara una cotización para una tienda que quiere catálogo y pedidos por WhatsApp».", "puede": ["Redactar mensajes, propuestas y cotizaciones.", "Consultar los precios publicados.", "Preparar material de presentación."], "limites": ["No envía mensajes por su cuenta: deja el borrador.", "No promete plazos ni descuentos que Andersson no aprobó."]}}, {"id": "soporte", "nombre": "Soporte", "color": "#38BDF8", "lema": "Acompaña a los clientes después de la venta.", "hace": ["Responde dudas y problemas de uso.", "Gestiona licencias: activar, renovar y recuperar.", "Registra los incidentes y su solución."], "procesos": ["Cada caso: qué pasó, qué se hizo y cómo se evita que se repita.", "Los errores del programa pasan a Desarrollo con los pasos para reproducirlos."], "agente": {"archivo": "tovel-soporte", "nombre": "Agente de Soporte", "resumen": "Diagnostica el problema de un cliente, propone la solución y redacta la respuesta.", "pide": "«Un cliente no puede activar su licencia: revisa qué pasa y qué le respondo».", "puede": ["Revisar registros y el estado de una licencia.", "Redactar la respuesta al cliente.", "Abrir el caso para Desarrollo."], "limites": ["No comparte datos de un cliente con otro.", "No suspende ni borra licencias sin visto bueno."]}}, {"id": "memoria", "nombre": "Archivo y Memoria", "color": "#C89B6C", "lema": "Que nada se pierda.", "hace": ["Lleva la bitácora diaria y el historial de cada proyecto.", "Mantiene ordenada la carpeta de Tovel y sus fichas.", "Guarda decisiones, pendientes y dónde está cada cosa."], "procesos": ["Todo cambio se anota: bitácora, ficha, historial del proyecto e historial general.", "Nombres claros y cada cosa en su carpeta."], "agente": {"archivo": "tovel-memoria", "nombre": "Agente de Memoria", "resumen": "Anota lo hecho en la memoria de Tovel y encuentra lo que se decidió antes.", "pide": "«Anota lo de hoy y dime qué quedó pendiente de Facmit».", "puede": ["Escribir la bitácora, las fichas y los historiales.", "Buscar decisiones y pendientes anteriores.", "Ordenar carpetas y nombres."], "limites": ["No borra historial.", "No guarda contraseñas, llaves ni números de tarjeta en la memoria."]}}];window.SNAP={"sitio": [{"s": "f9f5e4a", "m": "Oficina virtual de Tovel en /oficina/", "d": "2026-12-10T16:59:47-05:00"}, {"s": "7062fdb", "m": "La dirección antigua de GitHub lleva al dominio nuevo; archivos internos fuera del sitio", "d": "2026-12-10T16:38:58-05:00"}, {"s": "39584af", "m": "El sitio pasa al dominio tovelsoftware.com", "d": "2026-12-10T16:37:52-05:00"}, {"s": "eb4ad70", "m": "graphify: grafo actualizado (Facmit 0.42.0)", "d": "2026-12-10T15:03:56-05:00"}, {"s": "4bced28", "m": "Facmit 0.42.0 activada (portal 1.64.0): temáticas de temporada y mascota con gorro en Navidad", "d": "2026-12-10T15:03:51-05:00"}, {"s": "74c1d25", "m": "graphify: grafo actualizado (Facmit 0.41.0)", "d": "2026-12-10T12:15:01-05:00"}, {"s": "442e931", "m": "Facmit 0.41.0: menú lateral con color por módulo y barra de abajo en cápsulas; capturas nuevas del programa", "d": "2026-12-10T12:14:59-05:00"}, {"s": "e56601d", "m": "Facmit 0.40.0 (portal 1.63.0): estilo nuevo en el programa, la app web y facmit.com", "d": "2026-12-10T08:33:55-05:00"}, {"s": "a362399", "m": "Facmit: capturas del programa con el estilo nuevo (relieve y bordes marcados, simulador 0.40.0)", "d": "2026-12-10T08:20:06-05:00"}, {"s": "1d85e64", "m": "Privacidad de Ahorro: respaldo opcional en Google Drive (1.0.1)", "d": "2026-12-09T21:01:55-05:00"}, {"s": "744c7bd", "m": "Demo de Tovel OS (simulador de escritorio) en demos/macos/", "d": "2026-12-09T20:47:07-05:00"}, {"s": "e737cdb", "m": "graphify: grafo actualizado", "d": "2026-12-09T20:34:19-05:00"}, {"s": "87c29e5", "m": "Facmit 0.39.1 en el sitio de Tovel: versión y novedades de la 0.39", "d": "2026-12-09T20:34:17-05:00"}, {"s": "24e2977", "m": "graphify: grafo actualizado", "d": "2026-12-09T20:27:57-05:00"}, {"s": "4f11f86", "m": "Facmit: capturas del recorrido con la interfaz actual del programa (0.39)", "d": "2026-12-09T20:27:55-05:00"}, {"s": "b359af8", "m": "VYTRAFIT: captura nueva de la interfaz", "d": "2026-12-09T20:21:54-05:00"}, {"s": "ab664ad", "m": "VYTRAFIT al día en el sitio de Tovel y en El desarrollador", "d": "2026-12-09T20:12:39-05:00"}, {"s": "cde1df5", "m": "graphify: grafo actualizado", "d": "2026-12-09T20:11:04-05:00"}, {"s": "4f268d6", "m": "Facmit: la app Android aparece en prueba cerrada en Google Play", "d": "2026-12-09T20:10:57-05:00"}, {"s": "c8b58c0", "m": "Inicio nuevo de Tovel: «El tablero» (opción C) con información y capturas al día", "d": "2026-12-09T16:46:15-05:00"}, {"s": "9a95d83", "m": "graphify: grafo actualizado", "d": "2026-12-08T20:53:37-05:00"}, {"s": "9923907", "m": "Facmit 0.39.0: tus datos en Excel", "d": "2026-12-08T20:53:32-05:00"}, {"s": "5b34aac", "m": "graphify: grafo actualizado", "d": "2026-12-08T00:18:59-05:00"}, {"s": "9e9336b", "m": "Facmit 0.37.2: aviso de firma que no es del titular del RUC", "d": "2026-12-08T00:18:45-05:00"}], "tovelos": [{"s": "2ceda05", "m": "README: el demo y el sitio de Tovel están en tovelsoftware.com", "d": "2026-12-10T16:41:32-05:00"}, {"s": "7eaac67", "m": "Firma en el arranque y README: versión anterior en la rama v1-enfoco", "d": "2026-12-09T20:46:49-05:00"}, {"s": "a503f46", "m": "No versionar el grafo local de graphify (se regenera con graphify update .)", "d": "2026-12-09T20:45:23-05:00"}, {"s": "70e3b54", "m": "Tovel OS 2.0: reescritura completa del simulador de escritorio", "d": "2026-12-09T20:44:16-05:00"}, {"s": "e8ca0e9", "m": "CLAUDE.md: memoria de Tovel (dónde está el proyecto y cómo registrar cada cambio)", "d": "2026-11-25T22:59:18-05:00"}, {"s": "58d059d", "m": "Instalar skill security-audit (Cloudflare)", "d": "2026-11-23T06:39:56-05:00"}, {"s": "0100552", "m": "Instalar skill graphify (grafo de conocimiento del proyecto)", "d": "2026-11-21T06:53:48-05:00"}, {"s": "e817f37", "m": "modern-web-guidance: añadir archivos de la skill", "d": "2026-11-18T00:21:20-05:00"}, {"s": "d8b34d0", "m": "Instalar skill modern-web-guidance (Google Chrome)", "d": "2026-11-18T00:20:06-05:00"}, {"s": "f7c9396", "m": "Agrega las skills de diseño e interfaces de Emil Kowalski", "d": "2026-11-10T06:37:43-05:00"}, {"s": "ca77258", "m": "Capturas del proyecto en el README", "d": "2026-10-10T23:53:16-05:00"}, {"s": "1e1f096", "m": "Publicación inicial del proyecto", "d": "2026-10-10T23:26:44-05:00"}], "vytrafit": [{"s": "35ca76d", "m": "Capturas nuevas de la interfaz en el README y texto de la biblioteca (1.326 ejercicios)", "d": "2026-12-09T20:21:37-05:00"}, {"s": "96fe414", "m": "README al día y fuera capturas sueltas", "d": "2026-12-09T20:11:52-05:00"}, {"s": "ff85344", "m": "«Tu música»: controlar Spotify, YouTube Music o Apple Music desde la app [apk]", "d": "2026-12-04T14:42:15-05:00"}, {"s": "2422b78", "m": "Intro animada al abrir la app y tonos nuevos (campanas en vez del pitido) [apk]", "d": "2026-11-28T22:34:34-05:00"}, {"s": "95fff1a", "m": "Se quita el personaje 3D y las insignias pasan a primer plano [apk]", "d": "2026-11-28T21:56:10-05:00"}, {"s": "a5ad09a", "m": "Planificación por semanas (mesociclos) y plan de volumen de 12 semanas de Andersson [apk]", "d": "2026-11-28T20:54:12-05:00"}, {"s": "ea14a4f", "m": "Belt squat y sentadilla péndulo con animaciones de Gym visual [apk]", "d": "2026-11-28T19:37:50-05:00"}, {"s": "78c635c", "m": "Sentadilla péndulo: animación propia con el personaje 3D [apk]", "d": "2026-11-28T19:17:17-05:00"}, {"s": "5b3d049", "m": "App: estilo neón, seguimiento entre sesiones, nutrición, programas por fases y notas de voz [apk]", "d": "2026-11-27T23:14:23-05:00"}, {"s": "22a27cf", "m": "Web y servidor: estilo neón, seguimiento entre sesiones y automatizaciones", "d": "2026-11-27T22:49:52-05:00"}, {"s": "dcde330", "m": "Medios: ruta de public_html en Hostinger (hbuilds/versions)", "d": "2026-11-27T22:18:03-05:00"}, {"s": "32505df", "m": "Medios: buscar también en ~/domains/*/public_html y registrar dónde busca", "d": "2026-11-27T22:16:16-05:00"}, {"s": "bdeb66e", "m": "Medios: revisar la carpeta de importación cada 2 minutos", "d": "2026-11-27T22:07:54-05:00"}, {"s": "24d017c", "m": "Biblioteca de ejercicios v2: 1.324 ejercicios con animación [apk]", "d": "2026-11-27T22:04:37-05:00"}, {"s": "7d5a5da", "m": "CLAUDE.md: memoria de Tovel (dónde está el proyecto y cómo registrar cada cambio)", "d": "2026-11-25T22:59:44-05:00"}, {"s": "40804aa", "m": "Personaje 3D: corrige deformación (enlace del esqueleto en pose base)", "d": "2026-11-24T08:04:32-05:00"}, {"s": "37651e3", "m": "Personaje 3D realista (MakeHuman) con ejercicios animados en la app [apk]", "d": "2026-11-24T01:35:29-05:00"}, {"s": "b0164b9", "m": "skills-lock: recuperar la entrada de modern-web-guidance", "d": "2026-11-23T06:40:50-05:00"}, {"s": "f8e48bd", "m": "Instalar skill security-audit (Cloudflare)", "d": "2026-11-23T06:39:44-05:00"}, {"s": "b7624fd", "m": "Android: AGP 9.1.1 (mínimo de la nueva versión de Flutter) [apk]", "d": "2026-11-21T18:27:22-05:00"}, {"s": "4ed030e", "m": "Récords editables, música sin pausas, avisos de la cuenta abierta, recordatorios en hora local y perfil de entrenador del admin [apk]", "d": "2026-11-21T18:24:52-05:00"}, {"s": "8e73f65", "m": "Instalar skill graphify (grafo de conocimiento del proyecto)", "d": "2026-11-21T06:53:43-05:00"}, {"s": "6b54280", "m": "modern-web-guidance: añadir archivos de la skill", "d": "2026-11-18T00:21:13-05:00"}, {"s": "652d40a", "m": "Instalar skill modern-web-guidance (Google Chrome)", "d": "2026-11-18T00:19:51-05:00"}], "radical": [{"s": "b73fc91", "m": "CLAUDE.md: memoria de Tovel (dónde está el proyecto y cómo registrar cada cambio)", "d": "2026-11-25T22:59:30-05:00"}, {"s": "52d2856", "m": "Instalar skill security-audit (Cloudflare)", "d": "2026-11-23T06:40:12-05:00"}, {"s": "d4932b6", "m": "Instalar skill graphify (grafo de conocimiento del proyecto)", "d": "2026-11-21T06:53:56-05:00"}, {"s": "4d2e44a", "m": "modern-web-guidance: añadir archivos de la skill", "d": "2026-11-18T00:21:31-05:00"}, {"s": "e173a88", "m": "Instalar skill modern-web-guidance (Google Chrome)", "d": "2026-11-18T00:20:31-05:00"}, {"s": "51c0c8b", "m": "Agrega las skills de diseño e interfaces de Emil Kowalski", "d": "2026-11-10T06:37:35-05:00"}, {"s": "2680eba", "m": "Capturas del proyecto en el README", "d": "2026-10-11T00:23:47-05:00"}, {"s": "e27aa37", "m": "Capturas del proyecto en el README", "d": "2026-10-10T23:53:12-05:00"}, {"s": "13ff1d9", "m": "Publicación inicial del proyecto", "d": "2026-10-10T23:26:22-05:00"}], "ahorro": [{"s": "d0b9368", "m": "Ahorro Android: ficha de Play actualizada en Play Console", "d": "2026-12-10T07:15:53-05:00"}, {"s": "8368a6c", "m": "Ahorro Android: 1.0.2 en prueba interna y Alpha", "d": "2026-12-10T07:00:08-05:00"}, {"s": "04cebd6", "m": "Ahorro Android 1.0.2: verde más suave (#8BC270), ficha de Play actualizada", "d": "2026-12-09T23:10:03-05:00"}, {"s": "7072a66", "m": "Ahorro Android: ficha de Play con el diseño 1.0.1 (capturas y gráfico destacado es/en)", "d": "2026-12-09T22:31:33-05:00"}, {"s": "cff6707", "m": "Ahorro Android: 1.0.1 enviada a revisión (prueba cerrada Alpha)", "d": "2026-12-09T22:15:14-05:00"}, {"s": "1ee11ac", "m": "Android 1.0.1 en prueba interna y lista para la prueba cerrada", "d": "2026-12-09T21:05:54-05:00"}, {"s": "e7d8bc3", "m": "Android 1.0.1: rediseño oscuro con lima, casillas enteras, retiros, categorías, recordatorios, logros y respaldo en Google Drive", "d": "2026-12-09T21:02:27-05:00"}, {"s": "f09a7a6", "m": "Android: 12 testers alcanzados en la prueba cerrada", "d": "2026-12-07T07:31:29-05:00"}, {"s": "a5702b4", "m": "Android: datos para Testers Community (modo gratis)", "d": "2026-12-06T23:07:28-05:00"}, {"s": "4cc60ab", "m": "Android: prueba cerrada aprobada y activa", "d": "2026-12-06T05:05:59-05:00"}, {"s": "6f7cfbb", "m": "Android: app enviada a revisión de Google", "d": "2026-12-04T21:54:51-05:00"}, {"s": "830f525", "m": "Android: prueba cerrada lista con Testers Community (sin enviar)", "d": "2026-12-04T21:51:59-05:00"}, {"s": "619e516", "m": "Android: ficha completa, Ahorro Pro, códigos para revisores y declaraciones de Play terminadas", "d": "2026-12-04T16:43:56-05:00"}, {"s": "3bc9981", "m": "Android: quitar script de memoria ya aplicado", "d": "2026-12-04T16:14:52-05:00"}, {"s": "224f699", "m": "Android: app creada en Play Console (prueba interna 1.0.0), Firebase y AdMob reales", "d": "2026-12-04T16:13:57-05:00"}, {"s": "bb6a7e0", "m": "Notas para la memoria de Tovel: metas compartidas (la Mac se desconectó)", "d": "2026-12-04T10:04:08-05:00"}, {"s": "6e7a1a3", "m": "Android: metas compartidas (Firebase, código de invitación, moderador, integrantes, aportes con aviso e historial por participante)", "d": "2026-12-04T10:03:23-05:00"}, {"s": "ec4727d", "m": "Android: «Tus metas, a salvo» en Ajustes (sin cuentas): copia automática de Google, guardar y recuperar mis metas", "d": "2026-12-04T09:10:43-05:00"}, {"s": "95f2fb4", "m": "Repo con las dos apps: README y CLAUDE.md incluyen Android; guías de Android apuntan a android/ en este repo", "d": "2026-12-04T07:59:28-05:00"}, {"s": "2f79096", "m": "Agrega la app Android (Kotlin, Compose) en android/ con su historial", "d": "2026-12-04T07:58:25-05:00"}, {"s": "1f31e0c", "m": "Pulido final: capturas automáticas (Roborazzi), diseño de tablet y letra grande, montos compactos, \"Casilla N\", widget con colores del tema ", "d": "2026-12-04T07:49:45-05:00"}, {"s": "38addda", "m": "Fase 4: lint y ktlint limpios, contraste AA, R8 verificado, entrega para Play, privacidad, memoria de Tovel y resumen final", "d": "2026-12-04T02:02:01-05:00"}, {"s": "267bcb6", "m": "Fase 3: pruebas de Room, migración, repositorio, respaldo, facturación, PDF y flujos de interfaz; corrige 4 errores hallados", "d": "2026-12-04T01:31:42-05:00"}, {"s": "ac2950a", "m": "Fase 2: datos (Room v2, DataStore, respaldo), facturación, anuncios, widget, PDF e interfaz completa", "d": "2026-12-04T01:06:21-05:00"}]};window.SNAP_DATE='10 dic 2026';</script>
 <script type="module">
 import * as THREE from 'three';
@@ -138,17 +147,19 @@ const A = window.AREAS, $ = (s) => document.querySelector(s);
 const byId = Object.fromEntries(A.map((a) => [a.id, a]));
 const USER = 'AnderssonT-var';
 const FLOORS = [
-  { id: 'tovel', n: 'Tovel', sub: 'La empresa: nueve áreas, cada una con su agente de IA.', k: '#F2542D', tipo: 'empresa' },
-  { id: 'sitio', n: 'Sitio de Tovel', sub: 'tovelsoftware.com, el portafolio y los demos.', k: '#FFB627', repo: 'AnderssonT-var.github', url: 'https://tovelsoftware.com/' },
-  { id: 'tovelos', n: 'Tovel OS', sub: 'Un sistema de escritorio completo dentro del navegador.', k: '#19B5A5', repo: 'macos-simulator', url: 'https://tovelsoftware.com/demos/macos/' },
-  { id: 'vytrafit', n: 'VYTRAFIT', sub: 'Entrenamiento con licencias para entrenadores.', k: '#22C55E', repo: 'fitcoach-pro', url: 'https://vytra.fit' },
-  { id: 'radical', n: 'RADICAL', sub: 'La red social de la marca.', k: '#A78BFA', repo: 'radical-red-social', url: 'https://radicalapparel.club' },
-  { id: 'ahorro', n: 'Ahorro', sub: 'App de ahorro para iPhone y Android.', k: '#38BDF8', repo: 'ahorro-ios', url: 'https://tovelsoftware.com/demos/ahorro/' },
-  { id: 'facmit', n: 'Facmit', sub: 'Facturación electrónica para Ecuador.', k: '#4C9AFF', privado: true, url: 'https://facmit.com' },
-  { id: 'clickse', n: 'Click S&E', sub: 'Tienda en línea con pedidos por WhatsApp.', k: '#F472B6', oculto: true, url: 'https://clickshopse.com' },
-  { id: 'monitor', n: 'Monitor de facturas', sub: 'Envío de facturas por WhatsApp para un taller.', k: '#C89B6C', oculto: true, url: 'https://tovelsoftware.com/demos/monitor/' },
+  { id: 'tovel', n: 'Tovel', sub: 'La empresa: nueve áreas, cada una con su agente.', k: '#F2542D' },
+  { id: 'sitio', n: 'Sitio de Tovel', sub: 'tovelsoftware.com, el portafolio y los demos.', k: '#FFB627', repo: 'AnderssonT-var.github' },
+  { id: 'tovelos', n: 'Tovel OS', sub: 'Un escritorio completo dentro del navegador.', k: '#19B5A5', repo: 'macos-simulator' },
+  { id: 'vytrafit', n: 'VYTRAFIT', sub: 'Entrenamiento con licencias para entrenadores.', k: '#22C55E', repo: 'fitcoach-pro' },
+  { id: 'radical', n: 'RADICAL', sub: 'La red social de la marca.', k: '#A78BFA', repo: 'radical-red-social' },
+  { id: 'ahorro', n: 'Ahorro', sub: 'App de ahorro para iPhone y Android.', k: '#38BDF8', repo: 'ahorro-ios' },
+  { id: 'facmit', n: 'Facmit', sub: 'Facturación electrónica para Ecuador.', k: '#4C9AFF', privado: true },
+  { id: 'clickse', n: 'Click S&E', sub: 'Tienda en línea con pedidos por WhatsApp.', k: '#F472B6', oculto: true },
+  { id: 'monitor', n: 'Monitor de facturas', sub: 'Envío de facturas por WhatsApp para un taller.', k: '#C89B6C', oculto: true },
 ];
+const NUM = (f) => FLOORS.length - FLOORS.indexOf(f);
 const ORDER = ['direccion', 'desarrollo', 'infraestructura', 'diseno', 'calidad', 'labs', 'ventas', 'soporte', 'memoria'];
+const SHORT = { direccion: 'Dirección', desarrollo: 'Desarrollo', infraestructura: 'Infraestructura', diseno: 'Diseño', calidad: 'Calidad', labs: 'Labs', ventas: 'Ventas', soporte: 'Soporte', memoria: 'Memoria' };
 const RULES = [
   ['memoria', /memoria|bit[aá]cora|readme|\bdocs?\b|notas|historial|leeme/i],
   ['infraestructura', /despliegue|deploy|dominio|hosting|htaccess|servidor|\bdns\b|\bssl\b|redirig|github pages|versionar|graphify|grafo|respaldo/i],
@@ -160,6 +171,13 @@ const RULES = [
 ];
 const classify = (m) => (RULES.find(([, re]) => re.test(m)) || ['desarrollo'])[0];
 const ago = (iso) => { const s = (Date.now() - new Date(iso)) / 1000; if (s < 3600) return `hace ${Math.max(1, Math.round(s / 60))} min`; if (s < 86400) return `hace ${Math.round(s / 3600)} h`; const d = Math.round(s / 86400); return d < 31 ? `hace ${d} ${d === 1 ? 'día' : 'días'}` : new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ───────── Partida guardada (solo en este navegador) ───────── */
+const COLORS = ['#F2542D', '#4C9AFF', '#19B5A5', '#A78BFA', '#FFB627'];
+const S = { name: '', color: COLORS[0], talked: [], floors: [], tokens: [], coffee: false, done: false };
+try { Object.assign(S, JSON.parse(localStorage.getItem('tovel.oficina.juego') || '{}')); } catch { /* sin almacenamiento */ }
+const save = () => { try { localStorage.setItem('tovel.oficina.juego', JSON.stringify(S)); } catch { /* sin almacenamiento */ } };
 
 /* ───────── Datos: últimos cambios publicados de cada proyecto ───────── */
 const cache = {};
@@ -180,104 +198,158 @@ async function loadFloor(f) {
   return (cache[f.id] = { state, commits: commits || [] });
 }
 
-/* ───────── Estado ───────── */
-let floor = FLOORS[0], data = { state: 'empresa', commits: [] }, per = {}, sel = null, apply3d = () => {};
-const flist = $('#flist'), labels = $('#labels'), nogl = $('#nogl');
-FLOORS.forEach((f, i) => { const b = document.createElement('button'); b.className = 'fl'; b.dataset.id = f.id; b.style.setProperty('--k', f.k); b.innerHTML = `<i>${FLOORS.length - i}</i><span><b>${f.n}</b><em>${f.sub}</em></span><u></u>`; b.onclick = () => goFloor(f.id); flist.appendChild(b); });
-const tags = ORDER.map((id) => { const a = byId[id], t = document.createElement('div'); t.className = 'tag'; t.dataset.id = id; t.style.setProperty('--k', a.color); t.innerHTML = `<button class="bub" hidden><small></small><span></span></button><button class="nm"><i></i><span class="lg">${a.nombre.replace('Recepción y ', '').replace('Archivo y ', '')}</span><span class="sm">${({ infraestructura: 'Infra', direccion: 'Dirección', desarrollo: 'Código', diseno: 'Diseño', calidad: 'Calidad', labs: 'Labs', ventas: 'Ventas', soporte: 'Soporte', memoria: 'Memoria' })[id]}</span></button>`; t.querySelectorAll('button').forEach((b) => (b.onclick = () => select(id))); labels.appendChild(t); const n = document.createElement('button'); n.innerHTML = `<b>${a.agente.nombre}</b><span>${a.lema}</span>`; n.onclick = () => select(id); nogl.appendChild(n); return t; });
-const fill = (el, list) => { el.innerHTML = ''; list.forEach((t) => { const li = document.createElement('li'); li.textContent = t; el.appendChild(li); }); };
-
-async function goFloor(id, first) {
-  const f = FLOORS.find((x) => x.id === id); if (!f || (f === floor && !first)) return;
-  select(null); floor = f;
-  document.querySelectorAll('.fl').forEach((e) => e.classList.toggle('on', e.dataset.id === id));
-  document.querySelector(`.fl[data-id="${id}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: first ? 'auto' : 'smooth' });
-  $('#f-name').textContent = f.n; $('#f-sub').textContent = f.sub;
-  const st = $('#f-st'); st.querySelector('span').textContent = 'Cargando…'; st.className = 'st off'; st.removeAttribute('href');
-  const d = await loadFloor(f); if (floor !== f) return;
-  data = d; per = Object.fromEntries(ORDER.map((a) => [a, []])); d.commits.forEach((c) => per[classify(c.m)].push(c));
-  const txt = { vivo: `${d.commits.length} cambios recientes · en GitHub`, copia: `Cambios recientes · copia del ${window.SNAP_DATE}`, oculto: 'Su actividad no se muestra en esta vitrina', error: 'No se pudo cargar la actividad ahora', privado: 'Código privado: la actividad no se muestra', empresa: 'Nueve agentes, uno por área' }[d.state];
-  st.querySelector('span').textContent = txt; st.className = 'st' + (d.state === 'vivo' || d.state === 'copia' || d.state === 'empresa' ? '' : ' off');
-  if (f.repo && d.state !== 'privado') st.href = `https://github.com/${USER}/${f.repo}`; else if (f.url) st.href = f.url;
-  document.querySelector(`.fl[data-id="${id}"] u`).textContent = d.commits.length || '';
-  const recent = [...d.commits].slice(0, 3).map((c) => c.s);
-  tags.forEach((t) => { const list = per[t.dataset.id], b = t.querySelector('.bub'); t.classList.toggle('idle', !!f.repo && !list.length);
-    const top = list[0]; b.hidden = !(top && recent.includes(top.s)); if (top) { b.querySelector('small').innerHTML = `<b>Hecho</b>${ago(top.d)}`; b.querySelector('span').textContent = top.m; }
-    else if (d.state === 'empresa' && ['direccion', 'infraestructura', 'soporte'].includes(t.dataset.id)) { b.hidden = false; b.querySelector('small').innerHTML = '<b class="ar">Área</b>qué hace'; b.querySelector('span').textContent = byId[t.dataset.id].lema; } });
-  apply3d(first);
+/* ───────── Interfaz ───────── */
+let floor = FLOORS[0], data = { state: 'empresa', commits: [] }, per = {}, talking = null, busy = false, G = null;
+const labels = $('#labels');
+const tags = ORDER.map((id) => { const a = byId[id], t = document.createElement('div'); t.className = 'tag'; t.style.setProperty('--k', a.color); t.innerHTML = `<div class="bub"><small></small><span></span></div><div class="nm"><i></i>${SHORT[id]}<u hidden>!</u></div>`; labels.appendChild(t); return t; });
+const meTag = document.createElement('div'); meTag.className = 'tag me'; meTag.innerHTML = '<div class="nm"></div>'; labels.appendChild(meTag);
+const paused = () => document.body.classList.contains('pause');
+function setPause() { document.body.classList.toggle('pause', ['#ov-start', '#ov-floors', '#ov-help'].some((s) => !$(s).hidden)); }
+let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
+function missions() {
+  const m = [['Conoce a los nueve agentes', S.talked.length, 9], ['Recorre las nueve plantas', S.floors.length, 9], ['Encuentra la ficha dorada de cada planta', S.tokens.length, 9], ['Tómate un café en la sala', S.coffee ? 1 : 0, 1]];
+  const ok = m.filter((x) => x[1] >= x[2]).length; $('#m-count').textContent = `${ok}/${m.length}`;
+  const L = $('#mis-list'); L.innerHTML = ''; L.style.cssText = 'display:flex;flex-direction:column;gap:9px';
+  m.forEach(([t, n, of]) => { const d = document.createElement('div'); d.className = 'mi' + (n >= of ? ' ok' : ''); d.innerHTML = `<i>${n >= of ? '✓' : ''}</i><div><span></span>${of > 1 ? `<b>${Math.min(n, of)}/${of}</b>` : ''}</div>`; d.querySelector('span').textContent = t; L.appendChild(d); });
+  if (ok === m.length && !S.done) { S.done = true; save(); setTimeout(() => toast('¡Recorrido completo! Ya conoces Tovel por dentro.'), 900); }
 }
-function select(id) {
-  sel = id; document.body.classList.toggle('sel', !!id); $('#panel').classList.toggle('open', !!id); $('#hint').classList.add('off'); labels.classList.toggle('focus', !!id);
-  tags.forEach((t) => t.classList.toggle('on', t.dataset.id === id));
-  if (!id) return;
-  const a = byId[id], g = a.agente; document.documentElement.style.setProperty('--c', a.color);
-  $('#a-name').textContent = g.nombre; $('#a-file').textContent = g.archivo; $('#a-res').textContent = g.resumen; $('#a-ask').textContent = 'Ejemplo de encargo: ' + g.pide;
-  fill($('#a-puede'), g.puede); fill($('#a-lim'), g.limites);
-  const term = $('#a-term'), list = per[id] || []; term.innerHTML = '';
-  $('#a-acth').textContent = floor.repo && data.state !== 'privado' ? `Área de ${a.nombre} en ${floor.n}` : `Área de ${a.nombre}`;
-  const line = (h, t, cls) => { const l = document.createElement('div'); l.className = 'l'; if (h) { const s = document.createElement('span'); s.className = 'h'; s.append(...h); l.appendChild(s); } const b = document.createElement('span'); if (cls) b.className = cls; b.textContent = t; l.appendChild(b); term.appendChild(l); };
-  if (list.length) list.slice(0, 8).forEach((c) => { const link = document.createElement('a'); link.href = `https://github.com/${USER}/${floor.repo}/commit/${c.s}`; link.target = '_blank'; link.rel = 'noopener'; link.textContent = c.s; line([link, ` · ${ago(c.d)}`], '✓ ' + c.m, 'ok'); });
-  else if (data.state === 'privado') line(null, `El código de ${floor.n} es privado, así que aquí no se muestra su actividad.`, 'dim');
-  else if (data.state === 'oculto') line(null, `La actividad de ${floor.n} no se muestra en esta vitrina.`, 'dim');
-  else if (data.state === 'error') line(null, 'No se pudo cargar la actividad ahora. Vuelve a intentarlo en un rato.', 'dim');
-  else if (data.state === 'empresa') line(null, a.lema + ' ' + a.hace.join(' '), '');
-  else line(null, 'Sin cambios recientes de esta área en este proyecto.', 'dim');
-  $('.p-body').scrollTop = 0;
+function hud() {
+  $('#f-num').textContent = NUM(floor); $('#f-num').style.background = floor.k; $('#f-name').textContent = floor.n;
+  $('#f-st').textContent = { vivo: `${data.commits.length} cambios · en GitHub`, copia: `copia del ${window.SNAP_DATE}`, error: 'sin conexión con GitHub', privado: 'código privado', oculto: 'sin actividad pública', empresa: 'nueve agentes' }[data.state];
+  tags.forEach((t, i) => { const id = ORDER[i], list = per[id] || [], b = t.querySelector('.bub'), top = list[0]; t.classList.toggle('idle', !!floor.repo && !list.length);
+    t.querySelector('u').hidden = S.talked.includes(id);
+    if (top) { b.classList.add('has'); b.querySelector('small').innerHTML = `<b>Hecho</b>${ago(top.d)}`; b.querySelector('span').textContent = top.m; }
+    else if (data.state === 'empresa') { b.classList.add('has'); b.querySelector('small').innerHTML = '<b class="ar">Área</b>qué hace'; b.querySelector('span').textContent = byId[id].lema; }
+    else b.classList.remove('has'); });
+  meTag.querySelector('.nm').textContent = S.name || 'Visitante';
+  missions();
 }
-$('#close').onclick = () => select(null); $('#home').onclick = () => select(null);
-addEventListener('keydown', (e) => { if (e.key === 'Escape') select(null); });
+/* Diálogo con un agente */
+function talk(id, mode = 'hola') {
+  const a = byId[id], g = a.agente, list = per[id] || []; talking = id; document.body.classList.add('talk'); $('#dlg').hidden = false; $('#mis').hidden = true;
+  document.documentElement.style.setProperty('--c', a.color); $('#d-name').textContent = g.nombre; $('#d-file').textContent = `${g.archivo} · planta ${NUM(floor)}, ${floor.n}`;
+  if (!S.talked.includes(id)) { S.talked.push(id); save(); hud(); if (S.talked.length < 9) toast(`Agentes conocidos: ${S.talked.length}/9`); }
+  const B = $('#d-body'); B.innerHTML = ''; B.scrollTop = 0;
+  const p = (t) => { const e = document.createElement('p'); e.textContent = t; B.appendChild(e); };
+  const ul = (items) => { const u = document.createElement('ul'); items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; u.appendChild(li); }); B.appendChild(u); };
+  if (mode === 'hola') {
+    p(`Hola, ${S.name || 'visitante'}. Soy el ${g.nombre}. ${a.lema}`);
+    if (list.length) p(`Lo último publicado de mi área en ${floor.n}: «${list[0].m}» (${ago(list[0].d)}).`);
+    else if (data.state === 'privado') p(`El código de ${floor.n} es privado, así que de esta planta no puedo contarte los cambios.`);
+    else if (data.state === 'oculto') p(`La actividad de ${floor.n} no se muestra en esta oficina.`);
+    else if (data.state === 'empresa') p('Sube por el ascensor a la planta de un proyecto y te cuento qué se hizo ahí.');
+    else if (data.state === 'error') p('Ahora mismo no pude consultar los cambios. Vuelve en un rato.');
+    else p(`En ${floor.n} no hay cambios recientes de mi área.`);
+  } else if (mode === 'hecho') {
+    if (list.length) { const T = document.createElement('div'); T.className = 'term'; list.slice(0, 6).forEach((c) => { const l = document.createElement('div'); l.className = 'l'; const h = document.createElement('span'); h.className = 'h'; const k = document.createElement('a'); k.href = `https://github.com/${USER}/${floor.repo}/commit/${c.s}`; k.target = '_blank'; k.rel = 'noopener'; k.textContent = c.s; h.append(k, ` · ${ago(c.d)}`); const m = document.createElement('span'); m.className = 'ok'; m.textContent = '✓ ' + c.m; l.append(h, m); T.appendChild(l); }); B.appendChild(T); }
+    else p(data.state === 'empresa' ? a.hace.join(' ') : data.state === 'privado' ? `El código de ${floor.n} es privado.` : data.state === 'oculto' ? `La actividad de ${floor.n} no se muestra aquí.` : 'No hay cambios recientes de mi área en esta planta.');
+  } else if (mode === 'puede') { p(g.resumen); ul(g.puede); p('Ejemplo de encargo: ' + g.pide); }
+  else { p('Esto no lo hago:'); ul(g.limites); }
+  const O = $('#d-opts'); O.innerHTML = '';
+  [['hola', 'Saludar'], ['hecho', floor.repo ? '¿Qué se hizo aquí?' : '¿Qué hace tu área?'], ['puede', '¿Qué puedes hacer?'], ['no', '¿Qué no haces?']].forEach(([m, t]) => { const b = document.createElement('button'); b.className = 'opt' + (m === mode ? ' on' : ''); b.textContent = t; b.onclick = () => talk(id, m); O.appendChild(b); });
+  const bye = document.createElement('button'); bye.className = 'opt go'; bye.textContent = 'Seguir caminando'; bye.onclick = endTalk; O.appendChild(bye);
+}
+function endTalk() { talking = null; document.body.classList.remove('talk'); $('#dlg').hidden = true; }
+$('#d-close').onclick = endTalk;
+/* Ascensor */
+const flist = $('#flist');
+FLOORS.forEach((f) => { const b = document.createElement('button'); b.className = 'fl'; b.dataset.id = f.id; b.style.setProperty('--k', f.k); b.innerHTML = `<i>${NUM(f)}</i><span><b></b><em></em></span><u></u>`; b.querySelector('b').textContent = f.n; b.querySelector('em').textContent = f.sub; b.onclick = () => { $('#ov-floors').hidden = true; setPause(); travel(f.id); }; flist.appendChild(b); });
+function openFloors() { endTalk(); document.querySelectorAll('.fl').forEach((e) => { e.classList.toggle('on', e.dataset.id === floor.id); e.querySelector('u').textContent = S.floors.includes(e.dataset.id) ? '✓' : ''; }); $('#ov-floors').hidden = false; setPause(); }
+async function travel(id, first) {
+  const f = FLOORS.find((x) => x.id === id); if (!f || busy || (f === floor && !first)) return; busy = true;
+  if (!first) { $('#fade').classList.add('on'); await wait(300); }
+  floor = f; const d = await loadFloor(f); data = d; per = Object.fromEntries(ORDER.map((a) => [a, []])); d.commits.forEach((c) => per[classify(c.m)].push(c));
+  if (!S.floors.includes(id)) { S.floors.push(id); save(); }
+  hud(); G?.enter();
+  $('#fade').classList.remove('on'); busy = false; if (!first) toast(`Planta ${NUM(f)} · ${f.n}`);
+}
+$('#b-floor').onclick = openFloors;
+$('#b-mis').onclick = () => { $('#mis').hidden = !$('#mis').hidden; };
+$('#b-help').onclick = () => { $('#ov-help').hidden = false; setPause(); };
+$('#b-char').onclick = () => { $('#ov-help').hidden = true; $('#ov-start').hidden = false; setPause(); };
+document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => { b.closest('.ov').hidden = true; setPause(); }));
+/* Personaje */
+const sw = $('#sw'); COLORS.forEach((c) => { const b = document.createElement('button'); b.style.setProperty('--s', c); b.setAttribute('aria-label', 'Color ' + c); b.onclick = () => { S.color = c; pick(); G?.dress(); }; sw.appendChild(b); });
+const pick = () => [...sw.children].forEach((b, i) => b.classList.toggle('on', COLORS[i] === S.color)); pick();
+$('#p-name').value = S.name;
+function start() { S.name = $('#p-name').value.trim().slice(0, 14); save(); $('#ov-start').hidden = true; setPause(); hud(); G?.dress(); $('#p-name').blur(); if (!S.floors.length || S.floors.length === 1 && !S.talked.length) toast('Acércate a un agente y habla con él'); }
+$('#b-start').onclick = start; $('#p-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') start(); });
 
-/* ───────── Escena 3D ───────── */
+/* ───────── Mundo 3D ───────── */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true }); } catch { document.body.classList.add('nogl'); }
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true }); } catch { $('#ov-start').querySelector('p').textContent = 'Tu navegador no pudo abrir la oficina en 3D. Prueba con otro navegador o dispositivo.'; $('#b-start').hidden = true; }
 if (renderer) {
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#F3ECE0');
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
-const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 200);
+const cam = new THREE.PerspectiveCamera(32, 1, 0.5, 200);
 scene.add(new THREE.HemisphereLight('#ffffff', '#d8c9b0', 1.25));
-const sun = new THREE.DirectionalLight('#fff1d8', 1.9); sun.position.set(12, 24, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 70 }); sun.shadow.bias = -0.0018; sun.shadow.normalBias = 0.09; sun.shadow.radius = 3; scene.add(sun);
+const sun = new THREE.DirectionalLight('#fff1d8', 1.9); sun.position.set(14, 26, 16); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 80 }); sun.shadow.bias = -0.0018; sun.shadow.normalBias = 0.09; sun.shadow.radius = 3; scene.add(sun);
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, metalness: 0.02, ...o });
-const mat = { floor: M('#FBF6EC'), wall: M('#FFFDF8'), base: M('#D9CDB8'), wood: M('#D9AE7E'), woodD: M('#A97E55'), ink: M('#23262D'), metal: M('#9AA1AD', { metalness: 0.45, roughness: 0.4 }), white: M('#FFFFFF'), plant: M('#48A56B'), pot: M('#C96F47'), glass: M('#BFE6F7', { transparent: true, opacity: 0.55, roughness: 0.1 }) };
+const mat = { floor: M('#FBF6EC'), wall: M('#FFFDF8'), base: M('#D9CDB8'), wood: M('#D9AE7E'), woodD: M('#A97E55'), ink: M('#23262D'), metal: M('#9AA1AD', { metalness: 0.45, roughness: 0.4 }), white: M('#FFFFFF'), plant: M('#48A56B'), pot: M('#C96F47'), glass: M('#BFE6F7', { transparent: true, opacity: 0.45, roughness: 0.1 }), sofa: M('#3A3F4A') };
 function box(g, w, h, d, x, y, z, m, ry = 0) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y + h / 2, z); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; g.add(o); return o; }
 function cyl(g, r, h, x, y, z, m, r2 = r) { const o = new THREE.Mesh(new THREE.CylinderGeometry(r2, r, h, 20), m); o.position.set(x, y + h / 2, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; }
 function sub(g, x, z, ry = 0) { const o = new THREE.Group(); o.position.set(x, 0, z); o.rotation.y = ry; g.add(o); return o; }
-function plant(g, x, z, s = 1) { const o = sub(g, x, z); o.scale.setScalar(s); cyl(o, 0.22, 0.36, 0, 0, 0, mat.pot, 0.28); [[0, 0.66, 0, 0.38], [0.2, 0.52, 0.1, 0.26], [-0.18, 0.5, -0.08, 0.28], [0.02, 0.94, -0.04, 0.26]].forEach(([a, b, c, r]) => { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat.plant); l.position.set(a, b, c); l.castShadow = true; o.add(l); }); }
+const col = []; const solid = (x, z, hx, hz) => col.push({ x, z, hx, hz });
+function plant(x, z, s = 1.25) { const o = sub(world, x, z); o.scale.setScalar(s); cyl(o, 0.22, 0.36, 0, 0, 0, mat.pot, 0.28); [[0, 0.66, 0, 0.38], [0.2, 0.52, 0.1, 0.26], [-0.18, 0.5, -0.08, 0.28], [0.02, 0.94, -0.04, 0.26]].forEach(([a, b, c, r]) => { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat.plant); l.position.set(a, b, c); l.castShadow = true; o.add(l); }); solid(x, z, 0.36, 0.36); }
+function decal(text, x, z, w = 4) { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 8), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.045, z); world.add(m);
+  const draw = () => { const g = c.getContext('2d'); g.clearRect(0, 0, 512, 64); g.fillStyle = '#B3A791'; g.font = "600 34px 'JetBrains Mono', monospace"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 34); t.needsUpdate = true; }; draw(); document.fonts?.ready.then(draw); }
 
 const world = new THREE.Group(); scene.add(world);
-const FW = 19, FD = 13.5;
-const slab = box(world, FW + 0.6, 0.6, FD + 0.6, 0, -0.6, 0, mat.base); slab.castShadow = false;
-const fl = box(world, FW, 0.08, FD, 0, -0.06, 0, mat.floor); fl.castShadow = false;
-const accent = M('#F2542D'), accentSoft = new THREE.MeshStandardMaterial({ color: '#F2542D', roughness: 1 });
-box(world, FW + 0.3, 2.6, 0.18, 0, 0, -FD / 2 - 0.09, mat.wall); box(world, 0.18, 2.6, FD, -FW / 2 - 0.09, 0, 0, mat.wall);
-box(world, FW + 0.3, 0.08, 0.24, 0, 2.6, -FD / 2 - 0.09, accent); box(world, 0.24, 0.08, FD, -FW / 2 - 0.09, 2.6, 0, accent);
-[-3.4, 0.1, 3.6].forEach((z) => { box(world, 0.06, 1.3, 2.3, -FW / 2 + 0.02, 0.9, z, mat.glass).castShadow = false; box(world, 0.08, 0.07, 2.5, -FW / 2 + 0.03, 0.83, z, mat.metal); box(world, 0.08, 0.07, 2.5, -FW / 2 + 0.03, 2.2, z, mat.metal); });
-const rug = box(world, 13.6, 0.02, 10.6, -1.6, 0.03, 0.4, accentSoft); rug.castShadow = false;
+const FW = 26, FD = 16, BX = FW / 2 - 0.45, BZ = FD / 2 - 0.45;
+box(world, FW + 0.6, 0.6, FD + 0.6, 0, -0.6, 0, mat.base).castShadow = false;
+box(world, FW, 0.08, FD, 0, -0.06, 0, mat.floor).castShadow = false;
+const accent = M('#F2542D'), accentSoft = new THREE.MeshStandardMaterial({ color: '#F2542D', roughness: 1 }), accentGlow = M('#F2542D', { emissive: '#F2542D', emissiveIntensity: 0.5 });
+box(world, FW + 0.3, 2.7, 0.18, 0, 0, -FD / 2 - 0.09, mat.wall); box(world, 0.18, 2.7, FD, -FW / 2 - 0.09, 0, 0, mat.wall);
+box(world, FW + 0.3, 0.08, 0.24, 0, 2.7, -FD / 2 - 0.09, accent); box(world, 0.24, 0.08, FD, -FW / 2 - 0.09, 2.7, 0, accent);
+[-4.6, -0.6, 3.4].forEach((z) => { box(world, 0.06, 1.3, 2.6, -FW / 2 + 0.02, 0.9, z, mat.glass).castShadow = false; box(world, 0.08, 0.07, 2.8, -FW / 2 + 0.03, 0.83, z, mat.metal); box(world, 0.08, 0.07, 2.8, -FW / 2 + 0.03, 2.2, z, mat.metal); });
+box(world, 16.6, 0.02, 11.4, -4.4, 0.03, 0.1, accentSoft).castShadow = false;
 /* Rótulo de la planta */
 const signC = document.createElement('canvas'); signC.width = 1024; signC.height = 256; const signT = new THREE.CanvasTexture(signC); signT.colorSpace = THREE.SRGBColorSpace; signT.anisotropy = 8;
-const sign = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 1.8), new THREE.MeshStandardMaterial({ map: signT, roughness: 0.9 })); sign.position.set(-1.6, 1.45, -FD / 2 + 0.02); world.add(sign);
-function drawSign() { const g = signC.getContext('2d'); g.fillStyle = '#14161A'; g.fillRect(0, 0, 1024, 256); g.fillStyle = floor.k; g.fillRect(0, 0, 22, 256); g.fillStyle = '#F4EEE4'; g.font = "700 112px 'Space Grotesk', system-ui, sans-serif"; g.textBaseline = 'middle'; let n = floor.n; while (g.measureText(n).width > 940 && n.length > 4) n = n.slice(0, -2); g.fillText(n, 60, 108); g.fillStyle = '#A39D93'; g.font = "500 40px 'JetBrains Mono', monospace"; g.fillText(`planta ${FLOORS.length - FLOORS.indexOf(floor)} · tovel`, 62, 200); signT.needsUpdate = true; }
-/* Rincón de descanso */
-{ const g = sub(world, 7.7, 0); const so = sub(g, 0.5, -3.6, 0); box(so, 2.4, 0.38, 0.9, 0, 0.1, 0, M('#3A3F4A')); box(so, 2.4, 0.5, 0.22, 0, 0.48, -0.34, M('#3A3F4A')); [-0.6, 0.6].forEach((x) => box(so, 1.0, 0.12, 0.62, x, 0.48, 0.06, accent)); const t = sub(g, 0.5, -1.9); cyl(t, 0.5, 0.05, 0, 0.42, 0, mat.white); cyl(t, 0.05, 0.42, 0, 0, 0, mat.metal); cyl(t, 0.07, 0.11, 0.15, 0.47, 0.05, M('#F2542D')); const c = sub(g, 1.1, 1.3); box(c, 0.7, 1.0, 2.2, 0, 0, 0, mat.woodD); box(c, 0.76, 0.06, 2.3, 0, 1.0, 0, mat.white); box(c, 0.36, 0.44, 0.34, 0, 1.06, -0.6, mat.ink); cyl(c, 0.06, 0.1, -0.05, 1.06, 0.1, mat.white); cyl(c, 0.06, 0.1, 0.1, 1.06, 0.35, mat.white); const w = sub(g, 1.2, 4.6); cyl(w, 0.22, 0.85, 0, 0, 0, mat.white); cyl(w, 0.2, 0.42, 0, 0.85, 0, mat.glass); plant(g, -0.2, 5.2, 1.5); plant(g, 1.3, -5.4, 1.2); plant(world, -8.4, 5.6, 1.3); }
-/* Puestos */
-const slots = [], hits = [], screens = [];
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 1.8), new THREE.MeshStandardMaterial({ map: signT, roughness: 0.9 })); sign.position.set(-4, 1.5, -FD / 2 + 0.02); world.add(sign);
+function drawSign() { const g = signC.getContext('2d'); g.fillStyle = '#14161A'; g.fillRect(0, 0, 1024, 256); g.fillStyle = floor.k; g.fillRect(0, 0, 22, 256); g.fillStyle = '#F4EEE4'; g.font = "700 112px 'Space Grotesk', system-ui, sans-serif"; g.textBaseline = 'middle'; g.textAlign = 'left'; let n = floor.n; while (g.measureText(n).width > 940 && n.length > 4) n = n.slice(0, -2); g.fillText(n, 60, 108); g.fillStyle = '#A39D93'; g.font = "500 40px 'JetBrains Mono', monospace"; g.fillText(`planta ${NUM(floor)} · tovel`, 62, 200); signT.needsUpdate = true; }
+/* Ascensor */
+const EL = { x: 9.6, z: -6.5 };
+box(world, 3.2, 2.6, 0.22, EL.x, 0, -FD / 2 + 0.1, mat.ink); [-0.66, 0.66].forEach((d) => box(world, 1.26, 2.25, 0.06, EL.x + d, 0, -FD / 2 + 0.24, mat.metal));
+box(world, 2.7, 0.03, 1.9, EL.x, 0.03, -6.85, accentGlow).castShadow = false;
+const numC = document.createElement('canvas'); numC.width = 128; numC.height = 64; const numT = new THREE.CanvasTexture(numC); numT.colorSpace = THREE.SRGBColorSpace;
+const numM = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.45), new THREE.MeshBasicMaterial({ map: numT })); numM.position.set(EL.x, 2.3, -FD / 2 + 0.22); world.add(numM);
+function drawNum() { const g = numC.getContext('2d'); g.fillStyle = '#0B0C0F'; g.fillRect(0, 0, 128, 64); g.fillStyle = '#FFB627'; g.font = "700 44px 'JetBrains Mono', monospace"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('▲ ' + NUM(floor), 64, 34); numT.needsUpdate = true; }
+decal('ASCENSOR', EL.x, -5.4, 3.4);
+/* Sala de reuniones */
+{ const T = { x: 8.6, z: -1.3 }; cyl(world, 1.15, 0.07, T.x, 0.72, T.z, mat.wood); cyl(world, 0.12, 0.72, T.x, 0, T.z, mat.ink); cyl(world, 0.5, 0.04, T.x, 0, T.z, mat.ink); solid(T.x, T.z, 1.0, 1.0);
+  [[1.65, 0], [-1.65, 0], [0, 1.65], [0, -1.65]].forEach(([a, b]) => { cyl(world, 0.26, 0.08, T.x + a, 0.44, T.z + b, accent); cyl(world, 0.05, 0.44, T.x + a, 0, T.z + b, mat.metal); solid(T.x + a, T.z + b, 0.24, 0.24); });
+  box(world, 0.07, 2.1, 4.2, 5.9, 0, T.z, mat.glass).castShadow = false; box(world, 0.1, 0.08, 4.2, 5.9, 2.1, T.z, mat.metal); box(world, 0.1, 0.06, 4.2, 5.9, 0, T.z, mat.metal); solid(5.9, T.z, 0.12, 2.1); decal('SALA DE REUNIONES', T.x, 1.35, 4.4); }
+/* Sala de café */
+const CF = { x: 11.2, z: 5.3 };
+{ const so = sub(world, 12.2, 1.9, -Math.PI / 2); box(so, 2.5, 0.38, 0.9, 0, 0.1, 0, mat.sofa); box(so, 2.5, 0.5, 0.22, 0, 0.48, -0.34, mat.sofa); [-0.62, 0.62].forEach((x) => box(so, 1.05, 0.12, 0.62, x, 0.48, 0.06, accent)); solid(12.2, 1.9, 0.5, 1.3);
+  cyl(world, 0.5, 0.05, 10.6, 0.42, 1.9, mat.white); cyl(world, 0.05, 0.42, 10.6, 0, 1.9, mat.metal); solid(10.6, 1.9, 0.42, 0.42);
+  box(world, 0.75, 1.0, 2.4, 12.45, 0, 5.3, mat.woodD); box(world, 0.82, 0.06, 2.5, 12.45, 1.0, 5.3, mat.white); box(world, 0.4, 0.5, 0.42, 12.45, 1.06, 4.7, mat.ink); cyl(world, 0.07, 0.11, 12.35, 1.06, 5.4, mat.white); cyl(world, 0.07, 0.11, 12.5, 1.06, 5.75, accent); solid(12.45, 5.3, 0.42, 1.25);
+  cyl(world, 0.22, 0.85, 12.5, 0, 7.3, mat.white); cyl(world, 0.2, 0.42, 12.5, 0.85, 7.3, mat.glass); solid(12.5, 7.3, 0.28, 0.28); decal('CAFÉ', 10.9, 3.6, 2.6); }
+/* Servidores */
+[-12, -10.95].forEach((x, i) => { box(world, 0.85, 2.05, 0.75, x, 0, -7.45, mat.ink); for (let r = 0; r < 6; r++) box(world, 0.6, 0.04, 0.02, x, 0.35 + r * 0.28, -7.06, M(i ? '#3DD68C' : '#7CC4FF', { emissive: i ? '#3DD68C' : '#7CC4FF', emissiveIntensity: 1.2 })).castShadow = false; solid(x, -7.45, 0.46, 0.42); });
+decal('SERVIDORES', -11.2, -6.2, 3);
+plant(12.4, -7.2); plant(-12.3, 7.3); plant(5.3, 7.3, 1.1); plant(4.6, -7.3, 1.1); decal('ÁREA DE TRABAJO', -4.4, 6.45, 4.6);
+/* Puestos de los agentes */
+const slots = [], hits = [];
 ORDER.forEach((id, i) => {
-  const a = byId[id], g = sub(world, -6.3 + (i % 3) * 4.7, -3.3 + Math.floor(i / 3) * 3.7);
+  const a = byId[id], gx = -9.2 + (i % 3) * 5.2, gz = -4 + Math.floor(i / 3) * 3.9, g = sub(world, gx, gz);
   box(g, 2.3, 0.08, 1.0, 0, 0.74, 0, mat.wood); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => box(g, 0.07, 0.74, 0.07, x * 1.05, 0, z * 0.4, mat.ink));
-  box(g, 2.3, 0.05, 0.06, 0, 0.82, -0.47, M(a.color));
+  box(g, 2.3, 0.05, 0.06, 0, 0.82, -0.47, M(a.color)); solid(gx, gz, 1.18, 0.54);
   const lap = sub(g, 0.35, -0.05, -0.5); box(lap, 0.78, 0.03, 0.52, 0, 0.82, 0.1, mat.metal);
   const cv = document.createElement('canvas'); cv.width = 384; cv.height = 240; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
   const scr = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.5, 0.03), [mat.metal, mat.metal, mat.metal, mat.metal, new THREE.MeshStandardMaterial({ map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: 0.55, roughness: 0.4 }), mat.metal]); scr.position.set(0, 1.09, -0.16); scr.rotation.x = -0.16; scr.castShadow = true; lap.add(scr);
   box(g, 0.3, 0.02, 0.22, -0.7, 0.82, 0.15, mat.white); cyl(g, 0.07, 0.11, -0.95, 0.82, -0.2, M(a.color));
-  const ch = sub(g, 1.62, 0.5, -0.75); cyl(ch, 0.05, 0.42, 0, 0, 0, mat.metal); box(ch, 0.5, 0.07, 0.5, 0, 0.42, 0, mat.ink); box(ch, 0.5, 0.52, 0.06, 0, 0.5, 0.24, mat.ink);
+  const ch = sub(g, 1.62, 0.5, -0.75); cyl(ch, 0.05, 0.42, 0, 0, 0, mat.metal); box(ch, 0.5, 0.07, 0.5, 0, 0.42, 0, mat.ink); box(ch, 0.5, 0.52, 0.06, 0, 0.5, 0.24, mat.ink); solid(gx + 1.62, gz + 0.5, 0.28, 0.28);
   const b = sub(g, -1.75, 0.35, 0.55); const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), M(a.color, { roughness: 0.55 })); body.position.y = 0.5; body.castShadow = true; b.add(body);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), mat.white); head.position.y = 1.08; head.castShadow = true; b.add(head);
   const vis = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.08), M('#14161A', { roughness: 0.3 })); vis.position.set(0, 1.1, 0.22); b.add(vis);
   [-0.08, 0.08].forEach((e) => { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), M('#fff', { emissive: '#9be7ff', emissiveIntensity: 2 })); eye.position.set(e, 1.1, 0.265); b.add(eye); });
   cyl(b, 0.014, 0.16, 0, 1.33, 0, mat.metal); const ant = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), M(a.color, { emissive: a.color, emissiveIntensity: 1.2 })); ant.position.y = 1.53; b.add(ant);
   [-1, 1].forEach((s) => { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.2, 4, 8), M(a.color, { roughness: 0.55 })); arm.position.set(s * 0.33, 0.56, 0.05); arm.rotation.z = s * 0.35; b.add(arm); });
-  const hit = new THREE.Mesh(new THREE.BoxGeometry(3.9, 2, 2.4), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(-0.5, 1, 0.3); hit.userData.id = id; g.add(hit); hits.push(hit);
-  slots.push({ id, g, b, cv, tx, ant, t: i * 1.7, active: false }); screens.push(scr);
+  solid(gx - 1.75, gz + 0.35, 0.36, 0.36);
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 1.1), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(-1.75, 0.9, 0.35); hit.userData.id = id; g.add(hit); hits.push(hit);
+  slots.push({ id, b, cv, tx, ant, x: gx - 1.75, z: gz + 0.35, rot: 0.55, t: i * 1.7, active: false });
 });
 function drawScreen(s) {
   const g = s.cv.getContext('2d'), list = per[s.id] || [], a = byId[s.id]; g.fillStyle = '#12141A'; g.fillRect(0, 0, 384, 240); g.fillStyle = '#23262E'; g.fillRect(0, 0, 384, 30);
@@ -292,49 +364,119 @@ function drawScreen(s) {
   else { put('$ estado', '#7CC4FF'); put('libre', '#8B93A3'); }
   s.tx.needsUpdate = true;
 }
-/* Cambio de planta: el piso baja, se actualiza y sube */
-let lift = null;
-apply3d = (first) => { if (first) { paint(); return; } lift = { t: 0, done: false }; };
-function paint() { accent.color.set(floor.k); accentSoft.color.set(new THREE.Color(floor.k).lerp(new THREE.Color('#FBF6EC'), 0.78)); drawSign(); slots.forEach((s) => { s.active = !floor.repo ? true : (per[s.id] || []).length > 0; drawScreen(s); }); }
+/* Ficha dorada: una por planta */
+const TOK = [[11.4, -3.6], [-11.6, 5.4], [3.6, 6.6], [-11.7, -2.6], [6.6, -6.6], [9.4, 7.1], [-6.6, 7], [0.6, -6.7], [-1.5, 1.9]];
+const token = new THREE.Group(); { const m = M('#FFB627', { emissive: '#FFB627', emissiveIntensity: 0.7, metalness: 0.5, roughness: 0.3 }); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.07, 28), m); c.rotation.x = Math.PI / 2; c.castShadow = true; token.add(c); const r = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.035, 8, 28), M('#B8361A')); token.add(r); } world.add(token);
+/* Personaje del jugador */
+const P = { x: EL.x, z: -5.6, rot: 0, ph: 0, mv: 0, boost: 0 }, PG = new THREE.Group(); world.add(PG);
+const shirt = M(S.color, { roughness: 0.6 }), skin = M('#E9B98C', { roughness: 0.7 }), hair = M('#2A211C'), pants = M('#23262D');
+{ const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.23, 0.3, 6, 16), shirt); body.position.y = 0.86; body.castShadow = true; PG.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 18), skin); head.position.y = 1.42; head.castShadow = true; PG.add(head);
+  const hr = new THREE.Mesh(new THREE.SphereGeometry(0.225, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), hair); hr.position.y = 1.44; hr.rotation.x = -0.25; PG.add(hr);
+  [-0.075, 0.075].forEach((e) => { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), M('#14161A')); eye.position.set(e, 1.43, 0.195); PG.add(eye); }); }
+const limb = (x, y, m, len, r) => { const g = new THREE.Group(); g.position.set(x, y, 0); const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 8), m); o.position.y = -len / 2 - r * 0.4; o.castShadow = true; g.add(o); PG.add(g); return g; };
+const legL = limb(-0.11, 0.56, pants, 0.36, 0.085), legR = limb(0.11, 0.56, pants, 0.36, 0.085), armL = limb(-0.31, 1.08, shirt, 0.26, 0.07), armR = limb(0.31, 1.08, shirt, 0.26, 0.07);
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.45, 32), new THREE.MeshBasicMaterial({ color: '#FFB627', transparent: true, opacity: 0.9 })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; world.add(ring);
+const mark = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.3, 28), new THREE.MeshBasicMaterial({ color: '#F2542D', transparent: true, opacity: 0.85 })); mark.rotation.x = -Math.PI / 2; mark.position.y = 0.05; mark.visible = false; world.add(mark);
+const R = 0.3;
+const blocked = (x, z) => x < -BX || x > BX || z < -BZ || z > BZ || col.some((c) => Math.abs(x - c.x) < c.hx + R && Math.abs(z - c.z) < c.hz + R);
+
+/* Rutas: al tocar un punto, el personaje rodea los muebles */
+const CS = 0.4, NX = Math.ceil(FW / CS), NZ = Math.ceil(FD / CS), gx0 = (i) => -FW / 2 + (i + 0.5) * CS, gz0 = (j) => -FD / 2 + (j + 0.5) * CS; let grid = null;
+const clear = (x0, z0, x1, z1) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.15); for (let k = 1; k <= n; k++) { const t = k / n; if (blocked(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t)) return false; } return true; };
+function route(tx, tz, stop) {
+  const d0 = Math.hypot(tx - P.x, tz - P.z); if (d0 <= stop) return Object.assign([{ x: tx, z: tz }], { direct: true });
+  const k = Math.max(0, d0 - stop) / d0; if (clear(P.x, P.z, P.x + (tx - P.x) * k, P.z + (tz - P.z) * k)) return Object.assign([{ x: tx, z: tz }], { direct: true });
+  if (!grid) { grid = new Uint8Array(NX * NZ); for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) grid[j * NX + i] = blocked(gx0(i), gz0(j)) ? 1 : 0; }
+  const cl = (v, n) => Math.max(0, Math.min(n - 1, v)), si = cl(Math.floor((P.x + FW / 2) / CS), NX), sj = cl(Math.floor((P.z + FD / 2) / CS), NZ), start = sj * NX + si;
+  const prev = new Int32Array(NX * NZ).fill(-1), q = [start]; prev[start] = start; let found = -1, best = -1, bd = 1e9; const goal = Math.max(stop, 0.45);
+  for (let h = 0; h < q.length; h++) { const c = q[h], ci = c % NX, cj = (c - ci) / NX, d = Math.hypot(gx0(ci) - tx, gz0(cj) - tz);
+    if (c !== start && d < bd) { bd = d; best = c; } if (c !== start && d <= goal) { found = c; break; }
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const ni = ci + a, nj = cj + b; if (ni < 0 || nj < 0 || ni >= NX || nj >= NZ) continue; const n = nj * NX + ni; if (prev[n] !== -1 || grid[n]) continue; if (a && b && (grid[cj * NX + ni] || grid[nj * NX + ci])) continue; prev[n] = c; q.push(n); } }
+  if (found < 0) found = best; if (found < 0) return null;
+  const cells = []; for (let c = found; c !== start; c = prev[c]) cells.push({ x: gx0(c % NX), z: gz0(Math.floor(c / NX)) }); cells.reverse();
+  const out = []; let cur = { x: P.x, z: P.z }, i = 0; while (i < cells.length) { let j = cells.length - 1; while (j > i && !clear(cur.x, cur.z, cells[j].x, cells[j].z)) j--; out.push(cells[j]); cur = cells[j]; i = j + 1; }
+  return out;
+}
+function go(tx, tz, stop, id) { const pts = route(tx, tz, stop); stuck = 0; if (!pts || !pts.length) { target = null; mark.visible = false; return; } target = { pts, tol: pts.direct ? stop : 0.16, talk: id }; const e = pts[pts.length - 1]; mark.visible = !id; if (!id) mark.position.set(e.x, 0.05, e.z); }
+/* Entrar a una planta */
+function paint() { accent.color.set(floor.k); accentGlow.color.set(floor.k); accentGlow.emissive.set(floor.k); accentSoft.color.set(new THREE.Color(floor.k).lerp(new THREE.Color('#FBF6EC'), 0.8)); drawSign(); drawNum(); slots.forEach((s) => { s.active = !floor.repo ? true : (per[s.id] || []).length > 0; drawScreen(s); });
+  const i = FLOORS.indexOf(floor); token.visible = !S.tokens.includes(floor.id); token.position.set(TOK[i][0], 1, TOK[i][1]); }
+function enter() { paint(); P.x = EL.x; P.z = -5.6; P.rot = 0; target = null; mark.visible = false; ct.set(P.x, 0, P.z); }
 document.fonts?.ready.then(() => paint());
 
-/* Cámara y controles */
-const wide = () => innerWidth >= 860, yaw0 = () => (wide() ? 0.62 : 0.78), pitch0 = () => (wide() ? 0.6 : 0.9);
-const st = { yaw: yaw0(), pitch: pitch0(), zoom: 1, tx: 0, tz: 0, sx: 0, sy: 0 }, go = { ...st };
-function base() { go.tx = 0; go.tz = 0; go.zoom = 1; go.yaw = yaw0(); go.pitch = pitch0(); go.sx = wide() ? -0.12 : 0; go.sy = wide() ? -0.1 : 0.12; }
-function frame() {
-  const w = innerWidth, h = innerHeight, asp = w / h, span = (asp < 0.75 ? 12.2 : asp < 1.3 ? 12 : 9.6) / st.zoom, hw = asp >= 1 ? span * asp : span, hh = asp >= 1 ? span : span / asp;
-  cam.left = -hw + st.sx * hw; cam.right = hw + st.sx * hw; cam.top = hh - st.sy * hh; cam.bottom = -hh - st.sy * hh; cam.updateProjectionMatrix();
-  const d = 60, cp = Math.cos(st.pitch); cam.position.set(st.tx + Math.sin(st.yaw) * cp * d, Math.sin(st.pitch) * d, st.tz + Math.cos(st.yaw) * cp * d); cam.lookAt(st.tx, 0.8, st.tz);
-}
-function resize() { renderer.setSize(innerWidth, innerHeight, false); if (!sel) base(); frame(); }
+/* Controles */
+const keys = new Set(); let target = null, stuck = 0, near = null;
+addEventListener('keydown', (e) => { if (e.target.matches?.('input')) return; const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault(); if (k === 'escape') { if (talking) endTalk(); else document.querySelectorAll('.ov:not(#ov-start)').forEach((o) => (o.hidden = true)); $('#mis').hidden = true; setPause(); return; } if (paused()) return; keys.add(k); if ((k === 'e' || k === 'enter') && !e.repeat) act(); });
+addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
+const joyEl = $('#joy'), knob = joyEl.firstElementChild, joy = { x: 0, y: 0, id: null };
+const jm = (e) => { if (e.pointerId !== joy.id) return; const r = joyEl.getBoundingClientRect(), h = r.width / 2; let x = (e.clientX - r.left - h) / h * 1.2, y = (e.clientY - r.top - h) / h * 1.2; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = -y; knob.style.transform = `translate(${x * 30}px,${y * 30}px)`; };
+joyEl.addEventListener('pointerdown', (e) => { joy.id = e.pointerId; try { joyEl.setPointerCapture(e.pointerId); } catch { /* puntero sintético */ } jm(e); }); joyEl.addEventListener('pointermove', jm);
+const je = (e) => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; knob.style.transform = ''; }; joyEl.addEventListener('pointerup', je); joyEl.addEventListener('pointercancel', je);
+function act() { if (paused() || busy || !near) return; if (near.t === 'agente') talk(near.id); else if (near.t === 'ascensor') openFloors(); else if (near.t === 'cafe') { P.boost = 25; if (!S.coffee) { S.coffee = true; save(); missions(); } toast('☕ Café listo: caminas más rápido un rato'); } }
+$('#prompt').onclick = act;
+/* Cámara */
+const view = { yaw: 0.62, pitch: 0.74, zoom: 1 }, YAW0 = 0.62, ct = new THREE.Vector3(P.x, 0, P.z);
+function resize() { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize);
-const cv = renderer.domElement, ray = new THREE.Raycaster(), ptr = new Map(); let moved = 0, pinch = 0;
-cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; cv.classList.add('drag'); if (ptr.size === 2) { const p = [...ptr.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); } });
+const cv = renderer.domElement, ray = new THREE.Raycaster(), ptr = new Map(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), gp = new THREE.Vector3(); let moved = 0, pinch = 0;
+cv.addEventListener('pointerdown', (e) => { try { cv.setPointerCapture(e.pointerId); } catch { /* puntero sintético */ } ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; if (ptr.size === 2) { const p = [...ptr.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); } });
 cv.addEventListener('pointermove', (e) => { const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]);
-  if (ptr.size === 2) { const q = [...ptr.values()], d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); if (pinch) go.zoom = Math.min(3.2, Math.max(0.8, go.zoom * d / pinch)); pinch = d; moved = 99; return; }
-  moved += Math.abs(dx) + Math.abs(dy); go.yaw = Math.min(yaw0() + 0.55, Math.max(yaw0() - 0.55, go.yaw - dx * 0.006)); go.pitch = Math.min(1.05, Math.max(0.36, go.pitch + dy * 0.004)); });
-const up = (e) => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); pinch = 0; cv.classList.remove('drag'); if (moved < 7 && e.type === 'pointerup') { ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), cam); const hit = ray.intersectObjects(hits)[0]; select(hit ? hit.object.userData.id : null); } };
+  if (ptr.size === 2) { const q = [...ptr.values()], d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); if (pinch) view.zoom = Math.min(1.9, Math.max(0.65, view.zoom * d / pinch)); pinch = d; moved = 99; return; }
+  moved += Math.abs(dx) + Math.abs(dy); if (moved > 8) { view.yaw = Math.min(YAW0 + 0.6, Math.max(YAW0 - 0.6, view.yaw - dx * 0.006)); view.pitch = Math.min(1.1, Math.max(0.45, view.pitch + dy * 0.004)); } });
+const up = (e) => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); pinch = 0; if (moved > 8 || e.type !== 'pointerup' || paused()) return;
+  ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), cam); const hit = ray.intersectObjects(hits)[0];
+  if (hit) { const s = slots.find((x) => x.id === hit.object.userData.id); go(s.x, s.z, 1.5, s.id); }
+  else if (ray.ray.intersectPlane(ground, gp)) { if (talking) endTalk(); go(Math.max(-BX, Math.min(BX, gp.x)), Math.max(-BZ, Math.min(BZ, gp.z)), 0.12); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-cv.addEventListener('wheel', (e) => { e.preventDefault(); go.zoom = Math.min(3.2, Math.max(0.8, go.zoom * (e.deltaY < 0 ? 1.1 : 0.91))); }, { passive: false });
+cv.addEventListener('wheel', (e) => { e.preventDefault(); view.zoom = Math.min(1.9, Math.max(0.65, view.zoom * (e.deltaY < 0 ? 1.1 : 0.91))); }, { passive: false });
 
-let last = null; const clock = new THREE.Clock(), v = new THREE.Vector3(), wp = new THREE.Vector3();
+const clock = new THREE.Clock(), v = new THREE.Vector3(); let promptKey = '';
+function place(el, x, y, z) { v.set(x, y, z).project(cam); const ok = v.z < 1 && Math.abs(v.x) < 1.3 && Math.abs(v.y) < 1.3; el.style.visibility = ok ? '' : 'hidden'; if (ok) { el.style.left = ((v.x + 1) / 2 * innerWidth).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight).toFixed(1) + 'px'; } }
 function tick() {
-  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
-  if (sel !== last) { last = sel; if (sel) { const s = slots.find((x) => x.id === sel); s.g.getWorldPosition(wp); go.tx = wp.x - 0.6; go.tz = wp.z + 0.2; go.zoom = wide() ? 2.3 : 2.0; go.sx = wide() ? 0.3 : 0; go.sy = wide() ? 0.02 : 0.55; go.yaw = yaw0(); go.pitch = wide() ? 0.58 : 0.72; } else base(); }
-  for (const k in st) st[k] += (go[k] - st[k]) * 0.09;
-  if (lift) { lift.t += dt / 0.9; const p = Math.min(lift.t, 1); if (p >= 0.5 && !lift.done) { lift.done = true; paint(); } const e = p < 0.5 ? p * 2 : (1 - p) * 2; world.position.y = (p < 0.5 ? -1 : 1) * 18 * e * e; if (p >= 1) { world.position.y = 0; lift = null; } }
-  frame();
-  slots.forEach((s) => { const sp = s.active ? 5.5 : 1.3, amp = s.active ? 0.045 : 0.03; s.b.position.y = Math.abs(Math.sin(t * sp * 0.5 + s.t)) * amp; s.b.rotation.y = 0.55 + Math.sin(t * 0.6 + s.t) * 0.12; s.ant.material.emissiveIntensity = s.active ? 1.1 + Math.sin(t * 6 + s.t) * 0.9 : 0.25; s.b.scale.setScalar(sel === s.id ? 1.12 : 1); });
+  const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime; let dx = 0, dz = 0, amt = 0;
+  if (!paused() && !busy) {
+    let ix = joy.x, iy = joy.y; if (keys.has('a') || keys.has('arrowleft')) ix -= 1; if (keys.has('d') || keys.has('arrowright')) ix += 1; if (keys.has('w') || keys.has('arrowup')) iy += 1; if (keys.has('s') || keys.has('arrowdown')) iy -= 1;
+    const l = Math.hypot(ix, iy);
+    if (l > 0.12) { target = null; mark.visible = false; const n = Math.max(l, 1), sy = Math.sin(view.yaw), cy = Math.cos(view.yaw); ix /= n; iy /= n; dx = cy * ix - sy * iy; dz = -sy * ix - cy * iy; amt = Math.min(l, 1); }
+    else if (target) { const w = target.pts[0], tx = w.x - P.x, tz = w.z - P.z, d = Math.hypot(tx, tz); if (d < (target.pts.length === 1 ? target.tol : 0.22)) { target.pts.shift(); if (!target.pts.length) { const id = target.talk; target = null; mark.visible = false; if (id) talk(id); } } else { dx = tx / d; dz = tz / d; amt = 1; } }
+  }
+  if (amt) {
+    const sp = (keys.has('shift') || P.boost > 0 ? 5.6 : 3.5) * amt, ox = P.x, oz = P.z, nx = P.x + dx * sp * dt, nz = P.z + dz * sp * dt;
+    if (!blocked(nx, P.z)) P.x = nx; if (!blocked(P.x, nz)) P.z = nz;
+    const went = Math.hypot(P.x - ox, P.z - oz);
+    if (target) { stuck = went < sp * dt * 0.25 ? stuck + dt : 0; if (stuck > 0.35) { const id = target.talk, s = id && slots.find((x) => x.id === id); if (s && Math.hypot(s.x - P.x, s.z - P.z) < 3.2) talk(id); target = null; mark.visible = false; } }
+    let dr = Math.atan2(dx, dz) - P.rot; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); P.rot += dr * Math.min(1, dt * 12); P.ph += went * 4.2; P.mv += (1 - P.mv) * Math.min(1, dt * 12);
+    if (talking) { const s = slots.find((x) => x.id === talking); if (Math.hypot(s.x - P.x, s.z - P.z) > 3.6) endTalk(); }
+  } else P.mv += (0 - P.mv) * Math.min(1, dt * 10);
+  if (P.boost > 0) P.boost -= dt;
+  const sw2 = Math.sin(P.ph) * 0.75 * P.mv; legL.rotation.x = sw2; legR.rotation.x = -sw2; armL.rotation.x = -sw2 * 0.8; armR.rotation.x = sw2 * 0.8;
+  PG.position.set(P.x, Math.abs(Math.sin(P.ph)) * 0.05 * P.mv, P.z); PG.rotation.y = P.rot; ring.position.x = P.x; ring.position.z = P.z; ring.scale.setScalar(1 + Math.sin(t * 4) * 0.06);
+  if (mark.visible) mark.rotation.z = t * 2;
+  /* Qué hay cerca */
+  let best = null, bd = 9;
+  slots.forEach((s, i) => { const d = Math.hypot(s.x - P.x, s.z - P.z); if (d < 2.1 && d < bd) { bd = d; best = { t: 'agente', id: s.id, txt: 'Hablar con ' + SHORT[s.id] }; }
+    tags[i].classList.toggle('near', d < 5.2);
+    let want = d < 4 ? Math.atan2(P.x - s.x, P.z - s.z) : 0.55 + Math.sin(t * 0.6 + s.t) * 0.12, dr = want - s.rot; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); s.rot += dr * Math.min(1, dt * 6); s.b.rotation.y = s.rot;
+    const spd = s.active ? 5.5 : 1.3; s.b.position.y = Math.abs(Math.sin(t * spd * 0.5 + s.t)) * (s.active ? 0.045 : 0.03); s.ant.material.emissiveIntensity = s.active ? 1.1 + Math.sin(t * 6 + s.t) * 0.9 : 0.25; });
+  if (!best && Math.hypot(EL.x - P.x, -6.9 - P.z) < 1.7) best = { t: 'ascensor', txt: 'Usar el ascensor' };
+  if (!best && Math.hypot(CF.x - P.x, CF.z - P.z) < 1.6) best = { t: 'cafe', txt: 'Tomar un café' };
+  near = best; const key = talking || paused() ? '' : best ? best.t + (best.id || '') : '';
+  if (key !== promptKey) { promptKey = key; $('#prompt').hidden = !key; if (key) $('#prompt span').textContent = best.txt; }
+  if (token.visible) { token.rotation.y = t * 2.4; token.position.y = 1 + Math.sin(t * 2.2) * 0.12; if (Math.hypot(token.position.x - P.x, token.position.z - P.z) < 0.85) { token.visible = false; S.tokens.push(floor.id); save(); missions(); toast(`Ficha dorada ${S.tokens.length}/9`); } }
+  /* Cámara que sigue al personaje */
+  ct.x += (P.x - ct.x) * Math.min(1, dt * 5); ct.z += (P.z - ct.z) * Math.min(1, dt * 5);
+  const D = (cam.aspect < 0.8 ? 21 : 16.5) / view.zoom, cp = Math.cos(view.pitch);
+  cam.position.set(ct.x + Math.sin(view.yaw) * cp * D, Math.sin(view.pitch) * D, ct.z + Math.cos(view.yaw) * cp * D); cam.lookAt(ct.x, talking && cam.aspect < 0.8 ? -1.6 : 0.9, ct.z);
   renderer.render(scene, cam);
-  const hid = !!lift;
-  tags.forEach((el, i) => { const s = slots[i]; s.b.getWorldPosition(v); v.y += 1.75 - s.b.position.y; v.project(cam); el.style.left = ((v.x + 1) / 2 * innerWidth).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight).toFixed(1) + 'px'; el.style.visibility = hid ? 'hidden' : ''; });
+  slots.forEach((s, i) => place(tags[i], s.x, 1.78, s.z)); place(meTag, P.x, 1.86, P.z);
   requestAnimationFrame(tick);
 }
-base(); Object.assign(st, go); resize(); tick();
-window.__oficina = { select, goFloor, st, go };
+G = { enter, dress: () => shirt.color.set(S.color) };
+resize(); tick();
+window.__oficina = { P, S, slots, talk, travel, act, view, go, route, tp: (x, z) => { P.x = x; P.z = z; target = null; }, near: () => near, blocked };
 }
-goFloor('tovel', true);
+travel('tovel', true);
 </script>
 </body>
 </html>

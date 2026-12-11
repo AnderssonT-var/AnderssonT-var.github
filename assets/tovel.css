@@ -421,7 +421,7 @@ footer a:hover{color:var(--bone)}
    titulares Inter Tight, botones de píldora, barra flotante de cristal y pie
    negro con la marca gigante. Lo que sigue manda sobre lo anterior.
    ══════════════════════════════════════════════════════════════════════════ */
-:root{--night:#fff;--coal:#f3f3f2;--coal-2:#e9e9e8;--line:#e2e2e2;--bone:#111;--ash:#5e5e5e;--ash-2:#858585;--cta:#D63C12;--cta2:#B92F0A;
+:root{--night:#fff;--coal:#F6F1EA;--coal-2:#EDE6DA;--line:#E6DFD3;--bone:#14110F;--ash:#655f58;--ash-2:#8a837a;--cta:#D63C12;--cta2:#B92F0A;
   --display:"Inter Tight",Inter,system-ui,sans-serif;--mono:Inter,system-ui,sans-serif;--tabbar:0px!important;color-scheme:light}
 html,body{background:#fff}
 body{color:#2c2c2c;font-size:17px;padding-bottom:0}
@@ -447,7 +447,7 @@ h1,h2,h3{color:var(--bone);letter-spacing:-.03em}
 .tn .sp{flex:1}
 .tn .tb{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;border:2px solid currentColor;font:700 14px/1 Inter,sans-serif;transition:background-color .2s,color .2s,border-color .2s}.tn .tb:hover{background:#111;border-color:#111;color:#fff}
 @media(min-width:960px){.tn .nl{display:flex}.tn .mb{display:none}.tn{left:max(8px,calc((100% - 1320px)/2));right:max(8px,calc((100% - 1320px)/2));padding-left:14px}}
-.tn-menu{position:fixed;inset:0;z-index:95;background:#f1f1f0;padding:84px var(--gutter) 30px;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.tn-menu{position:fixed;inset:0;z-index:95;background:#F4EEE4;padding:84px var(--gutter) 30px;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
 .tn-menu.open{visibility:visible;opacity:1;transition:opacity .3s}
 .tn-menu a{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;font:800 30px/1.15 "Inter Tight",sans-serif;letter-spacing:-.03em;color:#111;opacity:0;transform:translateY(14px)}
 .tn-menu a::after{content:"";width:9px;height:9px;border:solid #111;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:6px}
@@ -456,12 +456,12 @@ h1,h2,h3{color:var(--bone);letter-spacing:-.03em}
 .tn-apps{position:fixed;top:72px;right:max(8px,calc((100% - 1320px)/2));z-index:98;width:min(350px,calc(100vw - 16px));padding:16px;border-radius:20px;background:#fff;color:#2c2c2c;box-shadow:0 24px 60px -20px #0008,0 0 0 1px #0000000f;visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:100% 0;transition:opacity .25s,transform .3s var(--ease),visibility 0s .3s}
 .tn-apps.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .3s var(--ease)}
 .tn-apps h3{font-size:15px;margin:2px 4px 10px;color:#111}.tn-apps div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.tn-apps a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border-radius:14px;font:500 12.5px/1.2 Inter,sans-serif;text-align:center}.tn-apps a:hover{background:#f3f3f2}
+.tn-apps a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border-radius:14px;font:500 12.5px/1.2 Inter,sans-serif;text-align:center}.tn-apps a:hover{background:#F6F1EA}
 .tn-apps .key{display:grid;place-items:center;width:42px;height:38px;border-radius:11px;background:#14110F;color:#F4EEE4;font:800 15px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;box-shadow:0 3px 0 #000}
-.tn-apps .all{grid-column:1/-1;flex-direction:row;justify-content:center;margin-top:6px;background:#f3f3f2;font-weight:700;color:#111}
+.tn-apps .all{grid-column:1/-1;flex-direction:row;justify-content:center;margin-top:6px;background:#F6F1EA;font-weight:700;color:#14110F}
 
 /* cabecera de cada página: tarjeta de color con la barra encima */
-.phead{margin:8px;border-radius:26px;padding:clamp(118px,15vw,180px) 0 clamp(40px,6vw,76px);background:var(--pg,radial-gradient(120% 90% at 85% 100%,#1b2f86,#0a1238 60%));color:#fff}
+.phead{margin:8px;border-radius:26px;padding:clamp(118px,15vw,180px) 0 clamp(40px,6vw,76px);background:radial-gradient(120% 90% at 85% 100%,#c8431f,#14110F 62%);color:#fff}
 .phead .orb,.phead .gridbg{display:none}
 .phead .no{font:600 14px/1.2 Inter,sans-serif;letter-spacing:0;color:#ffffffc4;text-transform:none}
 .phead h1{color:#fff;font-size:clamp(40px,7.2vw,96px);font-weight:800;letter-spacing:-.04em;line-height:.98;margin-top:12px}
@@ -473,7 +473,7 @@ h1,h2,h3{color:var(--bone);letter-spacing:-.03em}
 /* piezas que eran oscuras */
 .card,.stat,.plan,.way,.xcard{border-color:transparent}
 .card .ic{background:#fff;border-color:transparent}
-.plan.hot{background:#111;color:#e6e6e6;border-color:#111}.plan.hot h3{color:#fff}.plan.hot .for,.plan.hot .k{color:#b9b9b9}.plan.hot ul{border-color:#333}
+.plan.hot{background:#14110F;color:#e9e2d8;border-color:#14110F}.plan.hot h3{color:#fff}.plan.hot .for,.plan.hot .k{color:#b9b9b9}.plan.hot ul{border-color:#333}
 .plan.hot .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}.plan.hot .btn.ghost:hover{background:#fff;color:#111}
 .pstep::before{border-color:#c9c9c9}
 .cf input,.cf select,.cf textarea{background:#fff;border-color:#cfcfcf}
@@ -489,8 +489,8 @@ h1,h2,h3{color:var(--bone);letter-spacing:-.03em}
 .labs{--mono:ui-monospace,"SF Mono",Menlo,monospace;border-radius:28px;margin:0 8px 8px}
 
 /* pie negro con la marca gigante */
-footer.tf{position:relative;background:#000;color:#bdbdbd;border:0;padding:26px 0 0;font-size:14.5px;overflow:hidden}
-.tf .fa{border-bottom:1px solid #262626}.tf summary{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;font:700 15px/1 Inter,sans-serif;color:#fff;cursor:pointer;list-style:none}.tf summary::-webkit-details-marker{display:none}
+footer.tf{position:relative;background:#0d0b0a;color:#bdb5aa;border:0;padding:26px 0 0;font-size:14.5px;overflow:hidden}
+.tf .fa{border-bottom:1px solid #2c2622}.tf summary{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;font:700 15px/1 Inter,sans-serif;color:#fff;cursor:pointer;list-style:none}.tf summary::-webkit-details-marker{display:none}
 .tf summary::after{content:"";width:7px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}.tf .fa[open] summary::after{transform:rotate(-135deg)}
 .tf .fa div{padding:0 2px 14px;display:grid;gap:2px}.tf .fa a{padding:7px 0;color:#bdbdbd}.tf .fa a:hover{color:#fff}
 .tf .fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 2px 6px;font-size:13.5px;color:#9a9a9a}.tf .fb b,.tf .fb a{color:var(--brand);font-weight:700}

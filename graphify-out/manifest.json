@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "assets/dev.css": {
-    "mtime": 1796987742.320815,
-    "seen": 1796987959.357089,
-    "ast_hash": "725d3cc2c76967369e0f4d635b340f8d",
+    "mtime": 1796988598.5193932,
+    "seen": 1796988783.266487,
+    "ast_hash": "6354bd4a2008edf64cbd0dadf4daa275",
     "semantic_hash": ""
   },
   "assets/dev.js": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "assets/tovel.css": {
-    "mtime": 1796987742.3202565,
-    "seen": 1796987959.3571098,
-    "ast_hash": "9f58b39ef6cc06f2de01bc8f76eb84da",
+    "mtime": 1796988598.518537,
+    "seen": 1796988783.266505,
+    "ast_hash": "9f60081a37b25d9b3642931d71da3a40",
     "semantic_hash": ""
   },
   "assets/tovel.js": {
@@ -2874,8 +2874,8 @@
     "semantic_hash": ""
   },
   "404.html": {
-    "mtime": 1796987752.845728,
-    "seen": 1796987959.3580859,
+    "mtime": 1796988598.5405593,
+    "seen": 1796988783.267368,
     "ast_hash": "87ae5e973805aa7fc4abc76414f291d7",
     "semantic_hash": ""
   },
@@ -2898,9 +2898,9 @@
     "semantic_hash": ""
   },
   "contacto.html": {
-    "mtime": 1796987577.4967194,
-    "seen": 1796987959.358091,
-    "ast_hash": "c15c7c94aba728ccbeec09b880ffb8fa",
+    "mtime": 1796988598.540048,
+    "seen": 1796988783.2673783,
+    "ast_hash": "b132f1d5381e07fd8ed2f4c037d5d265",
     "semantic_hash": ""
   },
   "css/fonts/linecons/index.html": {
@@ -4998,15 +4998,15 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796987742.3224182,
-    "seen": 1796987959.3584654,
-    "ast_hash": "a38bd0ddf0f8781c7394ef538734f8ee",
+    "mtime": 1796988713.4630709,
+    "seen": 1796988783.2679615,
+    "ast_hash": "f42eee1da1d248c620107fc391340f07",
     "semantic_hash": ""
   },
   "labs.html": {
-    "mtime": 1796987577.496118,
-    "seen": 1796987959.3584669,
-    "ast_hash": "740c0370fd1156f424ac3f270b9ecbfd",
+    "mtime": 1796988598.538719,
+    "seen": 1796988783.2679632,
+    "ast_hash": "130a7a415d60b6d0c5774f0395a63fc4",
     "semantic_hash": ""
   },
   "portfolio-project-1.html": {
@@ -5034,9 +5034,9 @@
     "semantic_hash": ""
   },
   "productos.html": {
-    "mtime": 1796987577.4940848,
-    "seen": 1796987959.3584733,
-    "ast_hash": "8eee936dd35a222949b44ea69af9a091",
+    "mtime": 1796988598.5358813,
+    "seen": 1796988783.2679737,
+    "ast_hash": "a969e2b07ef7c016d62e0e29a7ecbf4c",
     "semantic_hash": ""
   },
   "resume.html": {
@@ -5046,9 +5046,9 @@
     "semantic_hash": ""
   },
   "servicios.html": {
-    "mtime": 1796987577.4952493,
-    "seen": 1796987959.358475,
-    "ast_hash": "088a082402bebaa5232873303f797b9d",
+    "mtime": 1796988598.5364692,
+    "seen": 1796988783.2679768,
+    "ast_hash": "328291b42994a9f0234307e79939e6b1",
     "semantic_hash": ""
   },
   "demos/gestor/Files/Ecosistemas_del_Ecuador.pdf": {

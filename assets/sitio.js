@@ -16,11 +16,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);setApps(false
 
 /* portada: imágenes que rotan solas */
 const hero=document.querySelector('.hero'),sls=$$('.sl'),hks=$$('.hk'),hkBox=$('hks');let cur=0;
-function story(i){cur=(i+sls.length)%sls.length;sls.forEach((s,k)=>s.classList.toggle('on',k===cur));hks.forEach((h,k)=>{h.classList.toggle('on',k===cur);h.setAttribute('aria-selected',k===cur)});const h=hks[cur];if(h)hkBox.scrollTo({left:h.offsetLeft-hkBox.offsetLeft-12})}
+const purl=$('purl');
+function story(i){cur=(i+sls.length)%sls.length;sls.forEach((s,k)=>s.classList.toggle('on',k===cur));hks.forEach((h,k)=>{h.classList.toggle('on',k===cur);h.setAttribute('aria-selected',k===cur)});const h=hks[cur];if(h){hkBox.scrollTo({left:h.offsetLeft-hkBox.offsetLeft-12});if(purl)purl.textContent=h.dataset.u||''}}
 if(hero&&sls.length>1&&hkBox){
   hks.forEach((h,k)=>{h.addEventListener('click',()=>story(k));h.querySelector('u').addEventListener('animationend',()=>story(cur+1))});
   const pz=$('pz');if(pz)pz.addEventListener('click',()=>{const p=hero.classList.toggle('pau');pz.setAttribute('aria-label',p?'Reanudar las imágenes':'Pausar las imágenes')});
   if(quieto)hero.classList.add('pau');
+  /* el interruptor: apaga y enciende la pantalla (y con ella, el cambio de imágenes) */
+  const pw=$('pw'),pan=$('pan'),est=$('est');
+  if(pw){const enc=o=>{hero.classList.toggle('off',!o);hero.classList.toggle('pau',!o||quieto);pw.setAttribute('aria-checked',o);est.textContent=o?'Encendido':'Apagado';if(o&&!quieto){pan.classList.remove('enc');void pan.offsetWidth;pan.classList.add('enc')}};
+    pw.addEventListener('click',()=>enc(hero.classList.contains('off')));
+    hkBox.addEventListener('click',()=>{if(hero.classList.contains('off'))enc(true)});
+    if(!quieto){enc(false);setTimeout(()=>enc(true),750)}}
   let tx=null;hero.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});hero.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)story(cur+(d<0?1:-1));tx=null},{passive:true});
 }
 

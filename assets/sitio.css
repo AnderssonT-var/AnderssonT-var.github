@@ -226,3 +226,45 @@ dialog.os button{position:absolute;top:10px;right:10px;z-index:2;min-height:38px
 .legal p{margin:10px 0}.legal ul{padding-left:20px;margin:8px 0}.legal li{margin:6px 0}.legal strong{color:var(--ink)}
 .legal a{color:var(--cta);text-decoration:underline;text-underline-offset:3px}.legal .upd{font:700 12.5px/1.2 Inter,sans-serif;color:var(--cta);letter-spacing:.08em}
 .legal hr{border:0;border-top:1px solid var(--line);margin:52px 0}
+
+/* ══ Portada del inicio: una pantalla que se enciende ══ */
+.hero.ini .hc{display:flex;flex-direction:column;background:#14110F}
+.hero.ini .hc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(125% 85% at 70% 108%,#d2481f,#14110F00 64%);transition:opacity 1.4s var(--e)}
+.hero.ini .hc::after{display:none}
+.hero.ini.off .hc::before{opacity:.1}
+.hero.ini .sc{padding:80px 22px 0;max-width:none}
+.hero.ini .sc h1{margin:0 0 12px;font-size:clamp(35px,5.4vw,72px)}
+.hero.ini .hcta{margin-top:18px}
+.pan{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;margin:20px 14px 0;border-radius:16px;overflow:hidden;background:#0c0a09;box-shadow:0 0 0 1px #ffffff26,0 34px 70px -26px #f2542d8c;transition:box-shadow 1.2s var(--e);animation:up 1s var(--e) .35s both}
+.hero.off .pan{box-shadow:0 0 0 1px #ffffff1a,0 30px 60px -30px #000}
+.pb{flex:none;display:flex;align-items:center;gap:9px;height:42px;padding:0 8px 0 13px;background:#211c19;color:#cfc7bc;font:600 12.5px/1 Inter,sans-serif}
+.led{flex:none;width:8px;height:8px;border-radius:50%;background:#FFB627;box-shadow:0 0 10px #FFB627;transition:background .4s,box-shadow .4s}.hero.off .led{background:#5b534b;box-shadow:none}
+.pu{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.est{color:#9d958a;font-weight:500}
+.pw{flex:none;position:relative;width:46px;height:26px;padding:0;border:0;border-radius:99px;background:var(--brand);cursor:pointer;transition:background .35s}.pw::before{content:"";position:absolute;inset:-9px -6px}
+.pw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0006;transform:translateX(20px);transition:transform .35s var(--e)}
+.pw[aria-checked=false]{background:#4a433d}.pw[aria-checked=false] i{transform:none}.pw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pv{position:relative;flex:1;min-height:0;background:#0c0a09}
+.pv .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;background:none}
+.hero.off .pv .sl{opacity:0;transition:opacity .35s}
+.zz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 30px/1 "Inter Tight",sans-serif;letter-spacing:-.05em;color:#ffffff24}.zz i{font-style:normal;color:#ffb62766}
+.pan.enc .pv{animation:enc .9s var(--e)}@keyframes enc{0%{filter:brightness(0)}35%{filter:brightness(1.7) saturate(1.2)}100%{filter:none}}
+.hero.ini .hb{position:relative;padding:12px 14px 14px}
+.hero.ini .hks{overflow:visible}.hero.ini .hk{flex:1 1 0;justify-content:center;min-width:0;padding:0 4px;font-size:12.5px;background:#ffffff1f;-webkit-backdrop-filter:none;backdrop-filter:none}.hero.ini .hk.on{background:#fff}
+.hero.off .hk{opacity:.5}
+@media(min-width:900px){
+  .hero.ini .hc{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-rows:1fr auto;column-gap:clamp(24px,3vw,56px)}
+  .hero.ini .sc{grid-area:1/1;align-self:center;padding:90px 0 0 clamp(40px,6vw,90px);max-width:640px}
+  .hero.ini .sc p.t{font-size:clamp(16px,1.35vw,19px)}
+  .pan{grid-area:1/2/3/3;align-self:center;flex:none;aspect-ratio:16/10.9;margin:70px clamp(24px,3vw,48px) 0 0;border-radius:20px}
+  .pb{height:46px;font-size:13.5px;padding:0 10px 0 16px}
+  .hero.ini .hb{grid-area:2/1;padding:0 0 30px clamp(40px,6vw,90px)}
+  .hero.ini .hks{flex:none}.hero.ini .hk{flex:0 0 auto;padding:0 16px;font-size:13.5px}
+  .zz{font-size:54px}
+}
+@media(max-height:620px) and (max-width:899px){.hero.ini .sc p.t{display:none}}
+@media(prefers-reduced-motion:reduce){.pan,.pan.enc .pv{animation:none}}
+/* pantalla fija en las portadas interiores (solo escritorio) */
+.hero.pg .pan{display:none}
+@media(min-width:900px){.hero.pg .pan{display:flex;position:absolute;right:clamp(24px,3vw,48px);top:50%;width:46%;margin:0;transform:translateY(-44%);aspect-ratio:16/10.9}}
+@media(max-width:899px){.hero.ini .sc h1{font-size:clamp(29px,9vw,44px)}.hero.ini .hcta{flex-wrap:nowrap}.hero.ini .hcta .btn{padding:0 14px;white-space:nowrap}}
+@media(max-width:380px){.hero.ini .sc{padding-inline:18px}.hero.ini .hcta .btn{padding:0 11px;font-size:13.5px}}

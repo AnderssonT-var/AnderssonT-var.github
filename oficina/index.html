@@ -8,259 +8,333 @@
 <title>Oficina virtual · Tovel</title>
 <link rel="icon" href="../img/tovel/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="La oficina virtual de Tovel: cada proyecto es una planta y cada área tiene su agente de IA. Mira en qué se trabajó últimamente.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tovel">
 <meta property="og:title" content="La oficina virtual de Tovel">
-<meta property="og:description" content="Nueve áreas, cómo trabaja cada una y el agente de IA que la apoya. Recórrela en 3D.">
+<meta property="og:description" content="Cada proyecto es una planta y cada área tiene su agente de IA. Recórrela en 3D.">
 <meta property="og:image" content="https://tovelsoftware.com/img/tovel/oficina.jpg">
 <meta property="og:url" content="https://tovelsoftware.com/oficina/">
-<meta name="description" content="Recorre la oficina virtual de Tovel: nueve áreas, cómo trabaja cada una y el agente de IA que la apoya.">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="theme-color" content="#F3ECE0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0B0D;--card:#17191E;--line:#2C2F35;--ink:#F4EEE4;--mut:#A39D93;--brand:#F2542D;--acc:#FFB627;--c:#F2542D;
---disp:'Space Grotesk',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+:root{--bg:#F3ECE0;--card:#FFFDF8;--line:#DDD3C2;--ink:#14161A;--mut:#6B6760;--brand:#F2542D;--acc:#FFB627;--c:#F2542D;--term:#12141A;
+--disp:'Space Grotesk',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--sh:0 10px 30px rgba(60,40,20,.14)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overscroll-behavior:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#c.drag{cursor:grabbing}
-.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:14px 16px;pointer-events:none;z-index:5}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c.drag{cursor:grabbing}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:14px 16px;pointer-events:none;z-index:6}
 .top>*{pointer-events:auto}
-.brand{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px;font:700 19px var(--disp);letter-spacing:-.02em}
-.brand small{font:500 11px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 7px;letter-spacing:0}
+.brand{display:flex;align-items:center;gap:9px;font:700 19px var(--disp);letter-spacing:-.02em;text-decoration:none}
+.brand small{font:600 11px var(--mono);color:var(--mut);border:1.5px solid var(--line);border-radius:6px;padding:2px 7px;letter-spacing:0;background:var(--card)}
 .grow{flex:1}
-a.pill{color:inherit;text-decoration:none}.pill{height:40px;padding:0 14px;border-radius:99px;background:rgba(23,25,30,.82);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px}
-.pill:hover{border-color:var(--mut)}
+.pill{min-height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 2px 8px rgba(60,40,20,.08)}
+.pill:hover{border-color:var(--ink)}
+/* Plantas */
+.floors{position:fixed;left:16px;top:70px;width:264px;max-height:calc(100% - 96px);z-index:5;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
+.floors h2{margin:0;padding:12px 14px 8px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.flist{overflow-y:auto;padding:0 8px 8px;display:flex;flex-direction:column;gap:5px}
+.fl{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:12px;border:1.5px solid transparent;width:100%}
+.fl:hover{background:#F6EFE3}.fl.on{background:#FFF3E6;border-color:var(--k)}
+.fl i{width:28px;height:28px;border-radius:9px;background:var(--k);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex:none;font-style:normal}
+.fl span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.fl b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fl em{font-style:normal;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl u{text-decoration:none;font:600 11px var(--mono);color:var(--mut);background:#F1E9DB;border-radius:99px;padding:2px 7px;flex:none}
+.fl.on u{background:var(--k);color:#fff}
+.note{margin:0;padding:10px 14px 12px;border-top:1.5px solid var(--line);font-size:11.5px;line-height:1.45;color:var(--mut)}.note b{color:var(--ink)}
+/* Etiquetas sobre la escena */
 .labels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:5px 11px;border-radius:99px;background:rgba(11,11,13,.78);border:1px solid var(--line);font:600 12.5px var(--sans);white-space:nowrap;pointer-events:auto;display:flex;align-items:center;gap:7px;transition:opacity .25s,border-color .2s;will-change:transform}
-.lb i{width:8px;height:8px;border-radius:50%;background:var(--k)}
-.lb:hover,.lb.on{border-color:var(--k)}
-.labels.focus .lb:not(.on){opacity:.28}
-.chips{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px 16px max(14px,env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;z-index:4;background:linear-gradient(transparent,rgba(11,11,13,.9) 55%)}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;padding:0 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--k)}
-.chip.on{background:var(--k);border-color:var(--k);color:#14161A}.chip.on i{background:#14161A}
-.hint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:rgba(23,25,30,.82);border:1px solid var(--line);font-size:13px;color:var(--mut);z-index:3;white-space:nowrap;transition:opacity .4s}
-.hint.off{opacity:0;pointer-events:none}
-.panel{position:fixed;top:72px;right:16px;bottom:88px;width:min(400px,calc(100vw - 32px));z-index:6;background:rgba(18,19,21,.94);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .38s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.tag{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.tag button{pointer-events:auto}
+.nm{position:absolute;left:0;bottom:0;transform:translateX(-50%);z-index:2;padding:3px 10px;border-radius:99px;background:var(--ink);color:#fff;font:600 12px var(--sans);white-space:nowrap;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.nm i{width:7px;height:7px;border-radius:50%;background:var(--k)}.nm .sm{display:none}
+.tag.idle .nm{background:var(--card);color:var(--mut);border:1.5px solid var(--line);box-shadow:none}
+.bub{position:absolute;left:0;bottom:31px;transform:translateX(-50%);z-index:1;width:196px;padding:8px 10px;border-radius:12px;background:var(--card);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--k);font-size:12px;line-height:1.35}
+.bub::after{content:'';position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;background:var(--card);border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.bub small{display:block;font:600 10px var(--mono);letter-spacing:.05em;color:var(--mut);margin-bottom:2px;text-transform:uppercase}
+.bub:hover{z-index:3}.bub small b.ar{background:var(--k)}
+.bub small b{color:#fff;background:#1E9E5A;border-radius:4px;padding:1px 5px;margin-right:5px}
+.bub span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
+.labels.focus .tag:not(.on){opacity:.25}.labels.focus .tag:not(.on) .bub{display:none}
+/* Panel del agente */
+.panel{position:fixed;top:70px;right:16px;bottom:16px;width:min(410px,calc(100vw - 32px));z-index:7;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .36s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 .panel.open{transform:none}
-.p-head{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
-.p-head i{width:12px;height:12px;border-radius:50%;background:var(--c);margin-top:9px;flex:none}
-.p-head h1{margin:0;font:700 24px/1.15 var(--disp);letter-spacing:-.02em}
-.p-head p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
-.p-body{padding:16px 18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
-h2{margin:0 0 8px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
-li{position:relative;padding-left:16px;font-size:14.5px}
-li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.p-head{padding:16px 16px 12px;display:flex;gap:12px;align-items:center;border-bottom:1.5px solid var(--line)}
+.ava{width:44px;height:44px;border-radius:14px;background:var(--c);display:grid;place-items:center;color:#fff;flex:none}
+.p-head h1{margin:0;font:700 20px/1.15 var(--disp);letter-spacing:-.02em}
+.p-head code{font:500 12px var(--mono);color:var(--mut)}
+.x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}.x:hover{border-color:var(--ink)}
+.p-body{padding:14px 16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.p-body>p{margin:0;font-size:14.5px}
+h3{margin:0 0 8px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.term{background:var(--term);color:#D6DBE4;border-radius:12px;padding:10px 12px;font:12.5px/1.55 var(--mono);display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.term .l{display:flex;flex-direction:column}
+.term .h{color:#7C8494;font-size:11px}.term .h a{color:#7CC4FF;text-decoration:none}.term .h a:hover{text-decoration:underline}
+.term .ok{color:#7CF3C8}.term .dim{color:#7C8494}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+li{position:relative;padding-left:15px;font-size:14px}
+li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c)}
 .no li::before{background:none;border:1.5px solid var(--mut)}
-.agent{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:10px}
-.agent header{display:flex;align-items:center;gap:11px}
-.bot{width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:#14161A;flex:none}
-.agent b{font:600 16px var(--disp)}
-.agent code{display:block;font:500 12px var(--mono);color:var(--mut)}
-.agent p{margin:0;font-size:14px}
-.ask{font-size:13.5px;color:var(--mut);border-left:2px solid var(--c);padding-left:10px}
-.nav{display:flex;gap:8px}
-.nav button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:13.5px}
-.nav button:hover{border-color:var(--mut)}
-.intro{position:fixed;left:16px;top:72px;width:min(330px,calc(100vw - 32px));z-index:3;transition:opacity .3s,transform .3s}
-.intro h1{margin:0 0 6px;font:700 clamp(26px,4.4vw,36px)/1.08 var(--disp);letter-spacing:-.025em}
-.intro p{margin:0;color:var(--mut);font-size:14.5px}
-.intro .sig{margin-top:10px;font:500 11.5px var(--mono);color:var(--mut);display:block}.intro .sig b{color:var(--acc)}
-.intro.off{opacity:0;transform:translateY(-8px);pointer-events:none}
-.nogl{position:fixed;inset:72px 16px 88px;overflow:auto;display:none;flex-direction:column;gap:10px;z-index:1}
-.nogl button{text-align:left;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.nogl b{display:block;font:600 16px var(--disp)}.nogl span{color:var(--mut);font-size:14px}
-body.nogl .nogl{display:flex}body.nogl #c,body.nogl .labels,body.nogl .hint{display:none}
-@media (max-width:719px){
- .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:68vh;border-radius:20px 20px 0 0;border-bottom:0;transform:translateY(105%)}
- .panel.open{transform:none}.chips{transition:opacity .2s}body.sel .chips,body.sel .hint{opacity:0;pointer-events:none}
- .intro{top:64px}.intro p:not(.sig){display:none}.top{gap:8px}.pill{padding:0 12px}.brand small{display:none}
- .lb{font-size:0;padding:7px;gap:0}.lb.on{font-size:12px;padding:5px 10px;gap:7px}
+.ask{font-size:13.5px;color:var(--mut);border-left:2.5px solid var(--c);padding-left:10px}
+.intro{position:fixed;left:296px;top:74px;z-index:3;max-width:min(520px,calc(100vw - 330px));transition:opacity .3s;pointer-events:none}
+.intro h1{margin:0;font:700 clamp(22px,3vw,32px)/1.1 var(--disp);letter-spacing:-.025em}
+.intro p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.intro .st{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 11.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);color:var(--mut);pointer-events:auto;text-decoration:none}
+.intro .st i{width:7px;height:7px;border-radius:50%;background:#1E9E5A}.intro .st.off i{background:#B9B1A3}
+body.sel .intro{opacity:0}
+.sig{position:fixed;right:16px;bottom:12px;font:500 11px var(--mono);color:var(--mut);z-index:3}.sig b{color:var(--brand)}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-size:12.5px;color:var(--mut);z-index:3;white-space:nowrap;transition:opacity .4s}.hint.off{opacity:0;pointer-events:none}
+.nogl{display:none}
+body.nogl #c,body.nogl .labels,body.nogl .hint{display:none}
+body.nogl .nogl{display:flex;flex-direction:column;gap:8px;position:fixed;left:296px;right:16px;top:150px;bottom:16px;overflow:auto;z-index:1}
+.nogl button{padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line)}.nogl b{display:block}.nogl span{color:var(--mut);font-size:13.5px}
+@media (max-width:859px){
+ .floors{left:0;right:0;top:auto;bottom:0;width:auto;max-height:none;border-radius:0;border:0;border-top:1.5px solid var(--line);box-shadow:0 -6px 20px rgba(60,40,20,.1);padding-bottom:env(safe-area-inset-bottom)}
+ .floors h2,.note{display:none}.flist{flex-direction:row;overflow-x:auto;padding:10px 12px;scrollbar-width:none}.flist::-webkit-scrollbar{display:none}
+ .fl{width:auto;flex:none;min-height:48px;border-color:var(--line);background:var(--card)}.fl em{display:none}.fl u{display:none}
+ .intro{left:16px;top:64px;max-width:calc(100vw - 32px)}.intro p{font-size:13px}
+ .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:66vh;border-radius:20px 20px 0 0;border-width:1.5px 0 0;transform:translateY(105%)}
+ .hint{bottom:86px}.nm{font-size:11px;padding:2px 8px;gap:5px}.nm .lg{display:none}.nm .sm{display:inline}.sig{display:none}.bub{display:none}.tag.on .bub{display:none}.brand small{display:none}.top{gap:8px}.pill{padding:0 12px}
+ body.nogl .nogl{left:16px;top:150px;bottom:86px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="Maqueta en 3D de la oficina de Tovel con nueve salas"></canvas>
+<canvas id="c" aria-label="Oficina de Tovel en 3D: agentes en sus escritorios"></canvas>
 <div class="labels" id="labels"></div>
 <div class="top">
   <a class="brand" href="../" aria-label="Volver al sitio de Tovel"><svg width="26" height="26" viewBox="8 12 46 44" role="img" aria-label="Tovel"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="19" r="5" fill="#FFB627"/></svg>tovel <small>oficina</small></a>
   <span class="grow"></span>
   <a class="pill" href="../">← Sitio</a><button class="pill" id="home">Vista general</button>
 </div>
-<div class="intro" id="intro"><h1>La oficina de Tovel</h1><p>Nueve áreas, cada una con su forma de trabajar y un agente de IA que la apoya. Dirige Andersson Toapanta Vélez.</p><p class="sig">Desarrollado por <b>A.T.</b></p></div>
-<div class="hint" id="hint">Arrastra para girar · toca una sala</div>
-<nav class="chips" id="chips" aria-label="Áreas"></nav>
+<div class="intro"><h1 id="f-name"></h1><p id="f-sub"></p><a class="st" id="f-st" target="_blank" rel="noopener"><i></i><span></span></a></div>
+<aside class="floors" aria-label="Plantas del edificio">
+  <h2>Plantas · un proyecto por planta</h2>
+  <div class="flist" id="flist"></div>
+  <p class="note"><b>Qué es real:</b> los globos muestran los últimos cambios publicados en GitHub, agrupados por área. Es una vitrina: los agentes no están trabajando en vivo aquí.</p>
+</aside>
+<div class="hint" id="hint">Arrastra para girar · toca un agente</div>
 <div class="nogl" id="nogl"></div>
+<div class="sig">Desarrollado por <b>A.T.</b></div>
 <aside class="panel" id="panel" aria-live="polite">
-  <div class="p-head"><i></i><div><h1 id="p-name"></h1><p id="p-lema"></p></div><button class="x" id="close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="p-head"><span class="ava"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V5M9.5 14h.01M14.5 14h.01"/><circle cx="12" cy="4" r="1"/></svg></span><div><h1 id="a-name"></h1><code id="a-file"></code></div><button class="x" id="close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="p-body">
-    <section><h2>Qué hace</h2><ul id="p-hace"></ul></section>
-    <section><h2>Cómo se trabaja</h2><ul id="p-proc"></ul></section>
-    <section class="agent">
-      <header><span class="bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V5M9.500 14h.010M14.500 14h.010"/><circle cx="12" cy="4" r="1"/></svg></span><div><b id="a-name"></b><code id="a-file"></code></div></header>
-      <p id="a-res"></p>
-      <div class="ask" id="a-ask"></div>
-      <div><h2>Puede</h2><ul id="a-puede"></ul></div>
-      <div class="no"><h2>No hace</h2><ul id="a-lim"></ul></div>
-    </section>
-    <div class="nav"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
+    <p id="a-res"></p>
+    <section><h3 id="a-acth">Actividad</h3><div class="term" id="a-term"></div></section>
+    <div class="ask" id="a-ask"></div>
+    <section><h3>Puede</h3><ul id="a-puede"></ul></section>
+    <section class="no"><h3>No hace</h3><ul id="a-lim"></ul></section>
   </div>
 </aside>
-<script>window.AREAS=[{"id": "direccion", "nombre": "Dirección", "color": "#F2542D", "lema": "Decide qué se hace, en qué orden y con qué dinero.", "hace": ["Fija las prioridades de cada semana entre productos, clientes e ideas.", "Lleva los costos: hosting, dominios, cuentas de desarrollador y renovaciones.", "Aprueba lo que sale a producción y lo que se le promete a un cliente."], "procesos": ["Revisión semanal: qué se terminó, qué sigue y qué se pospone.", "Antes de un gasto o una publicación: visto bueno de Andersson."], "agente": {"archivo": "tovel-direccion", "nombre": "Agente de Dirección", "resumen": "Ordena prioridades, prepara el resumen de la semana y avisa de vencimientos y renovaciones.", "pide": "«Dame el estado de Tovel esta semana y qué vence pronto».", "puede": ["Leer la memoria de Tovel y resumir avances por proyecto.", "Listar renovaciones y vencimientos próximos.", "Proponer prioridades con sus razones."], "limites": ["No decide por Andersson: propone y espera el visto bueno.", "No gasta dinero ni cambia planes de pago."]}}, {"id": "desarrollo", "nombre": "Desarrollo", "color": "#4C9AFF", "lema": "Construye y mantiene los productos.", "hace": ["Programa Facmit, VYTRAFIT, RADICAL, Click S&E y las apps móviles.", "Corrige errores y publica versiones nuevas.", "Mantiene el código ordenado y subido a GitHub."], "procesos": ["Cada cambio: rama o commit claro, pruebas y registro en la memoria.", "Versiones: número, notas de la versión y respaldo antes de publicar."], "agente": {"archivo": "tovel-desarrollo", "nombre": "Agente de Desarrollo", "resumen": "Escribe y corrige código en los repos de Tovel siguiendo las reglas de cada proyecto.", "pide": "«Corrige este error de Facmit y deja la versión lista para revisar».", "puede": ["Leer y modificar el código de los repos.", "Ejecutar pruebas y compilar.", "Subir cambios a GitHub."], "limites": ["No sube a producción sin visto bueno.", "No publica en Google Play ni en App Store.", "No toca llaves de firma ni credenciales de pago."]}}, {"id": "infraestructura", "nombre": "Infraestructura", "color": "#19B5A5", "lema": "Mantiene todo en línea.", "hace": ["Administra el hosting, los dominios y los certificados.", "Despliega los sitios y vigila que respondan.", "Cuida los respaldos."], "procesos": ["Despliegue: subir a GitHub, traer el cambio al hosting y comprobar en línea.", "Revisión mensual de respaldos, certificados y espacio."], "agente": {"archivo": "tovel-infraestructura", "nombre": "Agente de Infraestructura", "resumen": "Revisa el estado de los sitios, despliega cambios aprobados y prepara respaldos.", "pide": "«Revisa que todos los sitios respondan y dime si algo está por vencer».", "puede": ["Consultar el hosting y los dominios.", "Desplegar un cambio ya aprobado.", "Comprobar sitios en línea."], "limites": ["No cambia DNS, dominios ni planes sin visto bueno.", "No borra sitios, bases de datos ni respaldos."]}}, {"id": "diseno", "nombre": "Diseño", "color": "#A78BFA", "lema": "Cuida cómo se ve y cómo se usa.", "hace": ["Mantiene la marca Tovel: colores, tipografías y logo.", "Diseña interfaces y prototipos antes de programar.", "Prepara capturas e imágenes para el sitio y las tiendas."], "procesos": ["Primero prototipo, luego código.", "Todo lo nuevo usa el sistema de diseño de Tovel."], "agente": {"archivo": "tovel-diseno", "nombre": "Agente de Diseño", "resumen": "Propone y arma interfaces con la marca Tovel y revisa que lo construido se vea bien.", "pide": "«Hazme el prototipo de esta pantalla con la marca Tovel».", "puede": ["Crear prototipos y maquetas.", "Revisar una pantalla y proponer mejoras.", "Generar capturas actualizadas."], "limites": ["No copia logos, íconos ni diseños de otras marcas.", "No cambia la marca sin visto bueno."]}}, {"id": "calidad", "nombre": "Calidad", "color": "#22C55E", "lema": "Nada sale sin probarse.", "hace": ["Prueba cada versión en computadora y celular antes de publicarla.", "Revisa seguridad: accesos, datos de clientes y dependencias.", "Lleva la lista de errores conocidos."], "procesos": ["Lista de comprobación antes de cada publicación.", "Informe de pruebas guardado en el repositorio."], "agente": {"archivo": "tovel-calidad", "nombre": "Agente de Calidad", "resumen": "Prueba lo construido, busca fallos y riesgos de seguridad, y escribe el informe.", "pide": "«Prueba esta versión como lo haría un cliente y dime qué falla».", "puede": ["Ejecutar pruebas y recorrer las pantallas.", "Revisar el código en busca de riesgos.", "Escribir el informe de pruebas."], "limites": ["No corrige a escondidas: informa y deja la corrección a Desarrollo.", "No aprueba una publicación; solo recomienda."]}}, {"id": "labs", "nombre": "Labs", "color": "#FFB627", "lema": "Prueba ideas nuevas.", "hace": ["Prototipos de robótica y electrónica.", "Juegos y experimentos, como los de Roblox.", "Explora herramientas antes de usarlas en un producto."], "procesos": ["Cada experimento tiene una pregunta, un plazo corto y una conclusión escrita.", "Lo que funciona pasa a Desarrollo; lo que no, se archiva."], "agente": {"archivo": "tovel-labs", "nombre": "Agente de Labs", "resumen": "Investiga, arma prototipos rápidos y resume qué sirve y qué no.", "pide": "«Investiga si esta idea es viable y hazme una prueba pequeña».", "puede": ["Investigar y comparar opciones.", "Construir prototipos desechables.", "Escribir la conclusión del experimento."], "limites": ["No mezcla experimentos con productos en producción.", "No publica juegos ni gasta moneda virtual o real."]}}, {"id": "ventas", "nombre": "Recepción y Ventas", "color": "#F472B6", "lema": "La puerta de entrada de los clientes.", "hace": ["Atiende a quien llega por la web o por WhatsApp.", "Prepara cotizaciones y propuestas.", "Explica planes y precios de cada producto."], "procesos": ["Cada contacto se anota con su necesidad y el siguiente paso.", "Las cotizaciones usan los precios vigentes de cada producto."], "agente": {"archivo": "tovel-ventas", "nombre": "Agente de Ventas", "resumen": "Redacta respuestas y cotizaciones con la voz de Tovel para que Andersson las envíe.", "pide": "«Prepara una cotización para una tienda que quiere catálogo y pedidos por WhatsApp».", "puede": ["Redactar mensajes, propuestas y cotizaciones.", "Consultar los precios publicados.", "Preparar material de presentación."], "limites": ["No envía mensajes por su cuenta: deja el borrador.", "No promete plazos ni descuentos que Andersson no aprobó."]}}, {"id": "soporte", "nombre": "Soporte", "color": "#38BDF8", "lema": "Acompaña a los clientes después de la venta.", "hace": ["Responde dudas y problemas de uso.", "Gestiona licencias: activar, renovar y recuperar.", "Registra los incidentes y su solución."], "procesos": ["Cada caso: qué pasó, qué se hizo y cómo se evita que se repita.", "Los errores del programa pasan a Desarrollo con los pasos para reproducirlos."], "agente": {"archivo": "tovel-soporte", "nombre": "Agente de Soporte", "resumen": "Diagnostica el problema de un cliente, propone la solución y redacta la respuesta.", "pide": "«Un cliente no puede activar su licencia: revisa qué pasa y qué le respondo».", "puede": ["Revisar registros y el estado de una licencia.", "Redactar la respuesta al cliente.", "Abrir el caso para Desarrollo."], "limites": ["No comparte datos de un cliente con otro.", "No suspende ni borra licencias sin visto bueno."]}}, {"id": "memoria", "nombre": "Archivo y Memoria", "color": "#C89B6C", "lema": "Que nada se pierda.", "hace": ["Lleva la bitácora diaria y el historial de cada proyecto.", "Mantiene ordenada la carpeta de Tovel y sus fichas.", "Guarda decisiones, pendientes y dónde está cada cosa."], "procesos": ["Todo cambio se anota: bitácora, ficha, historial del proyecto e historial general.", "Nombres claros y cada cosa en su carpeta."], "agente": {"archivo": "tovel-memoria", "nombre": "Agente de Memoria", "resumen": "Anota lo hecho en la memoria de Tovel y encuentra lo que se decidió antes.", "pide": "«Anota lo de hoy y dime qué quedó pendiente de Facmit».", "puede": ["Escribir la bitácora, las fichas y los historiales.", "Buscar decisiones y pendientes anteriores.", "Ordenar carpetas y nombres."], "limites": ["No borra historial.", "No guarda contraseñas, llaves ni números de tarjeta en la memoria."]}}];</script>
+<script>window.AREAS=[{"id": "direccion", "nombre": "Dirección", "color": "#F2542D", "lema": "Decide qué se hace, en qué orden y con qué dinero.", "hace": ["Fija las prioridades de cada semana entre productos, clientes e ideas.", "Lleva los costos: hosting, dominios, cuentas de desarrollador y renovaciones.", "Aprueba lo que sale a producción y lo que se le promete a un cliente."], "procesos": ["Revisión semanal: qué se terminó, qué sigue y qué se pospone.", "Antes de un gasto o una publicación: visto bueno de Andersson."], "agente": {"archivo": "tovel-direccion", "nombre": "Agente de Dirección", "resumen": "Ordena prioridades, prepara el resumen de la semana y avisa de vencimientos y renovaciones.", "pide": "«Dame el estado de Tovel esta semana y qué vence pronto».", "puede": ["Leer la memoria de Tovel y resumir avances por proyecto.", "Listar renovaciones y vencimientos próximos.", "Proponer prioridades con sus razones."], "limites": ["No decide por Andersson: propone y espera el visto bueno.", "No gasta dinero ni cambia planes de pago."]}}, {"id": "desarrollo", "nombre": "Desarrollo", "color": "#4C9AFF", "lema": "Construye y mantiene los productos.", "hace": ["Programa Facmit, VYTRAFIT, RADICAL, Click S&E y las apps móviles.", "Corrige errores y publica versiones nuevas.", "Mantiene el código ordenado y subido a GitHub."], "procesos": ["Cada cambio: rama o commit claro, pruebas y registro en la memoria.", "Versiones: número, notas de la versión y respaldo antes de publicar."], "agente": {"archivo": "tovel-desarrollo", "nombre": "Agente de Desarrollo", "resumen": "Escribe y corrige código en los repos de Tovel siguiendo las reglas de cada proyecto.", "pide": "«Corrige este error de Facmit y deja la versión lista para revisar».", "puede": ["Leer y modificar el código de los repos.", "Ejecutar pruebas y compilar.", "Subir cambios a GitHub."], "limites": ["No sube a producción sin visto bueno.", "No publica en Google Play ni en App Store.", "No toca llaves de firma ni credenciales de pago."]}}, {"id": "infraestructura", "nombre": "Infraestructura", "color": "#19B5A5", "lema": "Mantiene todo en línea.", "hace": ["Administra el hosting, los dominios y los certificados.", "Despliega los sitios y vigila que respondan.", "Cuida los respaldos."], "procesos": ["Despliegue: subir a GitHub, traer el cambio al hosting y comprobar en línea.", "Revisión mensual de respaldos, certificados y espacio."], "agente": {"archivo": "tovel-infraestructura", "nombre": "Agente de Infraestructura", "resumen": "Revisa el estado de los sitios, despliega cambios aprobados y prepara respaldos.", "pide": "«Revisa que todos los sitios respondan y dime si algo está por vencer».", "puede": ["Consultar el hosting y los dominios.", "Desplegar un cambio ya aprobado.", "Comprobar sitios en línea."], "limites": ["No cambia DNS, dominios ni planes sin visto bueno.", "No borra sitios, bases de datos ni respaldos."]}}, {"id": "diseno", "nombre": "Diseño", "color": "#A78BFA", "lema": "Cuida cómo se ve y cómo se usa.", "hace": ["Mantiene la marca Tovel: colores, tipografías y logo.", "Diseña interfaces y prototipos antes de programar.", "Prepara capturas e imágenes para el sitio y las tiendas."], "procesos": ["Primero prototipo, luego código.", "Todo lo nuevo usa el sistema de diseño de Tovel."], "agente": {"archivo": "tovel-diseno", "nombre": "Agente de Diseño", "resumen": "Propone y arma interfaces con la marca Tovel y revisa que lo construido se vea bien.", "pide": "«Hazme el prototipo de esta pantalla con la marca Tovel».", "puede": ["Crear prototipos y maquetas.", "Revisar una pantalla y proponer mejoras.", "Generar capturas actualizadas."], "limites": ["No copia logos, íconos ni diseños de otras marcas.", "No cambia la marca sin visto bueno."]}}, {"id": "calidad", "nombre": "Calidad", "color": "#22C55E", "lema": "Nada sale sin probarse.", "hace": ["Prueba cada versión en computadora y celular antes de publicarla.", "Revisa seguridad: accesos, datos de clientes y dependencias.", "Lleva la lista de errores conocidos."], "procesos": ["Lista de comprobación antes de cada publicación.", "Informe de pruebas guardado en el repositorio."], "agente": {"archivo": "tovel-calidad", "nombre": "Agente de Calidad", "resumen": "Prueba lo construido, busca fallos y riesgos de seguridad, y escribe el informe.", "pide": "«Prueba esta versión como lo haría un cliente y dime qué falla».", "puede": ["Ejecutar pruebas y recorrer las pantallas.", "Revisar el código en busca de riesgos.", "Escribir el informe de pruebas."], "limites": ["No corrige a escondidas: informa y deja la corrección a Desarrollo.", "No aprueba una publicación; solo recomienda."]}}, {"id": "labs", "nombre": "Labs", "color": "#FFB627", "lema": "Prueba ideas nuevas.", "hace": ["Prototipos de robótica y electrónica.", "Juegos y experimentos, como los de Roblox.", "Explora herramientas antes de usarlas en un producto."], "procesos": ["Cada experimento tiene una pregunta, un plazo corto y una conclusión escrita.", "Lo que funciona pasa a Desarrollo; lo que no, se archiva."], "agente": {"archivo": "tovel-labs", "nombre": "Agente de Labs", "resumen": "Investiga, arma prototipos rápidos y resume qué sirve y qué no.", "pide": "«Investiga si esta idea es viable y hazme una prueba pequeña».", "puede": ["Investigar y comparar opciones.", "Construir prototipos desechables.", "Escribir la conclusión del experimento."], "limites": ["No mezcla experimentos con productos en producción.", "No publica juegos ni gasta moneda virtual o real."]}}, {"id": "ventas", "nombre": "Recepción y Ventas", "color": "#F472B6", "lema": "La puerta de entrada de los clientes.", "hace": ["Atiende a quien llega por la web o por WhatsApp.", "Prepara cotizaciones y propuestas.", "Explica planes y precios de cada producto."], "procesos": ["Cada contacto se anota con su necesidad y el siguiente paso.", "Las cotizaciones usan los precios vigentes de cada producto."], "agente": {"archivo": "tovel-ventas", "nombre": "Agente de Ventas", "resumen": "Redacta respuestas y cotizaciones con la voz de Tovel para que Andersson las envíe.", "pide": "«Prepara una cotización para una tienda que quiere catálogo y pedidos por WhatsApp».", "puede": ["Redactar mensajes, propuestas y cotizaciones.", "Consultar los precios publicados.", "Preparar material de presentación."], "limites": ["No envía mensajes por su cuenta: deja el borrador.", "No promete plazos ni descuentos que Andersson no aprobó."]}}, {"id": "soporte", "nombre": "Soporte", "color": "#38BDF8", "lema": "Acompaña a los clientes después de la venta.", "hace": ["Responde dudas y problemas de uso.", "Gestiona licencias: activar, renovar y recuperar.", "Registra los incidentes y su solución."], "procesos": ["Cada caso: qué pasó, qué se hizo y cómo se evita que se repita.", "Los errores del programa pasan a Desarrollo con los pasos para reproducirlos."], "agente": {"archivo": "tovel-soporte", "nombre": "Agente de Soporte", "resumen": "Diagnostica el problema de un cliente, propone la solución y redacta la respuesta.", "pide": "«Un cliente no puede activar su licencia: revisa qué pasa y qué le respondo».", "puede": ["Revisar registros y el estado de una licencia.", "Redactar la respuesta al cliente.", "Abrir el caso para Desarrollo."], "limites": ["No comparte datos de un cliente con otro.", "No suspende ni borra licencias sin visto bueno."]}}, {"id": "memoria", "nombre": "Archivo y Memoria", "color": "#C89B6C", "lema": "Que nada se pierda.", "hace": ["Lleva la bitácora diaria y el historial de cada proyecto.", "Mantiene ordenada la carpeta de Tovel y sus fichas.", "Guarda decisiones, pendientes y dónde está cada cosa."], "procesos": ["Todo cambio se anota: bitácora, ficha, historial del proyecto e historial general.", "Nombres claros y cada cosa en su carpeta."], "agente": {"archivo": "tovel-memoria", "nombre": "Agente de Memoria", "resumen": "Anota lo hecho en la memoria de Tovel y encuentra lo que se decidió antes.", "pide": "«Anota lo de hoy y dime qué quedó pendiente de Facmit».", "puede": ["Escribir la bitácora, las fichas y los historiales.", "Buscar decisiones y pendientes anteriores.", "Ordenar carpetas y nombres."], "limites": ["No borra historial.", "No guarda contraseñas, llaves ni números de tarjeta en la memoria."]}}];window.SNAP={"sitio": [{"s": "f9f5e4a", "m": "Oficina virtual de Tovel en /oficina/", "d": "2026-12-10T16:59:47-05:00"}, {"s": "7062fdb", "m": "La dirección antigua de GitHub lleva al dominio nuevo; archivos internos fuera del sitio", "d": "2026-12-10T16:38:58-05:00"}, {"s": "39584af", "m": "El sitio pasa al dominio tovelsoftware.com", "d": "2026-12-10T16:37:52-05:00"}, {"s": "eb4ad70", "m": "graphify: grafo actualizado (Facmit 0.42.0)", "d": "2026-12-10T15:03:56-05:00"}, {"s": "4bced28", "m": "Facmit 0.42.0 activada (portal 1.64.0): temáticas de temporada y mascota con gorro en Navidad", "d": "2026-12-10T15:03:51-05:00"}, {"s": "74c1d25", "m": "graphify: grafo actualizado (Facmit 0.41.0)", "d": "2026-12-10T12:15:01-05:00"}, {"s": "442e931", "m": "Facmit 0.41.0: menú lateral con color por módulo y barra de abajo en cápsulas; capturas nuevas del programa", "d": "2026-12-10T12:14:59-05:00"}, {"s": "e56601d", "m": "Facmit 0.40.0 (portal 1.63.0): estilo nuevo en el programa, la app web y facmit.com", "d": "2026-12-10T08:33:55-05:00"}, {"s": "a362399", "m": "Facmit: capturas del programa con el estilo nuevo (relieve y bordes marcados, simulador 0.40.0)", "d": "2026-12-10T08:20:06-05:00"}, {"s": "1d85e64", "m": "Privacidad de Ahorro: respaldo opcional en Google Drive (1.0.1)", "d": "2026-12-09T21:01:55-05:00"}, {"s": "744c7bd", "m": "Demo de Tovel OS (simulador de escritorio) en demos/macos/", "d": "2026-12-09T20:47:07-05:00"}, {"s": "e737cdb", "m": "graphify: grafo actualizado", "d": "2026-12-09T20:34:19-05:00"}, {"s": "87c29e5", "m": "Facmit 0.39.1 en el sitio de Tovel: versión y novedades de la 0.39", "d": "2026-12-09T20:34:17-05:00"}, {"s": "24e2977", "m": "graphify: grafo actualizado", "d": "2026-12-09T20:27:57-05:00"}, {"s": "4f11f86", "m": "Facmit: capturas del recorrido con la interfaz actual del programa (0.39)", "d": "2026-12-09T20:27:55-05:00"}, {"s": "b359af8", "m": "VYTRAFIT: captura nueva de la interfaz", "d": "2026-12-09T20:21:54-05:00"}, {"s": "ab664ad", "m": "VYTRAFIT al día en el sitio de Tovel y en El desarrollador", "d": "2026-12-09T20:12:39-05:00"}, {"s": "cde1df5", "m": "graphify: grafo actualizado", "d": "2026-12-09T20:11:04-05:00"}, {"s": "4f268d6", "m": "Facmit: la app Android aparece en prueba cerrada en Google Play", "d": "2026-12-09T20:10:57-05:00"}, {"s": "c8b58c0", "m": "Inicio nuevo de Tovel: «El tablero» (opción C) con información y capturas al día", "d": "2026-12-09T16:46:15-05:00"}, {"s": "9a95d83", "m": "graphify: grafo actualizado", "d": "2026-12-08T20:53:37-05:00"}, {"s": "9923907", "m": "Facmit 0.39.0: tus datos en Excel", "d": "2026-12-08T20:53:32-05:00"}, {"s": "5b34aac", "m": "graphify: grafo actualizado", "d": "2026-12-08T00:18:59-05:00"}, {"s": "9e9336b", "m": "Facmit 0.37.2: aviso de firma que no es del titular del RUC", "d": "2026-12-08T00:18:45-05:00"}], "tovelos": [{"s": "2ceda05", "m": "README: el demo y el sitio de Tovel están en tovelsoftware.com", "d": "2026-12-10T16:41:32-05:00"}, {"s": "7eaac67", "m": "Firma en el arranque y README: versión anterior en la rama v1-enfoco", "d": "2026-12-09T20:46:49-05:00"}, {"s": "a503f46", "m": "No versionar el grafo local de graphify (se regenera con graphify update .)", "d": "2026-12-09T20:45:23-05:00"}, {"s": "70e3b54", "m": "Tovel OS 2.0: reescritura completa del simulador de escritorio", "d": "2026-12-09T20:44:16-05:00"}, {"s": "e8ca0e9", "m": "CLAUDE.md: memoria de Tovel (dónde está el proyecto y cómo registrar cada cambio)", "d": "2026-11-25T22:59:18-05:00"}, {"s": "58d059d", "m": "Instalar skill security-audit (Cloudflare)", "d": "2026-11-23T06:39:56-05:00"}, {"s": "0100552", "m": "Instalar skill graphify (grafo de conocimiento del proyecto)", "d": "2026-11-21T06:53:48-05:00"}, {"s": "e817f37", "m": "modern-web-guidance: añadir archivos de la skill", "d": "2026-11-18T00:21:20-05:00"}, {"s": "d8b34d0", "m": "Instalar skill modern-web-guidance (Google Chrome)", "d": "2026-11-18T00:20:06-05:00"}, {"s": "f7c9396", "m": "Agrega las skills de diseño e interfaces de Emil Kowalski", "d": "2026-11-10T06:37:43-05:00"}, {"s": "ca77258", "m": "Capturas del proyecto en el README", "d": "2026-10-10T23:53:16-05:00"}, {"s": "1e1f096", "m": "Publicación inicial del proyecto", "d": "2026-10-10T23:26:44-05:00"}], "vytrafit": [{"s": "35ca76d", "m": "Capturas nuevas de la interfaz en el README y texto de la biblioteca (1.326 ejercicios)", "d": "2026-12-09T20:21:37-05:00"}, {"s": "96fe414", "m": "README al día y fuera capturas sueltas", "d": "2026-12-09T20:11:52-05:00"}, {"s": "ff85344", "m": "«Tu música»: controlar Spotify, YouTube Music o Apple Music desde la app [apk]", "d": "2026-12-04T14:42:15-05:00"}, {"s": "2422b78", "m": "Intro animada al abrir la app y tonos nuevos (campanas en vez del pitido) [apk]", "d": "2026-11-28T22:34:34-05:00"}, {"s": "95fff1a", "m": "Se quita el personaje 3D y las insignias pasan a primer plano [apk]", "d": "2026-11-28T21:56:10-05:00"}, {"s": "a5ad09a", "m": "Planificación por semanas (mesociclos) y plan de volumen de 12 semanas de Andersson [apk]", "d": "2026-11-28T20:54:12-05:00"}, {"s": "ea14a4f", "m": "Belt squat y sentadilla péndulo con animaciones de Gym visual [apk]", "d": "2026-11-28T19:37:50-05:00"}, {"s": "78c635c", "m": "Sentadilla péndulo: animación propia con el personaje 3D [apk]", "d": "2026-11-28T19:17:17-05:00"}, {"s": "5b3d049", "m": "App: estilo neón, seguimiento entre sesiones, nutrición, programas por fases y notas de voz [apk]", "d": "2026-11-27T23:14:23-05:00"}, {"s": "22a27cf", "m": "Web y servidor: estilo neón, seguimiento entre sesiones y automatizaciones", "d": "2026-11-27T22:49:52-05:00"}, {"s": "dcde330", "m": "Medios: ruta de public_html en Hostinger (hbuilds/versions)", "d": "2026-11-27T22:18:03-05:00"}, {"s": "32505df", "m": "Medios: buscar también en ~/domains/*/public_html y registrar dónde busca", "d": "2026-11-27T22:16:16-05:00"}, {"s": "bdeb66e", "m": "Medios: revisar la carpeta de importación cada 2 minutos", "d": "2026-11-27T22:07:54-05:00"}, {"s": "24d017c", "m": "Biblioteca de ejercicios v2: 1.324 ejercicios con animación [apk]", "d": "2026-11-27T22:04:37-05:00"}, {"s": "7d5a5da", "m": "CLAUDE.md: memoria de Tovel (dónde está el proyecto y cómo registrar cada cambio)", "d": "2026-11-25T22:59:44-05:00"}, {"s": "40804aa", "m": "Personaje 3D: corrige deformación (enlace del esqueleto en pose base)", "d": "2026-11-24T08:04:32-05:00"}, {"s": "37651e3", "m": "Personaje 3D realista (MakeHuman) con ejercicios animados en la app [apk]", "d": "2026-11-24T01:35:29-05:00"}, {"s": "b0164b9", "m": "skills-lock: recuperar la entrada de modern-web-guidance", "d": "2026-11-23T06:40:50-05:00"}, {"s": "f8e48bd", "m": "Instalar skill security-audit (Cloudflare)", "d": "2026-11-23T06:39:44-05:00"}, {"s": "b7624fd", "m": "Android: AGP 9.1.1 (mínimo de la nueva versión de Flutter) [apk]", "d": "2026-11-21T18:27:22-05:00"}, {"s": "4ed030e", "m": "Récords editables, música sin pausas, avisos de la cuenta abierta, recordatorios en hora local y perfil de entrenador del admin [apk]", "d": "2026-11-21T18:24:52-05:00"}, {"s": "8e73f65", "m": "Instalar skill graphify (grafo de conocimiento del proyecto)", "d": "2026-11-21T06:53:43-05:00"}, {"s": "6b54280", "m": "modern-web-guidance: añadir archivos de la skill", "d": "2026-11-18T00:21:13-05:00"}, {"s": "652d40a", "m": "Instalar skill modern-web-guidance (Google Chrome)", "d": "2026-11-18T00:19:51-05:00"}], "radical": [{"s": "b73fc91", "m": "CLAUDE.md: memoria de Tovel (dónde está el proyecto y cómo registrar cada cambio)", "d": "2026-11-25T22:59:30-05:00"}, {"s": "52d2856", "m": "Instalar skill security-audit (Cloudflare)", "d": "2026-11-23T06:40:12-05:00"}, {"s": "d4932b6", "m": "Instalar skill graphify (grafo de conocimiento del proyecto)", "d": "2026-11-21T06:53:56-05:00"}, {"s": "4d2e44a", "m": "modern-web-guidance: añadir archivos de la skill", "d": "2026-11-18T00:21:31-05:00"}, {"s": "e173a88", "m": "Instalar skill modern-web-guidance (Google Chrome)", "d": "2026-11-18T00:20:31-05:00"}, {"s": "51c0c8b", "m": "Agrega las skills de diseño e interfaces de Emil Kowalski", "d": "2026-11-10T06:37:35-05:00"}, {"s": "2680eba", "m": "Capturas del proyecto en el README", "d": "2026-10-11T00:23:47-05:00"}, {"s": "e27aa37", "m": "Capturas del proyecto en el README", "d": "2026-10-10T23:53:12-05:00"}, {"s": "13ff1d9", "m": "Publicación inicial del proyecto", "d": "2026-10-10T23:26:22-05:00"}], "ahorro": [{"s": "d0b9368", "m": "Ahorro Android: ficha de Play actualizada en Play Console", "d": "2026-12-10T07:15:53-05:00"}, {"s": "8368a6c", "m": "Ahorro Android: 1.0.2 en prueba interna y Alpha", "d": "2026-12-10T07:00:08-05:00"}, {"s": "04cebd6", "m": "Ahorro Android 1.0.2: verde más suave (#8BC270), ficha de Play actualizada", "d": "2026-12-09T23:10:03-05:00"}, {"s": "7072a66", "m": "Ahorro Android: ficha de Play con el diseño 1.0.1 (capturas y gráfico destacado es/en)", "d": "2026-12-09T22:31:33-05:00"}, {"s": "cff6707", "m": "Ahorro Android: 1.0.1 enviada a revisión (prueba cerrada Alpha)", "d": "2026-12-09T22:15:14-05:00"}, {"s": "1ee11ac", "m": "Android 1.0.1 en prueba interna y lista para la prueba cerrada", "d": "2026-12-09T21:05:54-05:00"}, {"s": "e7d8bc3", "m": "Android 1.0.1: rediseño oscuro con lima, casillas enteras, retiros, categorías, recordatorios, logros y respaldo en Google Drive", "d": "2026-12-09T21:02:27-05:00"}, {"s": "f09a7a6", "m": "Android: 12 testers alcanzados en la prueba cerrada", "d": "2026-12-07T07:31:29-05:00"}, {"s": "a5702b4", "m": "Android: datos para Testers Community (modo gratis)", "d": "2026-12-06T23:07:28-05:00"}, {"s": "4cc60ab", "m": "Android: prueba cerrada aprobada y activa", "d": "2026-12-06T05:05:59-05:00"}, {"s": "6f7cfbb", "m": "Android: app enviada a revisión de Google", "d": "2026-12-04T21:54:51-05:00"}, {"s": "830f525", "m": "Android: prueba cerrada lista con Testers Community (sin enviar)", "d": "2026-12-04T21:51:59-05:00"}, {"s": "619e516", "m": "Android: ficha completa, Ahorro Pro, códigos para revisores y declaraciones de Play terminadas", "d": "2026-12-04T16:43:56-05:00"}, {"s": "3bc9981", "m": "Android: quitar script de memoria ya aplicado", "d": "2026-12-04T16:14:52-05:00"}, {"s": "224f699", "m": "Android: app creada en Play Console (prueba interna 1.0.0), Firebase y AdMob reales", "d": "2026-12-04T16:13:57-05:00"}, {"s": "bb6a7e0", "m": "Notas para la memoria de Tovel: metas compartidas (la Mac se desconectó)", "d": "2026-12-04T10:04:08-05:00"}, {"s": "6e7a1a3", "m": "Android: metas compartidas (Firebase, código de invitación, moderador, integrantes, aportes con aviso e historial por participante)", "d": "2026-12-04T10:03:23-05:00"}, {"s": "ec4727d", "m": "Android: «Tus metas, a salvo» en Ajustes (sin cuentas): copia automática de Google, guardar y recuperar mis metas", "d": "2026-12-04T09:10:43-05:00"}, {"s": "95f2fb4", "m": "Repo con las dos apps: README y CLAUDE.md incluyen Android; guías de Android apuntan a android/ en este repo", "d": "2026-12-04T07:59:28-05:00"}, {"s": "2f79096", "m": "Agrega la app Android (Kotlin, Compose) en android/ con su historial", "d": "2026-12-04T07:58:25-05:00"}, {"s": "1f31e0c", "m": "Pulido final: capturas automáticas (Roborazzi), diseño de tablet y letra grande, montos compactos, \"Casilla N\", widget con colores del tema ", "d": "2026-12-04T07:49:45-05:00"}, {"s": "38addda", "m": "Fase 4: lint y ktlint limpios, contraste AA, R8 verificado, entrega para Play, privacidad, memoria de Tovel y resumen final", "d": "2026-12-04T02:02:01-05:00"}, {"s": "267bcb6", "m": "Fase 3: pruebas de Room, migración, repositorio, respaldo, facturación, PDF y flujos de interfaz; corrige 4 errores hallados", "d": "2026-12-04T01:31:42-05:00"}, {"s": "ac2950a", "m": "Fase 2: datos (Room v2, DataStore, respaldo), facturación, anuncios, widget, PDF e interfaz completa", "d": "2026-12-04T01:06:21-05:00"}]};window.SNAP_DATE='10 dic 2026';</script>
 <script type="module">
 import * as THREE from 'three';
 const A = window.AREAS, $ = (s) => document.querySelector(s);
-const GRID = ['direccion', 'desarrollo', 'infraestructura', 'diseno', 'calidad', 'labs', 'ventas', 'soporte', 'memoria'];
-const S = 6, GAP = 0.34, STEP = S + GAP;
 const byId = Object.fromEntries(A.map((a) => [a.id, a]));
-let sel = null;
+const USER = 'AnderssonT-var';
+const FLOORS = [
+  { id: 'tovel', n: 'Tovel', sub: 'La empresa: nueve áreas, cada una con su agente de IA.', k: '#F2542D', tipo: 'empresa' },
+  { id: 'sitio', n: 'Sitio de Tovel', sub: 'tovelsoftware.com, el portafolio y los demos.', k: '#FFB627', repo: 'AnderssonT-var.github', url: 'https://tovelsoftware.com/' },
+  { id: 'tovelos', n: 'Tovel OS', sub: 'Un sistema de escritorio completo dentro del navegador.', k: '#19B5A5', repo: 'macos-simulator', url: 'https://tovelsoftware.com/demos/macos/' },
+  { id: 'vytrafit', n: 'VYTRAFIT', sub: 'Entrenamiento con licencias para entrenadores.', k: '#22C55E', repo: 'fitcoach-pro', url: 'https://vytra.fit' },
+  { id: 'radical', n: 'RADICAL', sub: 'La red social de la marca.', k: '#A78BFA', repo: 'radical-red-social', url: 'https://radicalapparel.club' },
+  { id: 'ahorro', n: 'Ahorro', sub: 'App de ahorro para iPhone y Android.', k: '#38BDF8', repo: 'ahorro-ios', url: 'https://tovelsoftware.com/demos/ahorro/' },
+  { id: 'facmit', n: 'Facmit', sub: 'Facturación electrónica para Ecuador.', k: '#4C9AFF', privado: true, url: 'https://facmit.com' },
+  { id: 'clickse', n: 'Click S&E', sub: 'Tienda en línea con pedidos por WhatsApp.', k: '#F472B6', oculto: true, url: 'https://clickshopse.com' },
+  { id: 'monitor', n: 'Monitor de facturas', sub: 'Envío de facturas por WhatsApp para un taller.', k: '#C89B6C', oculto: true, url: 'https://tovelsoftware.com/demos/monitor/' },
+];
+const ORDER = ['direccion', 'desarrollo', 'infraestructura', 'diseno', 'calidad', 'labs', 'ventas', 'soporte', 'memoria'];
+const RULES = [
+  ['memoria', /memoria|bit[aá]cora|readme|\bdocs?\b|notas|historial|leeme/i],
+  ['infraestructura', /despliegue|deploy|dominio|hosting|htaccess|servidor|\bdns\b|\bssl\b|redirig|github pages|versionar|graphify|grafo|respaldo/i],
+  ['calidad', /prueba|\btest|corrig|arregl|\bfix|error|segur|revis/i],
+  ['diseno', /dise[nñ]|estilo|captura|logo|marca|color|tipograf|interfaz|prototipo|\bcss\b|tem[aá]tica|men[uú]/i],
+  ['ventas', /precio|planes|cotiz|whatsapp|contacto|oferta/i],
+  ['soporte', /licencia|cliente|soporte|aviso/i],
+  ['labs', /demo|experimento|juego|roblox|simulador|\b3d\b|oficina virtual/i],
+];
+const classify = (m) => (RULES.find(([, re]) => re.test(m)) || ['desarrollo'])[0];
+const ago = (iso) => { const s = (Date.now() - new Date(iso)) / 1000; if (s < 3600) return `hace ${Math.max(1, Math.round(s / 60))} min`; if (s < 86400) return `hace ${Math.round(s / 3600)} h`; const d = Math.round(s / 86400); return d < 31 ? `hace ${d} ${d === 1 ? 'día' : 'días'}` : new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
-/* ───────── Interfaz (funciona también sin 3D) ───────── */
-const chips = $('#chips'), labels = $('#labels'), nogl = $('#nogl');
-A.forEach((a) => {
-  const c = document.createElement('button'); c.className = 'chip'; c.style.setProperty('--k', a.color); c.dataset.id = a.id; c.innerHTML = `<i></i>${a.nombre}`; c.onclick = () => select(a.id); chips.appendChild(c);
-  const n = document.createElement('button'); n.innerHTML = `<b>${a.nombre}</b><span>${a.lema}</span>`; n.onclick = () => select(a.id); nogl.appendChild(n);
-});
-const fill = (el, list) => { el.innerHTML = ''; list.forEach((t) => { const li = document.createElement('li'); li.textContent = t; el.appendChild(li); }); };
-function select(id) {
-  sel = id;
-  document.body.classList.toggle('sel', !!id);
-  $('#panel').classList.toggle('open', !!id);
-  $('#intro').classList.toggle('off', !!id);
-  $('#hint').classList.add('off');
-  labels.classList.toggle('focus', !!id);
-  document.querySelectorAll('.chip,.lb').forEach((e) => e.classList.toggle('on', e.dataset.id === id));
-  if (!id) return;
-  const a = byId[id];
-  document.documentElement.style.setProperty('--c', a.color);
-  $('#p-name').textContent = a.nombre; $('#p-lema').textContent = a.lema;
-  fill($('#p-hace'), a.hace); fill($('#p-proc'), a.procesos);
-  $('#a-name').textContent = a.agente.nombre; $('#a-file').textContent = a.agente.archivo;
-  $('#a-res').textContent = a.agente.resumen; $('#a-ask').textContent = 'Ejemplo: ' + a.agente.pide;
-  fill($('#a-puede'), a.agente.puede); fill($('#a-lim'), a.agente.limites);
-  $('.p-body').scrollTop = 0;
-  document.querySelector(`.chip[data-id="${id}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+/* ───────── Datos: últimos cambios publicados de cada proyecto ───────── */
+const cache = {};
+async function loadFloor(f) {
+  if (!f.repo) return { state: f.privado ? 'privado' : f.oculto ? 'oculto' : 'empresa', commits: [] };
+  if (cache[f.id]) return cache[f.id];
+  let commits = null, state = 'vivo';
+  try { const raw = sessionStorage.getItem('tovel.of.' + f.id); if (raw) commits = JSON.parse(raw); } catch { /* sin almacenamiento */ }
+  if (!commits) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${USER}/${f.repo}/commits?per_page=24`, { headers: { Accept: 'application/vnd.github+json' } });
+      if (r.status === 404) return (cache[f.id] = { state: 'privado', commits: [] });
+      if (!r.ok) throw new Error(r.status);
+      commits = (await r.json()).map((c) => ({ s: c.sha.slice(0, 7), m: c.commit.message.split('\n')[0].slice(0, 140), d: c.commit.author.date }));
+      try { sessionStorage.setItem('tovel.of.' + f.id, JSON.stringify(commits)); } catch { /* sin almacenamiento */ }
+    } catch { commits = window.SNAP[f.id] || null; state = commits ? 'copia' : 'error'; }
+  }
+  return (cache[f.id] = { state, commits: commits || [] });
 }
-const step = (d) => select(GRID[(GRID.indexOf(sel) + d + 9) % 9]);
+
+/* ───────── Estado ───────── */
+let floor = FLOORS[0], data = { state: 'empresa', commits: [] }, per = {}, sel = null, apply3d = () => {};
+const flist = $('#flist'), labels = $('#labels'), nogl = $('#nogl');
+FLOORS.forEach((f, i) => { const b = document.createElement('button'); b.className = 'fl'; b.dataset.id = f.id; b.style.setProperty('--k', f.k); b.innerHTML = `<i>${FLOORS.length - i}</i><span><b>${f.n}</b><em>${f.sub}</em></span><u></u>`; b.onclick = () => goFloor(f.id); flist.appendChild(b); });
+const tags = ORDER.map((id) => { const a = byId[id], t = document.createElement('div'); t.className = 'tag'; t.dataset.id = id; t.style.setProperty('--k', a.color); t.innerHTML = `<button class="bub" hidden><small></small><span></span></button><button class="nm"><i></i><span class="lg">${a.nombre.replace('Recepción y ', '').replace('Archivo y ', '')}</span><span class="sm">${({ infraestructura: 'Infra', direccion: 'Dirección', desarrollo: 'Código', diseno: 'Diseño', calidad: 'Calidad', labs: 'Labs', ventas: 'Ventas', soporte: 'Soporte', memoria: 'Memoria' })[id]}</span></button>`; t.querySelectorAll('button').forEach((b) => (b.onclick = () => select(id))); labels.appendChild(t); const n = document.createElement('button'); n.innerHTML = `<b>${a.agente.nombre}</b><span>${a.lema}</span>`; n.onclick = () => select(id); nogl.appendChild(n); return t; });
+const fill = (el, list) => { el.innerHTML = ''; list.forEach((t) => { const li = document.createElement('li'); li.textContent = t; el.appendChild(li); }); };
+
+async function goFloor(id, first) {
+  const f = FLOORS.find((x) => x.id === id); if (!f || (f === floor && !first)) return;
+  select(null); floor = f;
+  document.querySelectorAll('.fl').forEach((e) => e.classList.toggle('on', e.dataset.id === id));
+  document.querySelector(`.fl[data-id="${id}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: first ? 'auto' : 'smooth' });
+  $('#f-name').textContent = f.n; $('#f-sub').textContent = f.sub;
+  const st = $('#f-st'); st.querySelector('span').textContent = 'Cargando…'; st.className = 'st off'; st.removeAttribute('href');
+  const d = await loadFloor(f); if (floor !== f) return;
+  data = d; per = Object.fromEntries(ORDER.map((a) => [a, []])); d.commits.forEach((c) => per[classify(c.m)].push(c));
+  const txt = { vivo: `${d.commits.length} cambios recientes · en GitHub`, copia: `Cambios recientes · copia del ${window.SNAP_DATE}`, oculto: 'Su actividad no se muestra en esta vitrina', error: 'No se pudo cargar la actividad ahora', privado: 'Código privado: la actividad no se muestra', empresa: 'Nueve agentes, uno por área' }[d.state];
+  st.querySelector('span').textContent = txt; st.className = 'st' + (d.state === 'vivo' || d.state === 'copia' || d.state === 'empresa' ? '' : ' off');
+  if (f.repo && d.state !== 'privado') st.href = `https://github.com/${USER}/${f.repo}`; else if (f.url) st.href = f.url;
+  document.querySelector(`.fl[data-id="${id}"] u`).textContent = d.commits.length || '';
+  const recent = [...d.commits].slice(0, 3).map((c) => c.s);
+  tags.forEach((t) => { const list = per[t.dataset.id], b = t.querySelector('.bub'); t.classList.toggle('idle', !!f.repo && !list.length);
+    const top = list[0]; b.hidden = !(top && recent.includes(top.s)); if (top) { b.querySelector('small').innerHTML = `<b>Hecho</b>${ago(top.d)}`; b.querySelector('span').textContent = top.m; }
+    else if (d.state === 'empresa' && ['direccion', 'infraestructura', 'soporte'].includes(t.dataset.id)) { b.hidden = false; b.querySelector('small').innerHTML = '<b class="ar">Área</b>qué hace'; b.querySelector('span').textContent = byId[t.dataset.id].lema; } });
+  apply3d(first);
+}
+function select(id) {
+  sel = id; document.body.classList.toggle('sel', !!id); $('#panel').classList.toggle('open', !!id); $('#hint').classList.add('off'); labels.classList.toggle('focus', !!id);
+  tags.forEach((t) => t.classList.toggle('on', t.dataset.id === id));
+  if (!id) return;
+  const a = byId[id], g = a.agente; document.documentElement.style.setProperty('--c', a.color);
+  $('#a-name').textContent = g.nombre; $('#a-file').textContent = g.archivo; $('#a-res').textContent = g.resumen; $('#a-ask').textContent = 'Ejemplo de encargo: ' + g.pide;
+  fill($('#a-puede'), g.puede); fill($('#a-lim'), g.limites);
+  const term = $('#a-term'), list = per[id] || []; term.innerHTML = '';
+  $('#a-acth').textContent = floor.repo && data.state !== 'privado' ? `Área de ${a.nombre} en ${floor.n}` : `Área de ${a.nombre}`;
+  const line = (h, t, cls) => { const l = document.createElement('div'); l.className = 'l'; if (h) { const s = document.createElement('span'); s.className = 'h'; s.append(...h); l.appendChild(s); } const b = document.createElement('span'); if (cls) b.className = cls; b.textContent = t; l.appendChild(b); term.appendChild(l); };
+  if (list.length) list.slice(0, 8).forEach((c) => { const link = document.createElement('a'); link.href = `https://github.com/${USER}/${floor.repo}/commit/${c.s}`; link.target = '_blank'; link.rel = 'noopener'; link.textContent = c.s; line([link, ` · ${ago(c.d)}`], '✓ ' + c.m, 'ok'); });
+  else if (data.state === 'privado') line(null, `El código de ${floor.n} es privado, así que aquí no se muestra su actividad.`, 'dim');
+  else if (data.state === 'oculto') line(null, `La actividad de ${floor.n} no se muestra en esta vitrina.`, 'dim');
+  else if (data.state === 'error') line(null, 'No se pudo cargar la actividad ahora. Vuelve a intentarlo en un rato.', 'dim');
+  else if (data.state === 'empresa') line(null, a.lema + ' ' + a.hace.join(' '), '');
+  else line(null, 'Sin cambios recientes de esta área en este proyecto.', 'dim');
+  $('.p-body').scrollTop = 0;
+}
 $('#close').onclick = () => select(null); $('#home').onclick = () => select(null);
-$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
-addEventListener('keydown', (e) => { if (e.key === 'Escape') select(null); if (sel && e.key === 'ArrowRight') step(1); if (sel && e.key === 'ArrowLeft') step(-1); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') select(null); });
 
-/* ───────── Escena ───────── */
+/* ───────── Escena 3D ───────── */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true, alpha: false }); } catch { document.body.classList.add('nogl'); }
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true }); } catch { document.body.classList.add('nogl'); }
 if (renderer) {
-const scene = new THREE.Scene(); scene.background = new THREE.Color('#0B0B0D'); scene.fog = new THREE.Fog('#0B0B0D', 78, 150);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#F3ECE0');
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 200);
-scene.add(new THREE.HemisphereLight('#fff4e2', '#2a2d36', 1.05));
-const sun = new THREE.DirectionalLight('#ffe9c8', 2.1); sun.position.set(14, 24, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); sun.shadow.bias = -0.0018; sun.shadow.normalBias = 0.09; sun.shadow.radius = 3; scene.add(sun);
-const rim = new THREE.DirectionalLight('#7fb6ff', 0.5); rim.position.set(-12, 10, -14); scene.add(rim);
-
-const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.82, metalness: 0.02, ...o });
-const mat = { floor: M('#EFE7D9'), wall: M('#F6F0E5'), wallTop: M('#DCD2C0'), base: M('#17191E'), wood: M('#C89B6C'), woodD: M('#9A7350'), ink: M('#23262D'), metal: M('#8B929E', { metalness: 0.5, roughness: 0.4 }), white: M('#FBF8F2'), plant: M('#3E8E5A'), pot: M('#B8623E'), glass: M('#9FD8F2', { transparent: true, opacity: 0.35, roughness: 0.1 }), screen: M('#0F1622', { emissive: '#3E8BFF', emissiveIntensity: 0.9 }), led: M('#0b0b0d', { emissive: '#3DFFA2', emissiveIntensity: 2 }) };
-const col = (c, o) => M(c, o);
+scene.add(new THREE.HemisphereLight('#ffffff', '#d8c9b0', 1.25));
+const sun = new THREE.DirectionalLight('#fff1d8', 1.9); sun.position.set(12, 24, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 70 }); sun.shadow.bias = -0.0018; sun.shadow.normalBias = 0.09; sun.shadow.radius = 3; scene.add(sun);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, metalness: 0.02, ...o });
+const mat = { floor: M('#FBF6EC'), wall: M('#FFFDF8'), base: M('#D9CDB8'), wood: M('#D9AE7E'), woodD: M('#A97E55'), ink: M('#23262D'), metal: M('#9AA1AD', { metalness: 0.45, roughness: 0.4 }), white: M('#FFFFFF'), plant: M('#48A56B'), pot: M('#C96F47'), glass: M('#BFE6F7', { transparent: true, opacity: 0.55, roughness: 0.1 }) };
 function box(g, w, h, d, x, y, z, m, ry = 0) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y + h / 2, z); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; g.add(o); return o; }
 function cyl(g, r, h, x, y, z, m, r2 = r) { const o = new THREE.Mesh(new THREE.CylinderGeometry(r2, r, h, 20), m); o.position.set(x, y + h / 2, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; }
-const screens = [], leds = [], bots = [], spin = [];
 function sub(g, x, z, ry = 0) { const o = new THREE.Group(); o.position.set(x, 0, z); o.rotation.y = ry; g.add(o); return o; }
-function desk(g, x, z, ry = 0, w = 1.7) { const o = sub(g, x, z, ry); box(o, w, 0.07, 0.8, 0, 0.74, 0, mat.wood); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(o, 0.06, 0.74, 0.06, a * (w / 2 - 0.08), 0, b * 0.33, mat.ink)); return o; }
-function monitor(o, x = 0, z = -0.18, c) { box(o, 0.22, 0.02, 0.16, x, 0.81, z, mat.ink); box(o, 0.04, 0.2, 0.04, x, 0.83, z, mat.ink); const s = box(o, 0.72, 0.42, 0.04, x, 1.0, z, c ? col('#0F1622', { emissive: c, emissiveIntensity: 0.9 }) : mat.screen.clone()); screens.push(s); box(o, 0.42, 0.02, 0.14, x, 0.81, z + 0.32, mat.ink); }
-function chair(g, x, z, ry = 0, c = '#23262D') { const o = sub(g, x, z, ry); cyl(o, 0.05, 0.42, 0, 0, 0, mat.metal); box(o, 0.46, 0.07, 0.46, 0, 0.42, 0, col(c)); box(o, 0.46, 0.5, 0.06, 0, 0.5, 0.22, col(c)); }
-function plant(g, x, z, s = 1) { const o = sub(g, x, z); o.scale.setScalar(s); cyl(o, 0.2, 0.34, 0, 0, 0, mat.pot, 0.26); [[0, 0.62, 0, 0.36], [0.18, 0.5, 0.1, 0.24], [-0.16, 0.48, -0.08, 0.26], [0.02, 0.88, -0.04, 0.24]].forEach(([a, b, c, r]) => { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat.plant); l.position.set(a, b, c); l.castShadow = true; o.add(l); }); }
-function shelf(g, x, z, ry, w = 2.2, books = true) { const o = sub(g, x, z, ry); box(o, w, 1.9, 0.32, 0, 0, 0, mat.woodD); const cs = ['#F2542D', '#FFB627', '#19B5A5', '#4C9AFF', '#A78BFA', '#F4EEE4', '#F472B6']; for (let r = 0; r < 4; r++) { box(o, w - 0.12, 0.03, 0.3, 0, 0.12 + r * 0.45, 0.02, mat.wood); if (books) { let px = -w / 2 + 0.14; let i = r * 3; while (px < w / 2 - 0.2) { const bw = 0.07 + ((i * 37) % 5) * 0.012, bh = 0.26 + ((i * 53) % 7) * 0.016; box(o, bw, bh, 0.2, px + bw / 2, 0.15 + r * 0.45, 0.07, col(cs[i % cs.length])); px += bw + 0.012; i++; if ((i * 7) % 11 === 0) px += 0.12; } } } }
-function board(g, x, z, ry, w = 2.2, items = []) { const o = sub(g, x, z, ry); box(o, w, 1.2, 0.05, 0, 0.75, 0, mat.white); box(o, w + 0.08, 0.05, 0.08, 0, 0.72, 0, mat.metal); items.forEach(([bx, by, bw, bh, c]) => box(o, bw, bh, 0.02, bx, 0.75 + by, 0.035, col(c))); }
-function rug(g, w, d, c, x = 0, z = 0) { const o = box(g, w, 0.02, d, x, 0.034, z, new THREE.MeshStandardMaterial({ color: new THREE.Color(c).lerp(new THREE.Color('#EFE7D9'), 0.5), roughness: 1 })); o.castShadow = false; }
-function bot(g, x, z, c, ry = 0) { const o = sub(g, x, z, ry); const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.26, 6, 14), col(c, { roughness: 0.5 })); b.position.y = 0.42; b.castShadow = true; o.add(b); const h = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 16), mat.white); h.position.y = 0.9; h.castShadow = true; o.add(h); const v = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.06), col('#14161A', { roughness: 0.3 })); v.position.set(0, 0.92, 0.17); o.add(v); [-0.06, 0.06].forEach((e) => { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), col('#fff', { emissive: '#9be7ff', emissiveIntensity: 2 })); eye.position.set(e, 0.92, 0.205); o.add(eye); }); cyl(o, 0.012, 0.14, 0, 1.08, 0, mat.metal); const a = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), col(c, { emissive: c, emissiveIntensity: 1.4 })); a.position.y = 1.25; o.add(a); bots.push({ o, t: Math.random() * 6 }); return o; }
+function plant(g, x, z, s = 1) { const o = sub(g, x, z); o.scale.setScalar(s); cyl(o, 0.22, 0.36, 0, 0, 0, mat.pot, 0.28); [[0, 0.66, 0, 0.38], [0.2, 0.52, 0.1, 0.26], [-0.18, 0.5, -0.08, 0.28], [0.02, 0.94, -0.04, 0.26]].forEach(([a, b, c, r]) => { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat.plant); l.position.set(a, b, c); l.castShadow = true; o.add(l); }); }
 
-/* Edificio */
 const world = new THREE.Group(); scene.add(world);
-const W = STEP * 3 + GAP + 0.6;
-const slab = box(world, W, 0.5, W, 0, -0.5, 0, mat.base); slab.castShadow = false;
-const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshStandardMaterial({ color: '#0E0F12', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.5; ground.receiveShadow = true; scene.add(ground);
-const rooms = {}, floors = [];
-GRID.forEach((id, i) => {
-  const a = byId[id], g = new THREE.Group(); g.position.set((i % 3 - 1) * STEP, 0, (Math.floor(i / 3) - 1) * STEP); world.add(g);
-  const f = box(g, S, 0.1, S, 0, -0.07, 0, mat.floor); f.userData.id = id; f.castShadow = false; floors.push(f);
-  const H = 1.7, T = 0.14;
-  box(g, S + T * 2, H, T, 0, 0, -S / 2 - T / 2, mat.wall); box(g, T, H, S, -S / 2 - T / 2, 0, 0, mat.wall);
-  box(g, S + T * 2, 0.05, T + 0.04, 0, H, -S / 2 - T / 2, col(a.color)); box(g, T + 0.04, 0.05, S, -S / 2 - T / 2, H, 0, col(a.color));
-  box(g, S + T, 0.22, T, T / 2, 0, S / 2 + T / 2, mat.wallTop); box(g, T, 0.22, S, S / 2 + T / 2, 0, 0, mat.wallTop);
-  rooms[id] = { g, a, tint: col(a.color) };
+const FW = 19, FD = 13.5;
+const slab = box(world, FW + 0.6, 0.6, FD + 0.6, 0, -0.6, 0, mat.base); slab.castShadow = false;
+const fl = box(world, FW, 0.08, FD, 0, -0.06, 0, mat.floor); fl.castShadow = false;
+const accent = M('#F2542D'), accentSoft = new THREE.MeshStandardMaterial({ color: '#F2542D', roughness: 1 });
+box(world, FW + 0.3, 2.6, 0.18, 0, 0, -FD / 2 - 0.09, mat.wall); box(world, 0.18, 2.6, FD, -FW / 2 - 0.09, 0, 0, mat.wall);
+box(world, FW + 0.3, 0.08, 0.24, 0, 2.6, -FD / 2 - 0.09, accent); box(world, 0.24, 0.08, FD, -FW / 2 - 0.09, 2.6, 0, accent);
+[-3.4, 0.1, 3.6].forEach((z) => { box(world, 0.06, 1.3, 2.3, -FW / 2 + 0.02, 0.9, z, mat.glass).castShadow = false; box(world, 0.08, 0.07, 2.5, -FW / 2 + 0.03, 0.83, z, mat.metal); box(world, 0.08, 0.07, 2.5, -FW / 2 + 0.03, 2.2, z, mat.metal); });
+const rug = box(world, 13.6, 0.02, 10.6, -1.6, 0.03, 0.4, accentSoft); rug.castShadow = false;
+/* Rótulo de la planta */
+const signC = document.createElement('canvas'); signC.width = 1024; signC.height = 256; const signT = new THREE.CanvasTexture(signC); signT.colorSpace = THREE.SRGBColorSpace; signT.anisotropy = 8;
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 1.8), new THREE.MeshStandardMaterial({ map: signT, roughness: 0.9 })); sign.position.set(-1.6, 1.45, -FD / 2 + 0.02); world.add(sign);
+function drawSign() { const g = signC.getContext('2d'); g.fillStyle = '#14161A'; g.fillRect(0, 0, 1024, 256); g.fillStyle = floor.k; g.fillRect(0, 0, 22, 256); g.fillStyle = '#F4EEE4'; g.font = "700 112px 'Space Grotesk', system-ui, sans-serif"; g.textBaseline = 'middle'; let n = floor.n; while (g.measureText(n).width > 940 && n.length > 4) n = n.slice(0, -2); g.fillText(n, 60, 108); g.fillStyle = '#A39D93'; g.font = "500 40px 'JetBrains Mono', monospace"; g.fillText(`planta ${FLOORS.length - FLOORS.indexOf(floor)} · tovel`, 62, 200); signT.needsUpdate = true; }
+/* Rincón de descanso */
+{ const g = sub(world, 7.7, 0); const so = sub(g, 0.5, -3.6, 0); box(so, 2.4, 0.38, 0.9, 0, 0.1, 0, M('#3A3F4A')); box(so, 2.4, 0.5, 0.22, 0, 0.48, -0.34, M('#3A3F4A')); [-0.6, 0.6].forEach((x) => box(so, 1.0, 0.12, 0.62, x, 0.48, 0.06, accent)); const t = sub(g, 0.5, -1.9); cyl(t, 0.5, 0.05, 0, 0.42, 0, mat.white); cyl(t, 0.05, 0.42, 0, 0, 0, mat.metal); cyl(t, 0.07, 0.11, 0.15, 0.47, 0.05, M('#F2542D')); const c = sub(g, 1.1, 1.3); box(c, 0.7, 1.0, 2.2, 0, 0, 0, mat.woodD); box(c, 0.76, 0.06, 2.3, 0, 1.0, 0, mat.white); box(c, 0.36, 0.44, 0.34, 0, 1.06, -0.6, mat.ink); cyl(c, 0.06, 0.1, -0.05, 1.06, 0.1, mat.white); cyl(c, 0.06, 0.1, 0.1, 1.06, 0.35, mat.white); const w = sub(g, 1.2, 4.6); cyl(w, 0.22, 0.85, 0, 0, 0, mat.white); cyl(w, 0.2, 0.42, 0, 0.85, 0, mat.glass); plant(g, -0.2, 5.2, 1.5); plant(g, 1.3, -5.4, 1.2); plant(world, -8.4, 5.6, 1.3); }
+/* Puestos */
+const slots = [], hits = [], screens = [];
+ORDER.forEach((id, i) => {
+  const a = byId[id], g = sub(world, -6.3 + (i % 3) * 4.7, -3.3 + Math.floor(i / 3) * 3.7);
+  box(g, 2.3, 0.08, 1.0, 0, 0.74, 0, mat.wood); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => box(g, 0.07, 0.74, 0.07, x * 1.05, 0, z * 0.4, mat.ink));
+  box(g, 2.3, 0.05, 0.06, 0, 0.82, -0.47, M(a.color));
+  const lap = sub(g, 0.35, -0.05, -0.5); box(lap, 0.78, 0.03, 0.52, 0, 0.82, 0.1, mat.metal);
+  const cv = document.createElement('canvas'); cv.width = 384; cv.height = 240; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const scr = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.5, 0.03), [mat.metal, mat.metal, mat.metal, mat.metal, new THREE.MeshStandardMaterial({ map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: 0.55, roughness: 0.4 }), mat.metal]); scr.position.set(0, 1.09, -0.16); scr.rotation.x = -0.16; scr.castShadow = true; lap.add(scr);
+  box(g, 0.3, 0.02, 0.22, -0.7, 0.82, 0.15, mat.white); cyl(g, 0.07, 0.11, -0.95, 0.82, -0.2, M(a.color));
+  const ch = sub(g, 1.62, 0.5, -0.75); cyl(ch, 0.05, 0.42, 0, 0, 0, mat.metal); box(ch, 0.5, 0.07, 0.5, 0, 0.42, 0, mat.ink); box(ch, 0.5, 0.52, 0.06, 0, 0.5, 0.24, mat.ink);
+  const b = sub(g, -1.75, 0.35, 0.55); const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), M(a.color, { roughness: 0.55 })); body.position.y = 0.5; body.castShadow = true; b.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), mat.white); head.position.y = 1.08; head.castShadow = true; b.add(head);
+  const vis = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.08), M('#14161A', { roughness: 0.3 })); vis.position.set(0, 1.1, 0.22); b.add(vis);
+  [-0.08, 0.08].forEach((e) => { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), M('#fff', { emissive: '#9be7ff', emissiveIntensity: 2 })); eye.position.set(e, 1.1, 0.265); b.add(eye); });
+  cyl(b, 0.014, 0.16, 0, 1.33, 0, mat.metal); const ant = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), M(a.color, { emissive: a.color, emissiveIntensity: 1.2 })); ant.position.y = 1.53; b.add(ant);
+  [-1, 1].forEach((s) => { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.2, 4, 8), M(a.color, { roughness: 0.55 })); arm.position.set(s * 0.33, 0.56, 0.05); arm.rotation.z = s * 0.35; b.add(arm); });
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(3.9, 2, 2.4), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(-0.5, 1, 0.3); hit.userData.id = id; g.add(hit); hits.push(hit);
+  slots.push({ id, g, b, cv, tx, ant, t: i * 1.7, active: false }); screens.push(scr);
 });
-const R = (id) => rooms[id].g, C = (id) => byId[id].color;
-
-/* Dirección */
-{ const g = R('direccion'); rug(g, 3.6, 2.6, C('direccion'), 0.2, 0.3); const d = desk(g, 0.2, -0.2, 0, 2.2); monitor(d, -0.4); box(d, 0.3, 0.02, 0.4, 0.55, 0.81, 0.05, mat.white); chair(g, 0.2, -1.0, Math.PI, '#3A2420'); chair(g, -0.5, 1.0, 0.2); chair(g, 0.9, 1.0, -0.2); shelf(g, 1.6, -2.82, 0, 2.2); board(g, -2.9, 0.4, Math.PI / 2, 2.4, [[-0.8, -0.3, 0.22, 0.4, C('direccion')], [-0.45, -0.2, 0.22, 0.6, '#FFB627'], [-0.1, -0.1, 0.22, 0.8, '#19B5A5'], [0.25, -0.25, 0.22, 0.5, '#4C9AFF'], [0.75, 0.25, 0.5, 0.08, '#23262D'], [0.75, 0.05, 0.5, 0.08, '#23262D']]); plant(g, -2.4, -2.4, 1.3); bot(g, 1.9, 0.6, C('direccion'), -0.9); }
-/* Desarrollo */
-{ const g = R('desarrollo'); rug(g, 4.8, 3.6, C('desarrollo'), 0, 0.3); [[-1.3, -0.5], [1.3, -0.5], [-1.3, 1.5], [1.3, 1.5]].forEach(([x, z], i) => { const d = desk(g, x, z, 0, 1.9); monitor(d, -0.38, -0.18, i % 2 ? '#7CF3C8' : '#3E8BFF'); monitor(d, 0.4, -0.18, i % 2 ? '#3E8BFF' : '#A78BFA'); chair(g, x, z + 0.75, 0, '#1D2B45'); }); board(g, 0, -2.9, 0, 3.6, [[-1.4, 0.38, 0.9, 0.08, '#23262D'], [-0.3, 0.38, 0.9, 0.08, '#23262D'], [0.8, 0.38, 0.9, 0.08, '#23262D'], [-1.55, 0.1, 0.36, 0.26, '#FFB627'], [-1.1, 0.1, 0.36, 0.26, '#F2542D'], [-1.55, -0.25, 0.36, 0.26, '#FFB627'], [-0.45, 0.1, 0.36, 0.26, '#4C9AFF'], [0, 0.1, 0.36, 0.26, '#4C9AFF'], [-0.45, -0.25, 0.36, 0.26, '#A78BFA'], [0.65, 0.1, 0.36, 0.26, '#22C55E'], [1.1, 0.1, 0.36, 0.26, '#22C55E'], [0.65, -0.25, 0.36, 0.26, '#22C55E']]); plant(g, -2.5, 2.4); bot(g, 0, 0.5, C('desarrollo'), 0.3); }
-/* Infraestructura */
-{ const g = R('infraestructura'); rug(g, 2.4, 2.2, C('infraestructura'), 1.2, 1.4); [-1.8, -0.6, 0.6].forEach((x, k) => { const o = sub(g, x, -2.2); box(o, 1.0, 2.1, 0.9, 0, 0, 0, mat.ink); box(o, 0.86, 1.9, 0.02, 0, 0.1, 0.46, col('#0E1116')); for (let r = 0; r < 9; r++) { box(o, 0.8, 0.02, 0.03, 0, 0.26 + r * 0.2, 0.47, mat.metal); for (let c = 0; c < 4; c++) { const l = box(o, 0.035, 0.035, 0.03, -0.3 + c * 0.09, 0.32 + r * 0.2, 0.475, mat.led.clone()); l.castShadow = false; leds.push({ l, p: (k * 9 + r) * 0.7 + c * 1.9 }); } } }); box(g, 3.5, 0.06, 0.3, -0.6, 2.25, -2.2, mat.metal); const d = desk(g, 1.3, 1.4, -Math.PI / 2, 1.7); monitor(d, 0, -0.18, '#7CF3C8'); chair(g, 0.5, 1.4, Math.PI / 2, '#10302C'); const ac = sub(g, -2.9, 1.2, Math.PI / 2); box(ac, 1.4, 0.4, 0.3, 0, 1.15, 0.1, mat.white); box(g, 0.5, 0.5, 0.5, -2.3, 0, 2.3, col('#3A3F4A')); bot(g, -0.8, 0.4, C('infraestructura'), Math.PI); }
-/* Diseño */
-{ const g = R('diseno'); rug(g, 4, 3, C('diseno'), 0, 0.4); const t = sub(g, 0, 0.4); box(t, 2.8, 0.08, 1.4, 0, 0.74, 0, mat.white); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(t, 0.07, 0.74, 0.07, a * 1.25, 0, b * 0.58, mat.wood)); ['#F2542D', '#FFB627', '#19B5A5', '#4C9AFF', '#A78BFA'].forEach((c, i) => box(t, 0.2, 0.03, 0.3, -0.9 + i * 0.26, 0.82, 0.3, col(c))); box(t, 0.9, 0.02, 0.6, 0.7, 0.82, -0.1, col('#F4EEE4')); monitor(t, -0.6, -0.4, '#F472B6'); [[-0.8, -0.75, Math.PI], [0.5, -0.75, Math.PI], [-0.5, 1.55, 0], [0.8, 1.55, 0]].forEach(([x, z, r]) => chair(g, x, z, r, '#2C2447')); const e = sub(g, -2.2, -2.0, 0.5); box(e, 0.06, 1.5, 0.06, -0.4, 0, 0.2, mat.wood); box(e, 0.06, 1.5, 0.06, 0.4, 0, 0.2, mat.wood); const cv = box(e, 1.1, 0.9, 0.04, 0, 0.6, 0.12, mat.white); cv.rotation.x = -0.18; const blob = (x, y, w, h, c) => { const b = box(e, w, h, 0.02, x, 0.62 + y, 0.16 - y * 0.18, col(c)); b.rotation.x = -0.18; }; blob(-0.2, 0.45, 0.5, 0.3, '#A78BFA'); blob(0.2, 0.2, 0.4, 0.4, '#FFB627'); blob(-0.1, 0.1, 0.3, 0.2, '#F2542D'); board(g, 0.8, -2.9, 0, 2.6, [[-0.8, 0.2, 0.6, 0.5, '#F2542D'], [-0.1, 0.2, 0.6, 0.5, '#14161A'], [0.6, 0.2, 0.6, 0.5, '#FFB627'], [-0.45, -0.3, 1.3, 0.08, '#23262D'], [0.45, -0.3, 0.4, 0.08, '#A78BFA']]); plant(g, 2.4, -2.3, 1.1); bot(g, 2.1, 1.9, C('diseno'), -2.2); }
-/* Calidad */
-{ const g = R('calidad'); rug(g, 3.4, 2.6, C('calidad'), 0, 0.5); const d = desk(g, -0.9, 0.4, 0, 1.9); monitor(d, 0, -0.18, '#3DFFA2'); chair(g, -0.9, 1.15, 0, '#16361F'); const t = sub(g, 1.5, 0.5, Math.PI / 2); box(t, 2.2, 0.07, 0.8, 0, 0.74, 0, mat.wood); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(t, 0.06, 0.74, 0.06, a * 1.0, 0, b * 0.33, mat.ink)); [[-0.8, 0.14, 0.26], [-0.45, 0.14, 0.26], [-0.05, 0.3, 0.4], [0.6, 0.5, 0.34]].forEach(([x, w, dd], i) => { box(t, w, 0.025, dd, x, 0.81, 0, mat.ink); const s = box(t, w - 0.03, 0.01, dd - 0.03, x, 0.835, 0, col('#0F1622', { emissive: ['#3E8BFF', '#F2542D', '#3DFFA2', '#FFB627'][i], emissiveIntensity: 0.8 })); s.castShadow = false; screens.push(s); }); board(g, 0, -2.9, 0, 3.2, [0, 1, 2, 3].flatMap((r) => [[-1.2, 0.36 - r * 0.24, 0.16, 0.16, r < 3 ? '#22C55E' : '#C8CDD6'], [-0.15, 0.36 - r * 0.24, 1.6 - r * 0.2, 0.07, '#23262D']])); shelf(g, -2.82, -0.6, Math.PI / 2, 1.8, false); [0.57, 1.02, 1.47].forEach((y, i) => box(g, 0.22, 0.24, 0.5 + i * 0.1, -2.72, y, -0.9 + i * 0.3, col(['#C89B6C', '#8B929E', '#C89B6C'][i]))); plant(g, 2.5, -2.4); bot(g, 0.3, 1.9, C('calidad'), 2.6); }
-/* Labs */
-{ const g = R('labs'); rug(g, 3, 2.4, C('labs'), -0.2, 0.6); const w = sub(g, 0.2, -2.3); box(w, 4.4, 0.1, 0.9, 0, 0.82, 0, mat.woodD); box(w, 4.2, 0.82, 0.8, 0, 0, 0, col('#3A3F4A')); const arm = sub(w, -1.2, 0); cyl(arm, 0.22, 0.12, 0, 0.92, 0, mat.ink); const j1 = new THREE.Group(); j1.position.y = 1.04; arm.add(j1); cyl(j1, 0.07, 0.7, 0, 0, 0, col('#FFB627')); const j2 = new THREE.Group(); j2.position.y = 0.7; j1.add(j2); const jb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), mat.ink); j2.add(jb); box(j2, 0.09, 0.09, 0.6, 0, -0.045, 0.3, col('#FFB627')); box(j2, 0.03, 0.14, 0.03, -0.05, -0.16, 0.6, mat.metal); box(j2, 0.03, 0.14, 0.03, 0.05, -0.16, 0.6, mat.metal); spin.push((t) => { j1.rotation.y = Math.sin(t * 0.7) * 0.9; j2.rotation.x = -0.5 + Math.sin(t * 1.1) * 0.35; }); const p = sub(w, 0.9, 0); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(p, 0.05, 0.9, 0.05, a * 0.38, 0.92, b * 0.3, mat.metal)); box(p, 0.82, 0.05, 0.66, 0, 1.8, 0, mat.ink); box(p, 0.7, 0.03, 0.55, 0, 0.94, 0, mat.ink); const head = box(p, 0.16, 0.12, 0.14, 0, 1.45, 0, col('#F2542D')); const piece = box(p, 0.2, 0.22, 0.2, 0, 0.97, 0, col('#19B5A5')); spin.push((t) => { head.position.x = Math.sin(t * 2.2) * 0.22; head.position.z = Math.cos(t * 1.7) * 0.16; piece.scale.y = 0.4 + ((t * 0.12) % 1) * 0.9; piece.position.y = 0.97 + 0.11 * piece.scale.y; }); box(w, 0.5, 0.3, 0.4, 1.9, 0.92, 0, mat.ink); const d = desk(g, -0.4, 0.8, 0, 2.0); monitor(d, 0.3, -0.18, '#FFB627'); box(d, 0.5, 0.12, 0.3, -0.6, 0.81, 0, col('#3A3F4A')); for (let i = 0; i < 4; i++) cyl(d, 0.05, 0.06, -0.75 + i * 0.1, 0.93, 0, col('#22262E')); chair(g, -0.4, 1.55, 0, '#3D2E0C'); shelf(g, -2.82, -0.4, Math.PI / 2, 2.0, false); [0.57, 1.02, 1.47].forEach((y, i) => { box(g, 0.24, 0.2, 0.3, -2.72, y, -1.0, col(['#F2542D', '#4C9AFF', '#FFB627'][i])); box(g, 0.24, 0.28, 0.24, -2.72, y, -0.2, col('#8B929E')); cyl(g, 0.1, 0.22, -2.72, y, 0.35, col(['#19B5A5', '#F2542D', '#A78BFA'][i])); }); const rv = sub(g, 1.9, 1.7, -0.6); box(rv, 0.6, 0.18, 0.8, 0, 0.12, 0, col('#FFB627')); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const wh = cyl(rv, 0.13, 0.1, a * 0.36, 0.0, b * 0.28, mat.ink); wh.rotation.z = Math.PI / 2; wh.position.y = 0.13; }); box(rv, 0.2, 0.16, 0.2, 0, 0.3, -0.2, mat.ink); bot(g, 0.9, 0.3, C('labs'), -0.4); }
-/* Recepción y Ventas */
-{ const g = R('ventas'); rug(g, 2.8, 2.2, C('ventas'), 1.2, 1.3); const c = sub(g, -0.6, -0.9); box(c, 3.0, 1.0, 0.6, 0, 0, 0, mat.woodD); box(c, 3.1, 0.06, 0.7, 0, 1.0, 0, mat.white); box(c, 0.6, 1.0, 1.4, -1.2, 0, 0.9, mat.woodD); box(c, 0.7, 0.06, 1.5, -1.2, 1.0, 0.9, mat.white); { const mm = sub(c, 0.3, -0.1, Math.PI); mm.position.y = 0.25; monitor(mm, 0, -0.1, '#F472B6'); } chair(g, -0.3, -1.7, Math.PI, '#40202E'); const lg = sub(g, 0.3, -2.9); box(lg, 2.2, 1.2, 0.05, 0, 0.55, 0.0, col('#14161A')); box(lg, 0.7, 0.16, 0.06, -0.15, 1.38, 0.04, col('#F2542D')); box(lg, 0.16, 0.7, 0.06, -0.15, 0.78, 0.04, col('#F2542D')); box(lg, 0.3, 0.16, 0.06, 0.0, 0.7, 0.04, col('#F2542D')); const dot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), col('#FFB627', { emissive: '#FFB627', emissiveIntensity: 0.9 })); dot.position.set(0.42, 1.46, 0.06); lg.add(dot); const so = sub(g, 1.3, 2.3, Math.PI); box(so, 2.2, 0.36, 0.8, 0, 0.1, 0, col('#40202E')); box(so, 2.2, 0.5, 0.2, 0, 0.46, -0.3, col('#40202E')); box(so, 0.2, 0.3, 0.8, -1.0, 0.46, 0, col('#40202E')); box(so, 0.2, 0.3, 0.8, 1.0, 0.46, 0, col('#40202E')); [-0.5, 0.5].forEach((x) => box(so, 0.9, 0.12, 0.6, x, 0.46, 0.05, col('#F472B6'))); const t = sub(g, 1.3, 1.1); cyl(t, 0.45, 0.05, 0, 0.42, 0, mat.white); cyl(t, 0.05, 0.42, 0, 0, 0, mat.metal); box(t, 0.3, 0.02, 0.22, 0.05, 0.48, 0, col('#F2542D')); plant(g, -2.4, 2.3, 1.4); plant(g, 2.5, -2.4, 1.0); bot(g, -1.2, 1.2, C('ventas'), 0.7); }
-/* Soporte */
-{ const g = R('soporte'); rug(g, 4.2, 2.6, C('soporte'), 0, 0.2); [[-1.2, 0], [1.2, 0]].forEach(([x, z], i) => { const d = desk(g, x, z, 0, 1.9); monitor(d, -0.35, -0.18, '#38BDF8'); monitor(d, 0.4, -0.18, i ? '#7CF3C8' : '#FFB627'); const hs = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 20, Math.PI), mat.ink); hs.position.set(0.75, 0.9, 0.2); d.add(hs); [-0.11, 0.11].forEach((e) => cyl(d, 0.04, 0.05, 0.75 + e, 0.81, 0.2, mat.ink)); chair(g, x, z + 0.75, 0, '#12303F'); }); board(g, 0, -2.9, 0, 3.4, [[-1.2, 0.3, 0.7, 0.3, '#38BDF8'], [-0.4, 0.3, 0.7, 0.3, '#38BDF8'], [0.4, 0.3, 0.7, 0.3, '#FFB627'], [1.2, 0.3, 0.7, 0.3, '#22C55E'], [-1.2, -0.1, 0.7, 0.3, '#22C55E'], [-0.4, -0.1, 0.7, 0.3, '#22C55E'], [0.4, -0.1, 0.7, 0.3, '#F2542D']]); const wc = sub(g, -2.6, 2.2); cyl(wc, 0.2, 0.8, 0, 0, 0, mat.white); cyl(wc, 0.18, 0.4, 0, 0.8, 0, mat.glass); plant(g, 2.5, 2.3, 1.2); bot(g, 0, 1.9, C('soporte'), 3.0); }
-/* Archivo y Memoria */
-{ const g = R('memoria'); rug(g, 2.6, 2.2, C('memoria'), 0.5, 0.8); shelf(g, -1.6, -2.82, 0, 2.6); shelf(g, 1.3, -2.82, 0, 2.6); shelf(g, -2.82, 0.2, Math.PI / 2, 2.6); shelf(g, -2.82, 2.1, Math.PI / 2, 1.2); const d = desk(g, 0.6, 0.8, 0, 2.0); box(d, 0.5, 0.03, 0.36, -0.3, 0.81, 0.05, mat.white); box(d, 0.01, 0.035, 0.36, -0.3, 0.812, 0.05, mat.woodD); box(d, 0.34, 0.16, 0.24, 0.55, 0.81, -0.1, col('#C89B6C')); const lamp = sub(d, -0.85, -0.2); cyl(lamp, 0.09, 0.03, 0, 0.81, 0, mat.ink); cyl(lamp, 0.015, 0.4, 0, 0.84, 0, mat.ink); const sh = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.16, 16, 1, true), col('#FFB627', { emissive: '#FFB627', emissiveIntensity: 0.7, side: THREE.DoubleSide })); sh.position.y = 1.28; lamp.add(sh); chair(g, 0.6, 1.55, 0, '#3B2B1B'); [[2.3, -1.2], [2.3, -0.6], [2.2, 2.3]].forEach(([x, z], i) => { box(g, 0.6, 0.4, 0.45, x, 0, z, col('#C89B6C')); if (i < 2) box(g, 0.6, 0.4, 0.45, x - 0.03, 0.4, z + 0.02, col('#B8875A')); }); bot(g, -1.0, 1.3, C('memoria'), 1.2); }
-
-/* Etiquetas */
-const lbs = GRID.map((id) => { const a = byId[id], e = document.createElement('button'); e.className = 'lb'; e.dataset.id = id; e.style.setProperty('--k', a.color); e.innerHTML = `<i></i>${a.nombre}`; e.onclick = () => select(id); labels.appendChild(e); return { e, id, v: new THREE.Vector3() }; });
+function drawScreen(s) {
+  const g = s.cv.getContext('2d'), list = per[s.id] || [], a = byId[s.id]; g.fillStyle = '#12141A'; g.fillRect(0, 0, 384, 240); g.fillStyle = '#23262E'; g.fillRect(0, 0, 384, 30);
+  ['#F2542D', '#FFB627', '#3DD68C'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(18 + i * 20, 15, 6, 0, 7); g.fill(); });
+  g.font = "600 15px 'JetBrains Mono', monospace"; g.fillStyle = '#8B93A3'; g.textBaseline = 'middle'; g.fillText(a.agente.archivo, 84, 16);
+  const wrap = (t, n) => { const out = []; let l = ''; t.split(' ').forEach((w) => { if ((l + ' ' + w).trim().length > n) { out.push(l); l = w; } else l = (l + ' ' + w).trim(); }); if (l) out.push(l); return out; };
+  let y = 54; const put = (t, c) => { g.fillStyle = c; g.fillText(t, 14, y); y += 22; };
+  g.font = "500 16px 'JetBrains Mono', monospace";
+  if (list.length) list.slice(0, 2).forEach((c) => { put('$ ' + c.s + ' · ' + ago(c.d), '#7CC4FF'); wrap(c.m, 34).slice(0, 3).forEach((l, i) => put((i ? '  ' : '✓ ') + l, '#7CF3C8')); y += 6; });
+  else if (data.state === 'privado' || data.state === 'oculto') { put('$ estado', '#7CC4FF'); put(data.state === 'privado' ? 'código privado' : 'no se muestra aquí', '#8B93A3'); }
+  else if (data.state === 'empresa') { put('$ ' + a.id, '#7CC4FF'); wrap(a.lema, 34).forEach((l) => put(l, '#E6E1D6')); }
+  else { put('$ estado', '#7CC4FF'); put('libre', '#8B93A3'); }
+  s.tx.needsUpdate = true;
+}
+/* Cambio de planta: el piso baja, se actualiza y sube */
+let lift = null;
+apply3d = (first) => { if (first) { paint(); return; } lift = { t: 0, done: false }; };
+function paint() { accent.color.set(floor.k); accentSoft.color.set(new THREE.Color(floor.k).lerp(new THREE.Color('#FBF6EC'), 0.78)); drawSign(); slots.forEach((s) => { s.active = !floor.repo ? true : (per[s.id] || []).length > 0; drawScreen(s); }); }
+document.fonts?.ready.then(() => paint());
 
 /* Cámara y controles */
-const st = { yaw: 0.72, pitch: 0.62, zoom: 1, tx: 0, tz: 0, sx: 0, sy: 0 }, go = { ...st };
-const YAW0 = 0.72;
+const wide = () => innerWidth >= 860, yaw0 = () => (wide() ? 0.62 : 0.78), pitch0 = () => (wide() ? 0.6 : 0.9);
+const st = { yaw: yaw0(), pitch: pitch0(), zoom: 1, tx: 0, tz: 0, sx: 0, sy: 0 }, go = { ...st };
+function base() { go.tx = 0; go.tz = 0; go.zoom = 1; go.yaw = yaw0(); go.pitch = pitch0(); go.sx = wide() ? -0.12 : 0; go.sy = wide() ? -0.1 : 0.12; }
 function frame() {
-  const w = innerWidth, h = innerHeight, asp = w / h;
-  const span = (asp < 0.75 ? 15.5 : asp < 1.2 ? 14 : 12.2) / st.zoom, hw = asp >= 1 ? span * asp : span, hh = asp >= 1 ? span : span / asp;
+  const w = innerWidth, h = innerHeight, asp = w / h, span = (asp < 0.75 ? 12.2 : asp < 1.3 ? 12 : 9.6) / st.zoom, hw = asp >= 1 ? span * asp : span, hh = asp >= 1 ? span : span / asp;
   cam.left = -hw + st.sx * hw; cam.right = hw + st.sx * hw; cam.top = hh - st.sy * hh; cam.bottom = -hh - st.sy * hh; cam.updateProjectionMatrix();
-  const d = 60, cp = Math.cos(st.pitch);
-  cam.position.set(st.tx + Math.sin(st.yaw) * cp * d, Math.sin(st.pitch) * d, st.tz + Math.cos(st.yaw) * cp * d); cam.lookAt(st.tx, 0.6, st.tz);
+  const d = 60, cp = Math.cos(st.pitch); cam.position.set(st.tx + Math.sin(st.yaw) * cp * d, Math.sin(st.pitch) * d, st.tz + Math.cos(st.yaw) * cp * d); cam.lookAt(st.tx, 0.8, st.tz);
 }
-function resize() { renderer.setSize(innerWidth, innerHeight, false); frame(); }
+function resize() { renderer.setSize(innerWidth, innerHeight, false); if (!sel) base(); frame(); }
 addEventListener('resize', resize);
 const cv = renderer.domElement, ray = new THREE.Raycaster(), ptr = new Map(); let moved = 0, pinch = 0;
 cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; cv.classList.add('drag'); if (ptr.size === 2) { const p = [...ptr.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); } });
 cv.addEventListener('pointermove', (e) => { const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]);
   if (ptr.size === 2) { const q = [...ptr.values()], d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); if (pinch) go.zoom = Math.min(3.2, Math.max(0.8, go.zoom * d / pinch)); pinch = d; moved = 99; return; }
-  moved += Math.abs(dx) + Math.abs(dy); go.yaw = Math.min(YAW0 + 0.6, Math.max(YAW0 - 0.6, go.yaw - dx * 0.006)); go.pitch = Math.min(1.05, Math.max(0.38, go.pitch + dy * 0.004)); });
-const up = (e) => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); pinch = 0; cv.classList.remove('drag'); if (moved < 7 && e.type === 'pointerup') { const m = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(m, cam); const hit = ray.intersectObjects(floors)[0]; select(hit ? hit.object.userData.id : null); } };
+  moved += Math.abs(dx) + Math.abs(dy); go.yaw = Math.min(yaw0() + 0.55, Math.max(yaw0() - 0.55, go.yaw - dx * 0.006)); go.pitch = Math.min(1.05, Math.max(0.36, go.pitch + dy * 0.004)); });
+const up = (e) => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); pinch = 0; cv.classList.remove('drag'); if (moved < 7 && e.type === 'pointerup') { ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), cam); const hit = ray.intersectObjects(hits)[0]; select(hit ? hit.object.userData.id : null); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', (e) => { e.preventDefault(); go.zoom = Math.min(3.2, Math.max(0.8, go.zoom * (e.deltaY < 0 ? 1.1 : 0.91))); }, { passive: false });
 
-let last = sel;
-const clock = new THREE.Clock(), v = new THREE.Vector3();
+let last = null; const clock = new THREE.Clock(), v = new THREE.Vector3(), wp = new THREE.Vector3();
 function tick() {
-  const t = clock.getElapsedTime();
-  if (sel !== last) { last = sel; if (sel) { const p = rooms[sel].g.position, wide = innerWidth >= 720; go.tx = p.x; go.tz = p.z; go.zoom = wide ? 2.4 : 2.0; go.sx = wide ? 0.3 : 0; go.sy = wide ? 0.04 : 0.6; go.yaw = YAW0; go.pitch = 0.6; } else { go.tx = go.tz = go.sx = go.sy = 0; go.zoom = 1; go.yaw = YAW0; go.pitch = 0.62; } }
-  for (const k in st) st[k] += (go[k] - st[k]) * 0.085;
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if (sel !== last) { last = sel; if (sel) { const s = slots.find((x) => x.id === sel); s.g.getWorldPosition(wp); go.tx = wp.x - 0.6; go.tz = wp.z + 0.2; go.zoom = wide() ? 2.3 : 2.0; go.sx = wide() ? 0.3 : 0; go.sy = wide() ? 0.02 : 0.55; go.yaw = yaw0(); go.pitch = wide() ? 0.58 : 0.72; } else base(); }
+  for (const k in st) st[k] += (go[k] - st[k]) * 0.09;
+  if (lift) { lift.t += dt / 0.9; const p = Math.min(lift.t, 1); if (p >= 0.5 && !lift.done) { lift.done = true; paint(); } const e = p < 0.5 ? p * 2 : (1 - p) * 2; world.position.y = (p < 0.5 ? -1 : 1) * 18 * e * e; if (p >= 1) { world.position.y = 0; lift = null; } }
   frame();
-  bots.forEach((b) => { b.o.position.y = Math.sin(t * 1.6 + b.t) * 0.05 + 0.06; b.o.rotation.y += Math.sin(t * 0.5 + b.t) * 0.0025; });
-  leds.forEach((x) => { x.l.material.emissiveIntensity = Math.sin(t * 5 + x.p) > 0.2 ? 2.2 : 0.15; });
-  screens.forEach((s, i) => { s.material.emissiveIntensity = 0.8 + Math.sin(t * 1.3 + i) * 0.14; });
-  spin.forEach((f) => f(t));
-  GRID.forEach((id) => { const r = rooms[id]; r.g.position.y += ((sel === id ? 0.35 : 0) - r.g.position.y) * 0.1; });
+  slots.forEach((s) => { const sp = s.active ? 5.5 : 1.3, amp = s.active ? 0.045 : 0.03; s.b.position.y = Math.abs(Math.sin(t * sp * 0.5 + s.t)) * amp; s.b.rotation.y = 0.55 + Math.sin(t * 0.6 + s.t) * 0.12; s.ant.material.emissiveIntensity = s.active ? 1.1 + Math.sin(t * 6 + s.t) * 0.9 : 0.25; s.b.scale.setScalar(sel === s.id ? 1.12 : 1); });
   renderer.render(scene, cam);
-  lbs.forEach((l) => { const g = rooms[l.id].g; v.set(g.position.x, g.position.y + 2.5, g.position.z).project(cam); l.e.style.transform = `translate(-50%,-100%) translate(${((v.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - v.y) / 2 * innerHeight).toFixed(1)}px)`; });
+  const hid = !!lift;
+  tags.forEach((el, i) => { const s = slots[i]; s.b.getWorldPosition(v); v.y += 1.75; v.project(cam); el.style.left = ((v.x + 1) / 2 * innerWidth).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * innerHeight).toFixed(1) + 'px'; el.style.visibility = hid ? 'hidden' : ''; });
   requestAnimationFrame(tick);
 }
-resize(); tick();
-window.__oficina = { select, st, go };
+base(); Object.assign(st, go); resize(); tick();
+window.__oficina = { select, goFloor, st, go };
 }
+goFloor('tovel', true);
 </script>
 </body>
 </html>

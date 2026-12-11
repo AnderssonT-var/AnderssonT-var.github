@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(location.hostname==='anderssont-var.github.io')location.replace('https://tovelsoftware.com'+location.pathname.replace(/^\/AnderssonT-var\.github/i,'')+location.search+location.hash)</script>
+<link rel="canonical" href="https://tovelsoftware.com/">
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tovel · Inicio anterior (tablero 3D)</title>
+<meta name="description" content="Tovel es una empresa de software de Quito, Ecuador: sistemas web a medida, productos SaaS, facturación electrónica SRI, hosting y prototipos de robótica y electrónica.">
+<link rel="icon" href="img/tovel/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/tovel/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B0B0D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tovel · Software que enciende tu negocio">
+<meta property="og:description" content="Tovel es una empresa de software de Quito, Ecuador: sistemas web a medida, productos SaaS, facturación electrónica SRI, hosting y prototipos de robótica y electrónica.">
+<meta property="og:image" content="https://tovelsoftware.com/img/tovel/og.jpg">
+<meta property="og:url" content="https://tovelsoftware.com/">
+<meta property="og:locale" content="es_EC">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tovel","slogan":"Software que enciende tu negocio.","url":"https://tovelsoftware.com/","logo":"https://tovelsoftware.com/img/tovel/icon-512.png","email":"anderssontoapanta@gmail.com","telephone":"+593959133066","address":{"@type":"PostalAddress","addressLocality":"Quito","addressCountry":"EC"},"founder":{"@type":"Person","name":"Andersson Efraín Toapanta Vélez","url":"https://tovelsoftware.com/desarrollador/"}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo y con carácter, como un estudio de producto que también construye hardware.
+   IDEA: un tablero mecánico: Tovel es el teclado que enciende tu negocio. La página arranca apagada y se enciende.
+   PICTURE: teclado 3D real de 16 teclas; cada tecla es un producto, un trabajo o un prototipo, con color por categoría.
+   COLOUR: campos planos que se alternan: rojo Tovel, negro, crema y cintas ámbar.
+   TYPE: Unbounded muy pesada para titulares, Onest para leer, JetBrains Mono para datos. */
+:root{color-scheme:dark;--bg:#0B0B0D;--ink:#F4EEE4;--dk:#14110F;--red:#F2542D;--amber:#FFB627;--teal:#19B5A5;--line:rgba(244,238,228,.14);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Onest",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}img{display:block;max-width:100%}
+.d{font-family:"Unbounded","Arial Black",sans-serif;font-weight:800;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.mono{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.03em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,20px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:16px;font-weight:700;font-size:16px;border:2px solid transparent;transition:transform .2s var(--e),box-shadow .2s var(--e)}
+.btn.k{background:var(--ink);color:var(--dk);box-shadow:0 6px 0 #b9b2a6}.btn.k:hover{transform:translateY(3px);box-shadow:0 3px 0 #b9b2a6}.btn.k:active{transform:translateY(6px);box-shadow:none}
+.btn.o{border-color:currentColor}.btn.o:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.s{padding:clamp(72px,10vw,150px) 0}.s.cream{background:var(--ink);color:var(--dk)}
+.eye{display:flex;align-items:center;gap:10px;margin-bottom:22px;opacity:.78}.eye::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--red)}
+h2.d{font-size:clamp(30px,4.7vw,74px)}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}.head>p{max-width:420px;justify-self:end;opacity:.82}
+@media(max-width:820px){.head{grid-template-columns:1fr}.head>p{justify-self:start}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--e),transform .7s var(--e)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:40;width:min(1320px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:20px;background:#0B0B0Dd9;backdrop-filter:blur(14px);border:1px solid var(--line);overflow:hidden}
+header::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--red),var(--amber))}
+.logo{display:flex;align-items:center;gap:8px;font:800 20px "Unbounded",sans-serif;letter-spacing:-.05em}.logo svg{width:30px}
+nav.top{display:flex;gap:2px}nav.top a{padding:9px 14px;border-radius:12px;font-size:14px;font-weight:600;color:#cfc9bf;transition:background .2s,color .2s}
+nav.top a:hover{background:#ffffff14;color:#fff}nav.top a.on{background:var(--ink);color:var(--dk)}
+.hr{display:flex;gap:8px;align-items:center}
+header .btn{min-height:42px;padding:0 18px;font-size:14px;border-radius:13px;background:var(--red);color:#160803;box-shadow:0 4px 0 #9c2c10}
+.mb{display:none;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);place-items:center}.mb span,.mb span::before{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--e)}.mb span::before{content:"";transform:translateY(6px)}.mb span{transform:translateY(-3px)}
+.mb[aria-expanded=true] span{transform:rotate(45deg)}.mb[aria-expanded=true] span::before{transform:rotate(-90deg)}
+.menu{position:fixed;inset:0;z-index:35;background:var(--bg);padding:104px 24px 30px;display:flex;flex-direction:column;gap:2px;transform:translateY(-102%);transition:transform .5s var(--e),visibility .5s;visibility:hidden}
+.menu.open{transform:none;visibility:visible}
+.menu a{font:800 clamp(28px,8.4vw,44px) "Unbounded",sans-serif;letter-spacing:-.05em;padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}.menu a span{font:500 12px "JetBrains Mono",monospace;letter-spacing:0;color:var(--red)}
+.menu p{margin-top:auto;color:#8e8b86}
+@media(max-width:980px){nav.top{display:none}.mb{display:grid}}
+</style>
+<header>
+  <a class="logo" href="#top" aria-label="Tovel, inicio"><svg viewBox="0 0 58 58" aria-hidden="true"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="7" fill="#FFB627"/></svg>tovel</a>
+  <nav class="top" aria-label="Principal"><a href="#soluciones">Soluciones</a><a href="#produccion">Productos</a><a href="#catalogo">Catálogo</a><a href="#integraciones">Integraciones</a><a href="#proceso">Proceso</a><a href="#planes">Planes</a><a href="#estudio">Estudio</a></nav>
+  <div class="hr"><a class="btn" href="#contacto">Cotizar →</a><button class="mb" id="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button></div>
+</header>
+<div class="menu" id="menu">
+  <a href="#soluciones">Soluciones<span>01</span></a><a href="#produccion">Productos<span>02</span></a><a href="#catalogo">Catálogo<span>03</span></a><a href="#integraciones">Integraciones<span>04</span></a><a href="#proceso">Proceso<span>05</span></a><a href="#planes">Planes<span>06</span></a><a href="#estudio">Estudio<span>07</span></a><a href="#contacto">Contacto<span>08</span></a><a href="desarrollador/">El desarrollador<span>A.T.</span></a>
+  <p class="mono">Tovel · Quito, Ecuador · Desarrollado por A.T.</p>
+</div>
+
+<style>
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,720px) minmax(0,1fr);grid-template-areas:"t t t" "h h h" "l k i";grid-template-rows:auto auto 1fr;column-gap:24px;min-height:100svh;padding:104px max(4vw,20px) 34px;overflow:hidden;isolation:isolate}
+.flood{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 85% 75% at 50% 66%,#F65A30 0%,#D8360F 46%,#8A1808 100%);clip-path:circle(0 at var(--fx,50%) var(--fy,62%));transition:clip-path 1.15s cubic-bezier(.7,0,.2,1)}
+.hero.on .flood{clip-path:circle(150% at var(--fx,50%) var(--fy,62%))}
+.hero::after,.ct::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .tg{grid-area:t;text-align:center;opacity:.7}
+.hero h1{grid-area:h;text-align:center;font-size:clamp(34px,5.5vw,92px);margin:14px 0 6px;color:#2b2b31;transition:color .4s .25s}
+.hero.on h1{color:var(--ink)}
+h1 .wd{display:inline-block}h1 em{font-style:normal}
+.hero.on h1 .wd{animation:rise .8s var(--e) both;animation-delay:calc(.28s + var(--i)*75ms)}
+.hero.on h1 em{color:var(--amber);text-shadow:0 0 44px #ffb627aa}
+@keyframes rise{from{transform:translateY(.42em);opacity:0}}
+.kw{grid-area:k;position:relative}
+#kb{display:block;width:100%;height:min(61vh,630px);margin-top:-8px;touch-action:pan-y}
+.kbar{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#0B0B0Dcc;border:1px solid var(--line)}
+.pw i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:ping 1.6s infinite}.hero.on .pw i{background:#7BD389;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 #f2542d}70%,100%{box-shadow:0 0 0 12px #f2542d00}}
+.hl{grid-area:l;align-self:end}.hl p{max-width:330px;font-size:18px;color:#d6d0c6}.hero.on .hl p{color:#ffe9e0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.info{grid-area:i;align-self:end;justify-self:end;width:min(330px,100%);padding:12px;border-radius:22px;background:#0B0B0De6;border:1px solid var(--line);backdrop-filter:blur(8px)}
+.shot{position:relative;aspect-ratio:16/10;border-radius:13px;overflow:hidden;background:var(--kc,#1c1c21);display:grid;place-items:center;transition:background .3s}
+.shot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0003 1.2px,transparent 1.3px);background-size:14px 14px}
+.shot b{position:relative;font:900 74px/1 "Unbounded",sans-serif;letter-spacing:-.06em;color:var(--kt,#3a3a42)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .35s}.shot.has img{opacity:1}
+.ib{padding:12px 6px 4px}
+.ib .mono{display:flex;align-items:center;gap:8px;color:#bdb7ad;font-size:11px}.ib .mono b{flex:none;width:11px;height:11px;border-radius:4px;background:var(--kc,#55555c)}.ib .mono span{margin-left:auto;text-align:right}
+.ib h3{font:800 22px/1.08 "Unbounded",sans-serif;letter-spacing:-.04em;margin:10px 0 6px}
+.ib p{font-size:14.5px;line-height:1.5;color:#cfc9bf;min-height:4.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ib a{display:inline-block;margin-top:8px;font-weight:700;color:var(--amber)}
+@media(max-width:980px){.kbar{position:static;transform:none;justify-content:center;flex-wrap:wrap;margin-top:4px}.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "h" "k" "l" "i";row-gap:10px;padding-top:92px}#kb{height:330px;margin-top:0}.info{justify-self:stretch;width:auto;margin-top:22px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:start}.shot{aspect-ratio:1}.shot b{font-size:44px}.ib{padding:2px 0}.hl{margin-top:26px}.hl p{max-width:none}}
+</style>
+<section class="hero" id="top">
+  <div class="flood"></div>
+  <p class="mono tg">Empresa de software · Quito, Ecuador</p>
+  <h1 class="d"><span class="wd" style="--i:0">Software</span> <span class="wd" style="--i:1">que</span> <em class="wd" style="--i:2">enciende</em><br><span class="wd" style="--i:3">tu</span> <span class="wd" style="--i:4">negocio.</span></h1>
+  <div class="kw">
+    <canvas id="kb" aria-label="Tablero 3D de Tovel: cada tecla es un producto, un trabajo o un prototipo"></canvas>
+    <div class="kbar">
+      <button class="pill pw mono" id="pw" aria-pressed="false"><i></i><span>Presiona para encender</span></button>
+      <button class="pill mono" id="snd" aria-pressed="true">Sonido: sí</button>
+    </div>
+  </div>
+  <div class="hl">
+    <p>Diseñamos, construimos y alojamos sistemas web, productos SaaS y prototipos electrónicos. Del circuito a la nube.</p>
+    <div class="cta"><a class="btn k" href="#contacto">Cuéntanos tu idea →</a><a class="btn o" href="#produccion">Ver productos</a></div>
+  </div>
+  <aside class="info" id="info" aria-live="polite">
+    <div class="shot" id="i-s"><b id="i-y">T</b><img id="i-img" alt=""></div>
+    <div class="ib">
+      <p class="mono"><b></b><em id="i-c" style="font-style:normal">Tablero Tovel</em><span id="i-k">15 teclas</span></p>
+      <h3 id="i-n">Cada tecla es algo que construimos.</h3>
+      <p id="i-d">Productos por licencia, trabajos para clientes, demos, lo que está en el taller y prototipos de Labs.</p>
+      <a id="i-a" href="#catalogo">Ver todo el catálogo →</a>
+    </div>
+  </aside>
+</section>
+
+<style>
+.rib{position:relative;height:clamp(120px,15vw,200px);overflow:hidden}
+.mq{position:absolute;left:-6%;width:112%;top:50%;overflow:hidden;padding:15px 0;border-block:3px solid var(--dk);color:var(--dk)}
+.mq.a{background:var(--amber);transform:translateY(-50%) rotate(-2.4deg);z-index:1}.mq.b{background:var(--ink);transform:translateY(-50%) rotate(2deg)}
+.mq div{display:flex;width:max-content;animation:mq 38s linear infinite}.mq.b div{animation-direction:reverse;animation-duration:46s}
+.mq span{font:800 clamp(18px,2.2vw,32px) "Unbounded",sans-serif;letter-spacing:-.04em;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}.mq span::after{content:"";width:14px;height:14px;border-radius:4px;background:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="rib" aria-hidden="true"><div class="mq b"><div id="mq2"></div></div><div class="mq a"><div id="mq1"></div></div></div>
+
+<style>
+.mani{font:700 clamp(26px,3.5vw,54px)/1.12 "Unbounded",sans-serif;letter-spacing:-.045em;max-width:1120px;text-wrap:balance}
+.mani .w{color:#3c3a37;transition:color .35s}.mani .w.lit{color:var(--ink)}.mani .w.lit.h{color:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,80px)}
+.nu{padding:22px;border-radius:22px;background:#151518;border:1px solid var(--line)}
+.nu:first-child{background:var(--red);color:#170803;border-color:var(--red)}
+.nu b{display:block;font:900 clamp(54px,7.6vw,120px)/.9 "Unbounded",sans-serif;letter-spacing:-.06em;white-space:nowrap}.nu b sup{font-size:.42em;vertical-align:top}
+.nu strong{display:block;margin-top:16px}.nu>span{font-size:14.5px;opacity:.72}
+@media(max-width:820px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s" style="padding-top:clamp(40px,6vw,90px)">
+  <div class="wrap">
+    <p class="mono eye">Tovel</p>
+    <p class="mani" id="mani">Creemos que el buen software no se nota: simplemente funciona, ahorra tiempo y enciende negocios que antes trabajaban a mano.</p>
+    <div class="nums">
+      <div class="nu rv"><b><span class="cnt" data-to="10">0</span><sup>+</sup></b><strong>Sistemas</strong><span>construidos desde cero</span></div>
+      <div class="nu rv"><b><span class="cnt" data-to="5">0</span></b><strong>En producción</strong><span>trabajando hoy con clientes</span></div>
+      <div class="nu rv"><b><span class="cnt" data-to="5">0</span></b><strong>Líneas</strong><span>web, SaaS, apps, cloud y labs</span></div>
+      <div class="nu rv"><b><span class="cnt" data-to="6">0</span></b><strong>Años</strong><span>de oficio programando</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sol{display:grid;grid-template-columns:54px minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center;padding:26px 22px;border-top:2px solid var(--dk);transition:background .3s,color .3s,border-radius .3s,padding .3s var(--e)}
+.sol:last-child{border-bottom:2px solid var(--dk)}
+.sol:hover{background:var(--dk);color:var(--ink);border-radius:22px;padding-inline:30px}
+.sol .k{font:900 clamp(38px,5.4vw,84px)/.9 "Unbounded",sans-serif;letter-spacing:-.06em;display:block}.sol:hover .k{color:var(--red)}
+.sol h3{font-size:19px;font-weight:700;margin-top:6px}.sol p{font-size:16px;opacity:.84}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:13.5px;font-weight:600;padding:5px 11px;border-radius:9px;border:1.5px solid currentColor;white-space:nowrap}
+@media(max-width:900px){.sol{grid-template-columns:36px minmax(0,1fr);gap:8px 12px}.sol p,.sol .tags{grid-column:2}}
+</style>
+<section class="s cream" id="soluciones">
+  <div class="wrap">
+    <div class="head rv"><div><p class="mono eye">01 · Soluciones</p><h2 class="d">Lo que hacemos.</h2></div><p>Cinco líneas, un mismo equipo. Un proyecto de punta a punta o solo la pieza que te falta, siempre con código propio.</p></div>
+    <div id="sols"></div>
+  </div>
+</section>
+
+<style>
+.fc{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(20px,3vw,44px);border-radius:34px;margin-bottom:22px;border:1px solid var(--line);background:#17171b;box-shadow:0 -18px 50px #000a}
+.fc[data-t=cream]{background:var(--ink);color:var(--dk)}.fc[data-t=red]{background:var(--red);color:#170803;border-color:var(--red)}.fc[data-t=amber]{background:var(--amber);color:var(--dk);border-color:var(--amber)}.fc[data-t=ink]{background:#101013}
+.fc .mono{opacity:.75}.fc h3{font-size:clamp(34px,4.6vw,72px);margin:12px 0 14px}
+.fc p.x{font-size:17px;max-width:460px;opacity:.9}
+.fc ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px}.fc li{display:flex;gap:10px;font-size:15.5px;font-weight:500}.fc li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:3px;background:currentColor;opacity:.85}
+.fc .btn{background:var(--dk);color:var(--ink);box-shadow:0 6px 0 #0006}.fc:not([data-t]) .btn,.fc[data-t=ink] .btn{background:var(--ink);color:var(--dk);box-shadow:0 6px 0 #b9b2a6}
+.fs{border-radius:18px;overflow:hidden;background:#0c0c0e;border:2px solid #0b0b0d;box-shadow:0 22px 50px #0007;transform:rotate(1.2deg);transition:transform .5s var(--e)}.fc:hover .fs{transform:none}
+.fs .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1b1b20;color:#a9a39a}.fs .bar i{width:10px;height:10px;border-radius:50%;background:#3a3a42}.fs .bar i:first-child{background:var(--red)}.fs .bar i:nth-child(2){background:var(--amber)}.fs .bar span{margin-left:8px;font:500 11px "JetBrains Mono",monospace}
+.fs img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+@media(min-width:981px) and (min-height:740px){.fc{position:sticky;top:calc(96px + var(--i)*16px);min-height:min(66vh,580px)}}
+@media(max-width:980px){.fc{grid-template-columns:1fr}.fs{order:-1;transform:none}}
+</style>
+<section class="s" id="produccion">
+  <div class="wrap">
+    <div class="head rv"><div><p class="mono eye">02 · En producción</p><h2 class="d">Software que ya está trabajando.</h2></div><p>Productos propios que se venden por licencia y sistemas que corren hoy en negocios reales.</p></div>
+    <div id="feat"></div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.chip b{width:12px;height:12px;border-radius:4px;background:var(--kc,var(--red))}.chip em{font:500 12px "JetBrains Mono",monospace;font-style:normal;opacity:.6}
+.chip:hover{border-color:var(--ink)}.chip[aria-pressed=true]{background:var(--ink);color:var(--dk);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px;border-radius:22px;background:#151518;border:1px solid var(--line);transition:transform .3s var(--e),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--kc)}.card[hidden]{display:none}
+.card.pop{animation:pop .45s var(--e) both}@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.cap{width:64px;height:60px;border-radius:15px;background:var(--kc);color:var(--kt);display:grid;place-items:center;font:900 21px "Unbounded",sans-serif;letter-spacing:-.05em;box-shadow:0 7px 0 color-mix(in srgb,var(--kc) 52%,#000),0 16px 22px #0009;transition:transform .15s var(--e),box-shadow .15s var(--e)}
+.card:hover .cap{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--kc) 52%,#000),0 6px 10px #0009}
+.card .mono{color:#a9a39a;font-size:11px}.card h3{font:800 21px/1.1 "Unbounded",sans-serif;letter-spacing:-.04em;margin:6px 0 8px}
+.card p{font-size:15px;color:#bdb7ad}.card a{display:inline-block;margin-top:12px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--kc)}
+[data-c=lic]{--kc:#F4EEE4;--kt:#14110F}[data-c=cli]{--kc:#FFB627;--kt:#14110F}[data-c=demo]{--kc:#F2542D;--kt:#170803}[data-c=tal]{--kc:#6B6B74;--kt:#F4EEE4}[data-c=lab]{--kc:#19B5A5;--kt:#04201C}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="s" id="catalogo" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><p class="mono eye">03 · Catálogo completo</p><h2 class="d">Todo, ordenado por tipo.</h2></div><p>Los 15 trabajos de Tovel. Elige una categoría: los colores son los mismos del tablero.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar el catálogo"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.red{background:var(--red);color:#170803}.red .eye::before{background:#170803}.red .head>p{opacity:.92;font-weight:500}
+.pit{position:relative;height:clamp(320px,40vw,460px);border-radius:28px;background:#170803;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-end;padding:18px;overflow:hidden;touch-action:pan-y}
+.pl{font:700 clamp(15px,1.7vw,22px) "Unbounded",sans-serif;letter-spacing:-.03em;padding:.6em 1.05em;border-radius:999px;background:var(--ink);color:var(--dk);white-space:nowrap;user-select:none}
+.pl:nth-child(3n){background:var(--amber)}.pl:nth-child(4n+1){background:var(--red);color:#170803}.pl:nth-child(7n){background:#2A2A30;color:var(--ink)}
+.pit.phys{display:block;padding:0}.pit.phys .pl{position:absolute;left:0;top:0;will-change:transform;cursor:grab}
+.red .btn.k{margin-top:26px;background:#170803;color:var(--ink);box-shadow:0 6px 0 #5a1505}
+</style>
+<section class="s red" id="integraciones">
+  <div class="wrap">
+    <div class="head rv"><div><p class="mono eye">04 · Automatización e integraciones</p><h2 class="d">¿Tu sistema no hace eso? Lo hacemos posible.</h2></div><p>No necesitas cambiar de programa ni seguir haciéndolo a mano. Encontramos dónde se va el tiempo y construimos la pieza que falta.</p></div>
+    <div class="pit" id="pit" aria-label="Lo que conectamos y construimos"></div>
+    <a class="btn k" href="#contacto" data-need="Automatización o integración">Cuéntanos qué le falta a tu sistema →</a>
+  </div>
+</section>
+
+<style>
+.track{position:relative;height:4px;background:#2a2a2e;border-radius:2px;margin:0 0 26px}.track i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--red),var(--amber));border-radius:2px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.st{padding:24px;border-radius:22px;background:#151518;border:1px solid var(--line);transition:background .4s,color .4s,border-color .4s,transform .4s var(--e)}
+.st b{font:900 15px "Unbounded",sans-serif;display:inline-grid;place-items:center;width:44px;height:40px;border-radius:12px;background:#2A2A30;box-shadow:0 5px 0 #000;transition:background .4s,color .4s}
+.st h3{font:800 clamp(22px,2.3vw,32px)/1.05 "Unbounded",sans-serif;letter-spacing:-.045em;margin:26px 0 10px}.st p{font-size:15.5px;color:#bdb7ad}
+.st.lit{transform:translateY(-4px)}.st.lit b{background:var(--red);color:#170803;box-shadow:0 5px 0 #9c2c10}.st.lit:last-child{background:var(--amber);color:var(--dk);border-color:var(--amber)}.st.lit:last-child p{color:#3d2c05}.st.lit:last-child b{background:var(--dk);color:var(--amber);box-shadow:0 5px 0 #7a5a10}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.pn{display:flex;flex-direction:column;padding:28px;border-radius:26px;background:#151518;border:1px solid var(--line)}
+.pn.hot{background:var(--ink);color:var(--dk);box-shadow:0 12px 0 var(--red)}
+.pn .mono{opacity:.7}.pn h3{font:800 clamp(24px,2.6vw,36px)/1.05 "Unbounded",sans-serif;letter-spacing:-.045em;margin:12px 0 10px}
+.pn ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:9px}.pn li{display:flex;gap:10px;font-size:15.5px}.pn li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:3px;background:var(--red)}
+.pn .btn{margin-top:auto;align-self:flex-start}.pn:not(.hot) .btn{border-color:var(--line)}.pn.hot .btn{background:var(--red);color:#170803;box-shadow:0 6px 0 #9c2c10}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="s" id="proceso">
+  <div class="wrap">
+    <div class="head rv"><div><p class="mono eye">05 · Proceso</p><h2 class="d">Entregas pequeñas. Cero sorpresas.</h2></div><p>Cuatro pasos. El último es el que nos importa: que quede encendido.</p></div>
+    <div class="track"><i id="tr"></i></div>
+    <div class="steps" id="steps">
+      <div class="st"><b>01</b><h3>Entender</h3><p>Escuchamos qué necesitas y elegimos la mejor opción para tu presupuesto.</p></div>
+      <div class="st"><b>02</b><h3>Diseñar</h3><p>Una interfaz simple e intuitiva, aprobada antes de escribir código.</p></div>
+      <div class="st"><b>03</b><h3>Construir</h3><p>Avances frecuentes para ajustar a tiempo.</p></div>
+      <div class="st"><b>04</b><h3>Encender</h3><p>Todo probado, en línea y con soporte después de la entrega.</p></div>
+    </div>
+    <div class="head rv" id="planes" style="margin-top:clamp(72px,10vw,140px)"><div><p class="mono eye">06 · Planes</p><h2 class="d">Elige por dónde empezar.</h2></div><p>Cada proyecto se cotiza según lo que necesitas. La primera reunión y la cotización no tienen costo.</p></div>
+    <div class="plans">
+      <div class="pn rv"><p class="mono">Para empezar</p><h3>Sitio web</h3><p>Negocios y profesionales que necesitan presencia en internet.</p><ul><li>Diseño a medida y adaptable al celular</li><li>Hasta 5 secciones</li><li>Botón de WhatsApp y formulario</li><li>Dominio, SSL y publicación</li></ul><a class="btn o" href="#contacto" data-need="Sitio web">Cotizar →</a></div>
+      <div class="pn hot rv"><p class="mono">El más completo</p><h3>Sistema a medida</h3><p>Empresas que quieren automatizar su trabajo diario.</p><ul><li>Panel de administración</li><li>Usuarios, roles y login seguro</li><li>Base de datos y reportes</li><li>Automatizaciones y WhatsApp</li><li>Hosting y soporte con Tovel Cloud</li></ul><a class="btn" href="#contacto" data-need="Sistema a medida">Cotizar →</a></div>
+      <div class="pn rv"><p class="mono">Tovel Labs</p><h3>Prototipo electrónico</h3><p>Ideas de robótica, IoT o domótica que quieres ver funcionando.</p><ul><li>Diseño del circuito</li><li>Programación del microcontrolador</li><li>Piezas impresas en 3D</li><li>Conexión con app o web</li></ul><a class="btn o" href="#contacto" data-need="Prototipo electrónico">Cotizar →</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px);align-items:center}
+.ph{position:relative;aspect-ratio:1;border-radius:30px;overflow:hidden;background:var(--dk);box-shadow:0 14px 0 var(--dk);border:3px solid var(--dk);rotate:-2deg}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;left:14px;bottom:14px;background:var(--dk);color:var(--ink);padding:6px 12px;border-radius:10px}
+.fn{font-size:clamp(34px,5.4vw,84px)}.fn b{color:var(--red);font-weight:inherit}
+.fo p.t{margin-top:22px;max-width:560px;font-size:18px}.fo .tags{margin-top:20px}.fo .btn{margin-top:26px;background:var(--dk);color:var(--ink);box-shadow:0 6px 0 #5b544b}
+@media(max-width:820px){.fo{grid-template-columns:1fr}.ph{max-width:340px}}
+</style>
+<section class="s" id="simulador">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(22px,4vw,56px);align-items:center">
+    <div class="rv" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+      <p class="mono eye" style="margin:0">Nuevo · Simulador</p>
+      <h2 class="d" style="margin:0;font-size:clamp(32px,4.8vw,60px);line-height:1.02;letter-spacing:-.02em">Conoce Tovel de una forma diferente.</h2>
+      <p class="t" style="margin:0">Entra a la ciudad de Tovel con tu propio personaje. Trabaja en la torre, donde cada sistema tiene su departamento; compra en el Mercadito, que factura con Facmit; arma un robot en el taller de robótica y eléctrica; maneja por la ciudad y pesca en el parque.</p>
+      <div class="tags"><span>Torre Tovel</span><span>Mercadito con Facmit</span><span>Taller de robótica</span><span>Parque y gimnasio</span><span>Tovel OS dentro</span></div>
+      <a class="btn k" href="oficina/">Entrar al simulador →</a>
+    </div>
+    <a class="rv" href="oficina/" aria-label="Entrar al simulador de Tovel"><img src="img/tovel/oficina.jpg" width="1200" height="630" loading="lazy" alt="La ciudad de Tovel en el simulador: la torre, el parque y la calle" style="width:100%;height:auto;display:block;border-radius:20px;border:2px solid currentColor"></a>
+  </div>
+</section>
+
+<section class="s cream" id="estudio">
+  <div class="wrap fo">
+    <div class="ph rv"><img src="img/foto_perfil.jpg" loading="lazy" alt="Andersson Toapanta, fundador de Tovel"><span class="mono">Fundador de Tovel</span></div>
+    <div class="rv">
+      <p class="mono eye">07 · Quién está detrás</p>
+      <p class="d fn"><b>TO</b>apanta + <b>VEL</b>ez. Así nace Tovel.</p>
+      <p class="t">Andersson Toapanta construye sistemas web que usan negocios reales y prototipos de robótica y electrónica. Tecnólogo en Desarrollo de Software, certificado por Cisco en redes y Linux, e integrante de IEEE Robotics and Automation Society. Cada sistema lleva su firma: <strong>Desarrollado por A.T.</strong></p>
+      <div class="tags"><span>IEEE RAS</span><span>Cisco CCNA</span><span>Linux</span><span>UDLA 3D</span><span>P4H</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn k" href="desarrollador/">Ver perfil completo →</a><a class="btn k" href="oficina/">Entrar al simulador →</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{position:relative;text-align:center;padding:clamp(90px,12vw,170px) 20px 0;overflow:hidden;isolation:isolate}
+.ct::before{content:"";position:absolute;z-index:-2;left:50%;top:40%;width:120vmax;height:70vmax;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#E0341A 0%,#7d1608 30%,transparent 62%);animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.ct h2{font-size:clamp(40px,8.4vw,136px)}
+.ct p.l{margin:22px auto 26px;max-width:540px;font-size:19px;color:#ffe3d8}
+.need{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:820px;margin:0 auto 26px}
+.need button{padding:9px 15px;border-radius:12px;border:1.5px solid #f4eee455;font-weight:600;font-size:15px;background:#0B0B0D66;transition:background .2s,color .2s,transform .2s var(--e)}
+.need button:hover{transform:translateY(-2px);border-color:var(--ink)}.need button[aria-pressed=true]{background:var(--ink);color:var(--dk);border-color:var(--ink)}
+.ct .cta{justify-content:center;margin-top:0}.ct small{display:block;margin-top:20px;color:#f6cfc2}
+.wm{font:900 clamp(80px,23.5vw,380px)/.74 "Unbounded",sans-serif;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:2px #f4eee433;margin-top:clamp(50px,8vw,110px);user-select:none;white-space:nowrap}
+footer{padding:44px 0 34px;border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px}
+.fg h4{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:#8e8b86;margin-bottom:12px}.fg div>a:not(.logo){display:block;color:#cfc9bf;font-size:15px;line-height:2.05}.fg div>a:not(.logo):hover{color:var(--amber)}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.note{margin-top:28px;padding:10px 14px;border-radius:12px;border:1px dashed #f2542d88;color:#f3cdbf;text-transform:none}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<section class="ct" id="contacto">
+  <p class="mono" style="color:#f6cfc2;margin-bottom:20px">08 · Contacto</p>
+  <h2 class="d">Hablemos de tu idea.</h2>
+  <p class="l">Elige qué necesitas y te abrimos WhatsApp con el mensaje listo. Te respondemos el mismo día.</p>
+  <div class="need" id="need" role="group" aria-label="¿Qué necesitas?"></div>
+  <div class="cta"><a class="btn k" id="wa" href="https://wa.me/593959133066">Escribir por WhatsApp →</a><a class="btn o" href="contacto.html">Formulario y correo</a></div>
+  <small>WhatsApp +593 959 133 066 · Quito, Ecuador · La primera reunión y la cotización no tienen costo.</small>
+  <p class="wm" aria-hidden="true">tovel</p>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#top"><svg viewBox="0 0 58 58" aria-hidden="true"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="7" fill="#FFB627"/></svg>tovel</a><p style="color:#a49e94;font-size:15px;margin-top:12px;max-width:310px">Software que enciende tu negocio. Sistemas web, SaaS, hosting y prototipos desde Quito, Ecuador.</p></div>
+      <div><h4>Tovel</h4><a href="servicios.html">Servicios</a><a href="oficina/">Oficina virtual</a><a href="#catalogo">Catálogo</a><a href="#proceso">Proceso</a><a href="#planes">Planes</a><a href="#contacto">Contacto</a></div>
+      <div><h4>Productos</h4><a href="https://facmit.com">Facmit</a><a href="https://vytra.fit">VYTRAFIT</a><a href="https://radicalapparel.club">RADICAL</a><a href="https://clickshopse.com">Click S&amp;E</a><a href="demos/monitor/">Monitor de facturas</a><a href="productos.html">Todos los productos</a></div>
+      <div><h4>El desarrollador</h4><a href="desarrollador/">Perfil</a><a href="https://github.com/AnderssonT-var">GitHub</a><a href="labs.html">Labs</a></div>
+    </div>
+    <div class="fb"><p class="mono">© 2026 Tovel · Quito, Ecuador</p><p class="mono">Desarrollado por <b style="color:var(--amber)">A.T.</b></p></div>
+  </div>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
+<script>
+{
+const BASE='';
+const CAT={lic:['Productos por licencia','#F4EEE4','#14110F'],cli:['Hecho para clientes','#FFB627','#14110F'],demo:['Demos y trabajos','#F2542D','#170803'],tal:['En el taller','#6B6B74','#F4EEE4'],lab:['Labs','#19B5A5','#04201C']};
+const D=[
+ {s:'Fa',n:'Facmit',c:'lic',e:'En producción',g:'facmit',t:'ink',d:'Facturación electrónica SRI para Ecuador: programa para Windows, app para Android (en prueba cerrada en Google Play), portal web y nube. Factura aunque se vaya el internet.',u:'https://facmit.com',l:'facmit.com',p:['Todos los comprobantes del SRI, inventario, punto de venta y tus datos en Excel','Lector de códigos de barras con la cámara del celular o con un lector USB','Simulador en el navegador, herramientas del SRI gratis y prueba de 15 días']},
+ {s:'Vy',n:'VYTRAFIT',c:'lic',e:'En producción',g:'fitcoach',t:'cream',d:'La plataforma para entrenadores y sus clientes. Cada coach con su marca, su propio acceso, rutinas individuales y control de pagos.',u:'https://vytra.fit',l:'vytra.fit',p:['1.326 ejercicios con animación y mapa muscular de hombre o mujer','Planificación por semanas (mesociclos) e insignias por tu progreso','«Tu música»: controla Spotify, YouTube Music o Apple Music desde la app']},
+ {s:'Ra',n:'RADICAL',c:'lic',e:'En producción',g:'radical',t:'red',d:'Red social privada para gimnasios: retos con video, rankings, rachas, puntos y tienda de ropa integrada.',u:'https://radicalapparel.club',l:'radicalapparel.club',p:['Retos semanales, PRs y temporadas','Aprobación de miembros y panel de administración','Tienda RADICAL APPAREL por modelo y talla','Página pública del gimnasio: horarios, planes y reseñas']},
+ {s:'Ck',n:'Click S&E',c:'cli',e:'En producción',g:'clickshop',t:'amber',d:'Tienda de tecnología en línea hecha con ClickShop: catálogo con ofertas, pedidos por WhatsApp y panel para administrarlo todo sin tocar código.',u:'https://clickshopse.com',l:'clickshopse.com',p:['Catálogo con filtros, variantes y stock','Pedidos por WhatsApp y seguimiento del pedido','Panel de administración, banners y campañas']},
+ {s:'Mf',n:'Monitor de facturas',c:'cli',e:'En producción',g:'monitor',t:'',d:'El cliente necesitaba que cada factura llegara sola al WhatsApp de sus clientes, sin cambiar su forma de facturar. Ahora cada PDF nuevo se envía en segundos con un enlace a su portal.',u:'demos/monitor/',l:'Ver recorrido',p:['Detecta cada factura y la envía por WhatsApp','Portal del cliente con su historial completo','Panel del administrador, reintentos e historial']},
+ {s:'Tm',n:'TovelMedical',c:'demo',e:'Demo con recorrido',g:'tovelmedical',d:'Reserva de citas médicas para clínicas y consultorios, con paneles para administración, doctores y pacientes.',u:'demos/tovelmedical/',l:'Ver recorrido'},
+ {s:'Ga',n:'Gestor Académico',c:'demo',e:'Demo',g:'gestor',d:'Matrículas, pensiones, notas y asistencia para colegios.',u:'demos/gestor/',l:'Ver demo'},
+ {s:'Ah',n:'Ahorro',c:'demo',e:'iPhone y Android',g:'ahorro',d:'Metas en casillas, rachas, widget y metas compartidas. La app Android está en prueba cerrada en Google Play.',u:'demos/ahorro/',l:'Ver demo'},
+ {s:'Os',n:'Tovel OS',c:'demo',e:'Demo funcional',g:'macos',d:'Un sistema de escritorio completo dentro del navegador: ventanas, archivos que se guardan, terminal con comandos reales y 16 aplicaciones.',u:'demos/macos/',l:'Abrir demo'},
+ {s:'Pc',n:'Tovel PC Suite',c:'tal',e:'En desarrollo',d:'Diagnóstico a fondo, limpieza, desinstalador sin rastros, optimizador para PCs de bajos recursos y drivers, en una sola herramienta.',u:BASE+'productos.html',l:'Lo que viene'},
+ {s:'Rs',n:'Respaldador SRI',c:'tal',e:'En desarrollo',d:'Guarda todo el historial de comprobantes del SRI (XML y RIDE de todos los años), clasificado por fechas y con varias cuentas RUC.',u:BASE+'productos.html',l:'Lo que viene'},
+ {s:'Ci',n:'Casa inteligente',c:'lab',e:'Prototipo',d:'Domótica: cuatro dispositivos controlados por voz o desde el celular.',u:BASE+'labs.html',l:'Probar en Labs'},
+ {s:'Al',n:'Alarma con HMI',c:'lab',e:'Prototipo',d:'El sensor mide la distancia del intruso y la pantalla HMI reacciona.',u:BASE+'labs.html',l:'Probar en Labs'},
+ {s:'Jr',n:'Red Neuronal Junior',c:'lab',e:'Prototipo',d:'Una mini red neuronal que ve con cámara y escucha con micrófono.',u:BASE+'labs.html',l:'Probar en Labs'},
+ {s:'Pm',n:'Prótesis de mano',c:'lab',e:'En desarrollo',d:'Prótesis articulada: cada dedo y cada falange se mueven por separado.',u:BASE+'labs.html',l:'Probar en Labs'},
+];
+window.TV={D,CAT};
+const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+/* cintas */
+const w1=['Sistemas a medida','Facturación SRI','PWA','Robótica','Hosting','Automatización','IoT'],w2=['React','Laravel','Node.js','Web','SaaS','Apps','Cloud','Labs'];
+$('mq1').innerHTML=[...w1,...w1,...w1,...w1].map(w=>`<span>${w}</span>`).join('');$('mq2').innerHTML=[...w2,...w2,...w2,...w2].map(w=>`<span>${w}</span>`).join('');
+/* soluciones */
+const L=[['WEB','Sistemas web a medida','Paneles, usuarios y roles, bases de datos, reportes y automatizaciones que tu equipo usa todos los días.',['Monitor de facturas','Click S&E','TovelMedical','Gestor Académico']],
+ ['SAAS','Productos por licencia','Software listo para usar con licencias mensuales o anuales: facturación SRI, entrenadores y comunidades.',['Facmit','VYTRAFIT','RADICAL']],
+ ['APPS','Apps y PWA','Instalables en iPhone y Android desde el navegador, o nativas cuando hace falta.',['Facmit para Android','VYTRAFIT','Ahorro']],
+ ['CLOUD','Hosting y soporte','Dominio, SSL, despliegue, respaldos y mantenimiento después de la entrega.',['Dominio y SSL','Respaldos','Mantenimiento']],
+ ['LABS','Robótica y electrónica','Prototipos con microcontroladores, sensores y piezas impresas en 3D.',['Casa inteligente','Alarma con HMI','Red Neuronal Junior','Prótesis de mano']]];
+$('sols').innerHTML=L.map((l,i)=>`<a class="sol rv" href="${BASE}servicios.html"><span class="mono">0${i+1}</span><div><span class="k">${l[0]}</span><h3>${l[1]}</h3></div><p>${l[2]}</p><div class="tags">${l[3].map(x=>`<span>${esc(x)}</span>`).join('')}</div></a>`).join('');
+/* destacados con capturas reales */
+const F=D.filter(d=>d.p);
+$('feat').innerHTML=F.map((d,i)=>`<article class="fc"${d.t?` data-t="${d.t}"`:''} style="--i:${i}"><div><p class="mono">0${i+1} / 0${F.length} · ${CAT[d.c][0]}</p><h3 class="d">${esc(d.n)}</h3><p class="x">${esc(d.d)}</p><ul>${d.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="${d.u}">${d.l} →</a></div><figure class="fs"><div class="bar"><i></i><i></i><i></i><span>${/^https?:/.test(d.u)?d.l:'tovel'}</span></div><img src="img/proyectos/${d.g}.jpg" loading="lazy" width="1120" height="700" alt="Pantalla de ${esc(d.n)}"></figure></article>`).join('');
+/* catálogo */
+const count=c=>D.filter(d=>d.c===c).length;
+$('chips').innerHTML=`<button class="chip" data-f="all" aria-pressed="true">Todo <em>${D.length}</em></button>`+Object.entries(CAT).map(([k,v])=>`<button class="chip" data-f="${k}" data-c="${k}" aria-pressed="false"><b></b>${v[0]} <em>${count(k)}</em></button>`).join('');
+$('grid').innerHTML=D.map(d=>`<article class="card rv" data-c="${d.c}"><div class="cap">${d.s}</div><div><p class="mono">${CAT[d.c][0]} · ${d.e}</p><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><a href="${d.u}">${d.l} →</a></div></article>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const f=b.dataset.f;let n=0;$$('.card').forEach(c=>{c.hidden=f!=='all'&&c.dataset.c!==f;c.classList.add('in');c.classList.remove('pop');void c.offsetWidth;if(!c.hidden){c.style.animationDelay=(n++%9)*35+'ms';c.classList.add('pop')}})});
+/* contacto: mensaje listo para WhatsApp */
+const N=['Sistema a medida','Automatización o integración','Sitio web','Facmit SRI','VYTRAFIT','RADICAL','Hosting y mantenimiento','Prototipo electrónico','Otro proyecto'],wa=$('wa');
+$('need').innerHTML=N.map(n=>`<button aria-pressed="false">${n}</button>`).join('');
+function pickNeed(n){$$('#need button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));wa.href='https://wa.me/593959133066?text='+encodeURIComponent('Hola Tovel, me interesa: '+n+'.');wa.textContent='Escribir por WhatsApp: '+n+' →'}
+$('need').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')pickNeed(e.target.textContent)});
+$$('[data-need]').forEach(a=>a.addEventListener('click',()=>pickNeed(a.dataset.need)));
+/* menú móvil */
+const mb=$('mb'),menu=$('menu'),setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+/* manifiesto, contadores, proceso, progreso y aparición */
+const man=$('mani');man.innerHTML=man.textContent.split(' ').map(w=>`<span class="w${/funciona|enciende/.test(w)?' h':''}">${w}</span>`).join(' ');
+const ws=[...man.querySelectorAll('.w')],cnts=$$('.cnt'),steps=$$('.st'),tr=$('tr'),hd=document.querySelector('header');let counted=false;
+function onScroll(){const vh=innerHeight;let r=man.getBoundingClientRect();const k=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.3)));ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<k));
+  if(!counted&&cnts[0].getBoundingClientRect().top<vh*.92){counted=true;cnts.forEach(c=>{const to=+c.dataset.to,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1300);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+  r=$('steps').getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.8-r.top)/(r.height+vh*.25)));tr.style.width=p*100+'%';steps.forEach((s,i)=>s.classList.toggle('lit',p>(i+.5)/4));
+  hd.style.setProperty('--p',Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-vh)))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+const links=$$('nav.top a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['top','soluciones','produccion','catalogo','integraciones','proceso','planes','estudio','contacto'].forEach(id=>spy.observe($(id)));
+/* píldoras con física */
+const pit=$('pit'),PL=['Tu sistema','WhatsApp','Facturación SRI','Reportes','Portal del cliente','PDF','Correo','Inventario','Pagos','API','Excel','Base de datos','Respaldos','Notificaciones','Panel web','App Android','Sensores','Automatización'];
+pit.innerHTML=PL.map(p=>`<span class="pl">${p}</span>`).join('');
+let phys=false;
+function startPhys(){if(phys||!window.Matter||matchMedia('(prefers-reduced-motion:reduce)').matches)return;phys=true;
+  const {Engine,Bodies,Composite,Runner,Mouse,MouseConstraint}=Matter,W=pit.clientWidth,H=pit.clientHeight,els=[...pit.querySelectorAll('.pl')],sz=els.map(e=>[e.offsetWidth,e.offsetHeight]);
+  pit.classList.add('phys');const eng=Engine.create(),wall=(x,y,w,h)=>Bodies.rectangle(x,y,w,h,{isStatic:true});
+  const bodies=els.map((e,i)=>Bodies.rectangle(W*(.12+.76*Math.random()),-40-i*52,sz[i][0],sz[i][1],{chamfer:{radius:sz[i][1]/2-1},restitution:.3,friction:.5,angle:(Math.random()-.5)*.9}));
+  Composite.add(eng.world,[wall(W/2,H+40,W*3,80),wall(-40,H/2-600,80,H+2400),wall(W+40,H/2-600,80,H+2400),wall(W/2,-1500,W*3,80),...bodies]);
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){const m=Mouse.create(pit);['wheel','mousewheel','DOMMouseScroll'].forEach(ev=>m.element.removeEventListener(ev,m.mousewheel));Composite.add(eng.world,MouseConstraint.create(eng,{mouse:m,constraint:{stiffness:.2,render:{visible:false}}}))}
+  const run=Runner.create();let live=true;Runner.run(run,eng);new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!live)Runner.run(run,eng);if(!v&&live)Runner.stop(run);live=v}).observe(pit);
+  (function up(){if(live)bodies.forEach((b,i)=>{els[i].style.transform=`translate(${b.position.x-sz[i][0]/2}px,${b.position.y-sz[i][1]/2}px) rotate(${b.angle}rad)`});requestAnimationFrame(up)})()}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){if(window.Matter){startPhys();o.disconnect()}else addEventListener('load',startPhys,{once:true})}},{threshold:.35}).observe(pit);
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const {D,CAT}=window.TV,$=id=>document.getElementById(id),hero=document.querySelector('.hero'),cv=$('kb'),pwb=$('pw'),sndb=$('snd'),info=$('info');
+try{await document.fonts.load('900 100px Unbounded')}catch(e){}
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,100);
+/* reflejos: un estudio de luces propio */
+{const es=new THREE.Scene();es.background=new THREE.Color(0x140805);const pan=(c,k,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+ pan(0xffffff,7,0,9,1,9,7);pan(0xffe2c4,3.5,-9,3,4,5,7);pan(0xff6a3a,3,9,2,-3,5,6);pan(0xffffff,2,0,2,10,12,3);
+ const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(es,.03).texture;S.environmentIntensity=.75;pm.dispose()}
+S.add(new THREE.HemisphereLight(0xffffff,0x3a0e05,.7));
+const sun=new THREE.DirectionalLight(0xfff1e0,2.4);sun.position.set(3.5,9,2.5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:25});sun.shadow.bias=-.0005;sun.shadow.normalBias=.03;S.add(sun);
+const rim=new THREE.PointLight(0xff7a45,36,20);rim.position.set(-5,2.5,4);S.add(rim);
+const B=new THREE.Group();S.add(B);
+function rrect(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+const ext=(sh,d,b)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:10});g.rotateX(-Math.PI/2);return g};
+const plate=new THREE.Mesh(ext(rrect(5.35,5.35,.6),.45,.08),new THREE.MeshPhysicalMaterial({color:0x0d0d10,roughness:.42,metalness:.3,clearcoat:.4,clearcoatRoughness:.3}));plate.position.y=-.55;plate.receiveShadow=plate.castShadow=true;B.add(plate);
+const under=new THREE.Mesh(ext(rrect(5.75,5.75,.75),.16,.05),new THREE.MeshStandardMaterial({color:0xFFB627,roughness:.4,emissive:0xFFB627,emissiveIntensity:.25}));under.position.y=-.78;B.add(under);
+{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,20,128,128,128);gr.addColorStop(0,'rgba(20,4,0,.8)');gr.addColorStop(.45,'rgba(20,4,0,.42)');gr.addColorStop(.78,'rgba(20,4,0,0)');gr.addColorStop(1,'rgba(20,4,0,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(9.4,9.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.15;B.add(sh)}
+const kg=ext(rrect(.9,.9,.2),.5,.06),pa=kg.attributes.position;for(let i=0;i<pa.count;i++){const t=Math.min(1,Math.max(0,(pa.getY(i)+.06)/.62)),f=1-.16*t;pa.setX(i,pa.getX(i)*f);pa.setZ(i,pa.getZ(i)*f)}
+const lg=new THREE.PlaneGeometry(.74,.74);lg.rotateX(-Math.PI/2);
+function legend(sym,col,n){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';
+  if(sym==='⏻'){g.strokeStyle=col;g.lineWidth=22;g.lineCap='round';g.beginPath();g.arc(128,136,62,-Math.PI/2+.62,-Math.PI/2-.62+Math.PI*2);g.stroke();g.beginPath();g.moveTo(128,52);g.lineTo(128,130);g.stroke()}
+  else{g.font='900 124px Unbounded, "Arial Black", sans-serif';g.fillText(sym,128,146);g.globalAlpha=.6;g.font='500 30px "JetBrains Mono", monospace';g.textAlign='left';g.fillText(String(n).padStart(2,'0'),22,36)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const PW=3,keys=[],OFFc=new THREE.Color(0x1d1d22);let di=0;
+for(let i=0;i<16;i++){const isP=i===PW,d=isP?null:D[di++],cat=isP?null:CAT[d.c];
+  const m=new THREE.Mesh(kg,new THREE.MeshPhysicalMaterial({color:OFFc.clone(),roughness:.34,metalness:0,clearcoat:.6,clearcoatRoughness:.22,emissive:isP?0xF2542D:0x000000,emissiveIntensity:isP?.8:0}));
+  m.position.set((i%4-1.5)*1.16,.08,(Math.floor(i/4)-1.5)*1.16);m.castShadow=m.receiveShadow=true;
+  const l=new THREE.Mesh(lg,new THREE.MeshBasicMaterial({map:legend(isP?'⏻':d.s,isP?'#FFF6EC':cat[2],di),transparent:true,depthWrite:false,toneMapped:false}));l.position.y=.565;m.add(l);
+  m.userData={i,d,on:new THREE.Color(isP?'#F2542D':cat[1]),leg:l,y:0};l.userData.i=i;B.add(m);keys.push(m)}
+/* sonido de tecla (solo con acciones del usuario) */
+let AC=null,snd=true;
+function thock(f=190,len=.09,vol=.13){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.45,t+len*.7);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len+.02)}catch(e){}}
+sndb.addEventListener('click',()=>{snd=!snd;sndb.setAttribute('aria-pressed',snd);sndb.textContent='Sonido: '+(snd?'sí':'no');thock()});
+/* estado */
+let pt=0,pw=0,hov=-1,sel=-1,mx=0,my=0,last=0,cyc=0,touched=false,vis=true;const pulse=new Float32Array(16),ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
+const def={c:$('i-c').textContent,k:$('i-k').textContent,n:$('i-n').textContent,d:$('i-d').textContent,a:$('i-a').textContent},img=$('i-img'),shot=$('i-s');
+function show(i){const d=keys[i].userData.d;if(!d)return;info.style.setProperty('--kc',CAT[d.c][1]);info.style.setProperty('--kt',CAT[d.c][2]);$('i-y').textContent=d.s;$('i-c').textContent=CAT[d.c][0];$('i-k').textContent=d.e;$('i-n').textContent=d.n;$('i-d').textContent=d.d;const a=$('i-a');a.textContent=d.l+' →';a.href=d.u;
+  shot.classList.remove('has');if(d.g){img.onload=()=>{if(sel===i)shot.classList.add('has')};img.src='img/proyectos/'+d.g+'.jpg';img.alt='Pantalla de '+d.n;if(img.complete&&img.naturalWidth)shot.classList.add('has')}}
+function reset(){info.style.removeProperty('--kc');info.style.removeProperty('--kt');shot.classList.remove('has');$('i-y').textContent='T';$('i-c').textContent=def.c;$('i-k').textContent=def.k;$('i-n').textContent=def.n;$('i-d').textContent=def.d;const a=$('i-a');a.textContent=def.a;a.href='#catalogo'}
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function setPower(on,user){pt=on?1:0;B.updateMatrixWorld(true);keys[PW].getWorldPosition(v3);v3.project(cam);const c=cv.getBoundingClientRect(),h=hero.getBoundingClientRect();
+  hero.style.setProperty('--fx',((v3.x*.5+.5)*c.width+c.left-h.left)+'px');hero.style.setProperty('--fy',((-v3.y*.5+.5)*c.height+c.top-h.top)+'px');
+  hero.classList.toggle('on',!!on);pwb.setAttribute('aria-pressed',!!on);pwb.lastElementChild.textContent=on?(fine?'Encendido · toca o teclea una letra':'Encendido · toca una tecla'):'Presiona para encender';pulse[PW]=1;
+  if(user){thock(on?150:110,.12);if(on)setTimeout(()=>thock(300,.16,.1),90)}
+  if(!on){sel=-1;reset()}else last=performance.now()-1900}
+function choose(i){touched=true;last=performance.now();pulse[i]=1;if(i===PW){setPower(!pt,true);return}if(!pt)setPower(true,true);sel=i;show(i);thock(170+Math.random()*50)}
+function pick(e){const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(keys,true)[0];return h?h.object.userData.i:-1}
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hov=pick(e);cv.style.cursor=hov>=0?'pointer':'';if(hov>=0&&hov!==PW&&pt&&hov!==sel){sel=hov;show(sel)}if(hov>=0)last=performance.now()});
+cv.addEventListener('pointerleave',()=>{hov=-1});
+cv.addEventListener('click',e=>{const i=pick(e);if(i>=0)choose(i)});
+pwb.addEventListener('click',()=>{touched=true;setPower(!pt,true)});
+addEventListener('keydown',e=>{if(!vis||e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.key.length!==1||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const ch=e.key.toLowerCase(),c=keys.filter(k=>k.userData.d&&k.userData.d.s[0].toLowerCase()===ch);if(!c.length)return;choose(c[(c.findIndex(k=>k.userData.i===sel)+1)%c.length].userData.i)});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const d=Math.max(16.2/cam.aspect,13);cam.position.set(0,d*.74,d*.67);cam.lookAt(0,-.45,.2);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(now){requestAnimationFrame(frame);if(!vis)return;const t=now/1000;pw+=(pt-pw)*(reduce?1:.05);
+  if(pt&&!reduce&&now-last>3600&&now-cyc>2400){cyc=now;let n=sel;do{n=(n+1)%16}while(n===PW);sel=n;show(n);pulse[n]=1}
+  for(const k of keys){const i=k.userData.i,d=Math.hypot(Math.floor(i/4),i%4-3)/4.3,on=i===PW?1:Math.min(1,Math.max(0,pw*2-d));
+    k.material.color.lerpColors(OFFc,k.userData.on,on);k.userData.leg.material.opacity=i===PW?1:on;pulse[i]*=.88;
+    const tg=(i===hov||i===sel?-.13:0)-pulse[i]*.14;k.userData.y+=(tg-k.userData.y)*.24;k.position.y=.08+k.userData.y}
+  keys[PW].material.emissiveIntensity=pt?.5:.7+.55*Math.sin(t*3.4);under.material.emissiveIntensity=.08+.5*pw;
+  B.rotation.y=-.62+mx*.24+Math.sin(t*.5)*.04;B.rotation.x=my*.1;B.position.y=Math.sin(t*.9)*.06;R.render(S,cam)}
+requestAnimationFrame(frame);
+if(reduce)setPower(true);else{setTimeout(()=>{if(!touched&&!pt)setPower(true)},2300);addEventListener('scroll',()=>{if(!touched&&!pt)setPower(true)},{once:true,passive:true})}
+}
+</script>
+</body>
+</html>

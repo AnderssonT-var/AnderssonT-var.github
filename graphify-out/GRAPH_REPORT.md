@@ -1,7 +1,7 @@
 # Graph Report - anderssont-var.github  (2026-12-11)
 
 ## Corpus Check
-- 482 files · ~1,447,151 words
+- 482 files · ~1,447,444 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 52 file(s) not represented in the graph (top: .ttf 21, .woff2 8, .eot 7)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c166c6be`
+- Built from commit: `86aab79a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1909,10 +1909,10 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `index-Bkby_RM7.js` be split into smaller, more focused modules?**
   _Cohesion score 0.018624526324276386 - nodes in this community are weakly interconnected._
 - **Why does `Wp()` connect `Wp` to `o`, `o`, `dr`, `index-D0ZbCpDb.js`, `Jp`, `qr`, `lv`, `Bt`, `we`, `Bt`, `um`, `cm`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `prueva.js` be split into smaller, more focused modules?**
   _Cohesion score 0.02072829131652661 - nodes in this community are weakly interconnected._
 - **Why does `Agregando()` connect `UserActivityLog` to `J`, `prueva.js`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Should `a` be split into smaller, more focused modules?**
   _Cohesion score 0.08464912280701754 - nodes in this community are weakly interconnected._

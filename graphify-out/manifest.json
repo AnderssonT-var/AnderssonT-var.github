@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "contacto.html": {
-    "mtime": 1796990748.494572,
-    "seen": 1796990756.1307302,
-    "ast_hash": "d1835e6be51c2e138ecc5214c3df868e",
+    "mtime": 1797011288.3462734,
+    "seen": 1797011303.7647974,
+    "ast_hash": "0be34a596681722c6f39f1374def84a3",
     "semantic_hash": ""
   },
   "css/fonts/linecons/index.html": {
@@ -2916,8 +2916,8 @@
     "semantic_hash": ""
   },
   "demos/facmit/index.html": {
-    "mtime": 1797011174.3704178,
-    "seen": 1797011283.5649335,
+    "mtime": 1797011290.1382737,
+    "seen": 1797011303.7648087,
     "ast_hash": "62f5668216008a11ef37a5fcd0f5f54a",
     "semantic_hash": ""
   },
@@ -4968,9 +4968,9 @@
     "semantic_hash": ""
   },
   "desarrollador/index.html": {
-    "mtime": 1796990748.494572,
-    "seen": 1796990756.1311564,
-    "ast_hash": "a3019c07e771aadb5efcbd8486755fe6",
+    "mtime": 1797011290.1102736,
+    "seen": 1797011303.7653115,
+    "ast_hash": "4d5eac9ad3140382fb6f187262075e0c",
     "semantic_hash": ""
   },
   "futuro/indexfuturo.html": {
@@ -4980,15 +4980,15 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796990748.5074584,
-    "seen": 1796990756.1311593,
-    "ast_hash": "a9384d857efbf287183c48e7f643abaa",
+    "mtime": 1797011290.1142735,
+    "seen": 1797011303.765315,
+    "ast_hash": "ae6258d11c7b44264087ca6fb8114683",
     "semantic_hash": ""
   },
   "labs.html": {
-    "mtime": 1796990748.5074584,
-    "seen": 1796990756.1311605,
-    "ast_hash": "fb31445a02e83873625407a282b343c2",
+    "mtime": 1797011290.1142735,
+    "seen": 1797011303.7653162,
+    "ast_hash": "b4f9a8be5abdb0e298ecf42aad94cd39",
     "semantic_hash": ""
   },
   "portfolio-project-1.html": {
@@ -5004,21 +5004,21 @@
     "semantic_hash": ""
   },
   "privacidad-ahorro.html": {
-    "mtime": 1796990748.5074584,
-    "seen": 1796990756.1311662,
-    "ast_hash": "7b8c1a40d8f3410bad0fbb5eacb929dc",
+    "mtime": 1797011290.1142735,
+    "seen": 1797011303.765323,
+    "ast_hash": "b82991f0c65a45a52939fde259f22999",
     "semantic_hash": ""
   },
   "privacidad-calculadora.html": {
-    "mtime": 1796990748.5074584,
-    "seen": 1796990756.1311674,
-    "ast_hash": "dba390f49947f8d57b5f6cd4fbaea4e3",
+    "mtime": 1797011290.1142735,
+    "seen": 1797011303.7653244,
+    "ast_hash": "b76439fe15e420f84c04834d3453deb4",
     "semantic_hash": ""
   },
   "productos.html": {
-    "mtime": 1796990748.5074584,
-    "seen": 1796990756.1311686,
-    "ast_hash": "fa9e5b10f2b4000b4448ac4e0b891e39",
+    "mtime": 1797011290.1142735,
+    "seen": 1797011303.7653258,
+    "ast_hash": "93da92b926f3ca2d6a528ca3ac9efcc1",
     "semantic_hash": ""
   },
   "resume.html": {
@@ -5028,9 +5028,9 @@
     "semantic_hash": ""
   },
   "servicios.html": {
-    "mtime": 1796990748.5074584,
-    "seen": 1796990756.1311707,
-    "ast_hash": "74f792946d0edcea08e0fe52aac2ed64",
+    "mtime": 1797011290.1142735,
+    "seen": 1797011303.765328,
+    "ast_hash": "79ff09a05379bfa097a4fb6ce6012162",
     "semantic_hash": ""
   },
   "demos/gestor/Files/Ecosistemas_del_Ecuador.pdf": {
@@ -5514,86 +5514,86 @@
     "semantic_hash": ""
   },
   "demos/facmit/img/agregar.jpg": {
-    "mtime": 1797010469.8942442,
-    "seen": 1797011283.565655,
+    "mtime": 1797011290.1302736,
+    "seen": 1797011303.765443,
     "ast_hash": "27db651bb32f04c6e53633700e4ab0a1",
     "semantic_hash": ""
   },
   "demos/facmit/img/anulacion.jpg": {
-    "mtime": 1797010469.9062443,
-    "seen": 1797011283.5656567,
+    "mtime": 1797011290.1302736,
+    "seen": 1797011303.7654445,
     "ast_hash": "6ef3cfd33bacb6af3a81ccf2edf4bb6b",
     "semantic_hash": ""
   },
   "demos/facmit/img/autorizaciones.jpg": {
-    "mtime": 1797010469.9182444,
-    "seen": 1797011283.565658,
+    "mtime": 1797011290.1342735,
+    "seen": 1797011303.7654464,
     "ast_hash": "11e93321928ae94ac0bdd66073329b7e",
     "semantic_hash": ""
   },
   "demos/facmit/img/autorrelleno.jpg": {
-    "mtime": 1797010469.9342442,
-    "seen": 1797011283.5656602,
+    "mtime": 1797011290.1342735,
+    "seen": 1797011303.765448,
     "ast_hash": "638ba74e622833d34840fad5f638c7aa",
     "semantic_hash": ""
   },
   "demos/facmit/img/factura.jpg": {
-    "mtime": 1797010469.9462442,
-    "seen": 1797011283.5656617,
+    "mtime": 1797011290.1342735,
+    "seen": 1797011303.7654498,
     "ast_hash": "0e14164be1226d6ec54807a58a23553b",
     "semantic_hash": ""
   },
   "demos/facmit/img/guia.jpg": {
-    "mtime": 1797010469.9542444,
-    "seen": 1797011283.5656633,
+    "mtime": 1797011290.1342735,
+    "seen": 1797011303.7654517,
     "ast_hash": "5b040166b9c2ce310f4a6c4bf8421444",
     "semantic_hash": ""
   },
   "demos/facmit/img/inicio.jpg": {
-    "mtime": 1797010469.9662442,
-    "seen": 1797011283.565665,
+    "mtime": 1797011290.1342735,
+    "seen": 1797011303.765453,
     "ast_hash": "9ba525406ff84906316f78b281c8e32c",
     "semantic_hash": ""
   },
   "demos/facmit/img/login.jpg": {
-    "mtime": 1797010469.9742444,
-    "seen": 1797011283.5656667,
+    "mtime": 1797011290.1342735,
+    "seen": 1797011303.7654543,
     "ast_hash": "fc7e5f6b6e3b618385ded2bf15c292ec",
     "semantic_hash": ""
   },
   "demos/facmit/img/produccion.jpg": {
-    "mtime": 1797010469.9902444,
-    "seen": 1797011283.565668,
+    "mtime": 1797011290.1342735,
+    "seen": 1797011303.7654562,
     "ast_hash": "c1742b97222e93454867fb62defbe2cc",
     "semantic_hash": ""
   },
   "demos/facmit/img/reportes.jpg": {
-    "mtime": 1797010469.9982443,
-    "seen": 1797011283.5656698,
+    "mtime": 1797011290.1382737,
+    "seen": 1797011303.7654579,
     "ast_hash": "ea6ab8281ae21bbbd5d9aead710be4f0",
     "semantic_hash": ""
   },
   "demos/facmit/img/respaldos.jpg": {
-    "mtime": 1797010470.0142443,
-    "seen": 1797011283.5656714,
+    "mtime": 1797011290.1382737,
+    "seen": 1797011303.7654593,
     "ast_hash": "f97bc997f4019ae7b0c52d1b5067714c",
     "semantic_hash": ""
   },
   "demos/facmit/img/retencion.jpg": {
-    "mtime": 1797010470.0302444,
-    "seen": 1797011283.565673,
+    "mtime": 1797011290.1382737,
+    "seen": 1797011303.7654607,
     "ast_hash": "e83a645b93b18fe7a31798becd04bc41",
     "semantic_hash": ""
   },
   "demos/facmit/img/ride.jpg": {
-    "mtime": 1797010470.0462444,
-    "seen": 1797011283.5656748,
+    "mtime": 1797011290.1382737,
+    "seen": 1797011303.765462,
     "ast_hash": "662298f3a57a1c06f08c4c3f15f963b3",
     "semantic_hash": ""
   },
   "demos/facmit/img/usuarios.jpg": {
-    "mtime": 1797010470.0622442,
-    "seen": 1797011283.5656762,
+    "mtime": 1797011290.1382737,
+    "seen": 1797011303.765464,
     "ast_hash": "4426115917ba4b481ee139e0e9b2a22f",
     "semantic_hash": ""
   },
@@ -9126,15 +9126,15 @@
     "semantic_hash": ""
   },
   "assets/sitio.css": {
-    "mtime": 1796990748.494572,
-    "seen": 1796990756.1299837,
-    "ast_hash": "4d08c03d5025f1f17b5e4f9caf7a6063",
+    "mtime": 1797011288.3462734,
+    "seen": 1797011303.7639563,
+    "ast_hash": "eb72398c2155957434c467e3efc4a99b",
     "semantic_hash": ""
   },
   "assets/sitio.js": {
-    "mtime": 1796990748.494572,
-    "seen": 1796990756.1299863,
-    "ast_hash": "888727fa734e3f1f08cea5625aecc2d0",
+    "mtime": 1797011288.3462734,
+    "seen": 1797011303.7639596,
+    "ast_hash": "c1df374bd87fd408a1176f5e516114ee",
     "semantic_hash": ""
   }
 }

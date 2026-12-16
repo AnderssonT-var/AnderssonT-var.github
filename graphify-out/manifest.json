@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "contacto.html": {
-    "mtime": 1797011288.3462734,
-    "seen": 1797011303.7647974,
-    "ast_hash": "0be34a596681722c6f39f1374def84a3",
+    "mtime": 1797446713.5394526,
+    "seen": 1797446720.4583783,
+    "ast_hash": "9b4c97bdd968063568cb0f2cac1de507",
     "semantic_hash": ""
   },
   "css/fonts/linecons/index.html": {
@@ -2916,9 +2916,9 @@
     "semantic_hash": ""
   },
   "demos/facmit/index.html": {
-    "mtime": 1797311204.3459315,
-    "seen": 1797311206.0262449,
-    "ast_hash": "6cde2f189100f74f0229c97625d5bdb6",
+    "mtime": 1797446713.5714526,
+    "seen": 1797446720.4583886,
+    "ast_hash": "8cdf066fa7691a7b127c32d9c48b3f77",
     "semantic_hash": ""
   },
   "demos/fitcoach/index.html": {
@@ -4968,9 +4968,9 @@
     "semantic_hash": ""
   },
   "desarrollador/index.html": {
-    "mtime": 1797011290.1102736,
-    "seen": 1797011303.7653115,
-    "ast_hash": "4d5eac9ad3140382fb6f187262075e0c",
+    "mtime": 1797446713.5434525,
+    "seen": 1797446720.4588466,
+    "ast_hash": "3d4197cb7af93a9b1772a1267d392f01",
     "semantic_hash": ""
   },
   "futuro/indexfuturo.html": {
@@ -4980,15 +4980,15 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797011290.1142735,
-    "seen": 1797011303.765315,
-    "ast_hash": "ae6258d11c7b44264087ca6fb8114683",
+    "mtime": 1797446713.5522683,
+    "seen": 1797446720.458849,
+    "ast_hash": "b6155b3b5645e3d69b211ef71c671e19",
     "semantic_hash": ""
   },
   "labs.html": {
-    "mtime": 1797011290.1142735,
-    "seen": 1797011303.7653162,
-    "ast_hash": "b4f9a8be5abdb0e298ecf42aad94cd39",
+    "mtime": 1797446713.5522683,
+    "seen": 1797446720.4588504,
+    "ast_hash": "ecbfb453163c7aecde9a5c7ad31b5f75",
     "semantic_hash": ""
   },
   "portfolio-project-1.html": {
@@ -5004,21 +5004,21 @@
     "semantic_hash": ""
   },
   "privacidad-ahorro.html": {
-    "mtime": 1797011290.1142735,
-    "seen": 1797011303.765323,
-    "ast_hash": "b82991f0c65a45a52939fde259f22999",
+    "mtime": 1797446713.5522683,
+    "seen": 1797446720.4588556,
+    "ast_hash": "f19b729f7a9e04f2c9e6459c5a9fae35",
     "semantic_hash": ""
   },
   "privacidad-calculadora.html": {
-    "mtime": 1797011290.1142735,
-    "seen": 1797011303.7653244,
-    "ast_hash": "b76439fe15e420f84c04834d3453deb4",
+    "mtime": 1797446713.5522683,
+    "seen": 1797446720.458857,
+    "ast_hash": "215a5d5400e94f283292e75d76bf10b1",
     "semantic_hash": ""
   },
   "productos.html": {
-    "mtime": 1797011290.1142735,
-    "seen": 1797011303.7653258,
-    "ast_hash": "93da92b926f3ca2d6a528ca3ac9efcc1",
+    "mtime": 1797446713.5522683,
+    "seen": 1797446720.4588585,
+    "ast_hash": "a7ddf8b807f6793c151b6f3d2d46b91d",
     "semantic_hash": ""
   },
   "resume.html": {
@@ -5028,9 +5028,9 @@
     "semantic_hash": ""
   },
   "servicios.html": {
-    "mtime": 1797011290.1142735,
-    "seen": 1797011303.765328,
-    "ast_hash": "79ff09a05379bfa097a4fb6ce6012162",
+    "mtime": 1797446713.5554526,
+    "seen": 1797446720.458861,
+    "ast_hash": "326340c6388a83e117e6b5dd44e0248f",
     "semantic_hash": ""
   },
   "demos/gestor/Files/Ecosistemas_del_Ecuador.pdf": {
@@ -9141,6 +9141,30 @@
     "mtime": 1797111804.9945707,
     "seen": 1797111825.8117597,
     "ast_hash": "28cad94678bdafbbdc921b1cdd18545b",
+    "semantic_hash": ""
+  },
+  "tovel-pdf/index.html": {
+    "mtime": 1797446713.5554526,
+    "seen": 1797446720.4588628,
+    "ast_hash": "79d978c2e677bae01c6dcdbf23698118",
+    "semantic_hash": ""
+  },
+  "img/tovel-pdf/cedula.webp": {
+    "mtime": 1797446713.5474524,
+    "seen": 1797446720.459859,
+    "ast_hash": "612c6f706d3bad43179f90e8f699ac36",
+    "semantic_hash": ""
+  },
+  "img/tovel-pdf/comandos.webp": {
+    "mtime": 1797446713.5522683,
+    "seen": 1797446720.4598603,
+    "ast_hash": "b9f1e40531f48c5ffc60ee39d1117c06",
+    "semantic_hash": ""
+  },
+  "img/tovel-pdf/visor.webp": {
+    "mtime": 1797446713.5522683,
+    "seen": 1797446720.4598615,
+    "ast_hash": "e530bede15900930ae113535600a9d3a",
     "semantic_hash": ""
   }
 }

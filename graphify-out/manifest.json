@@ -2916,9 +2916,9 @@
     "semantic_hash": ""
   },
   "demos/facmit/index.html": {
-    "mtime": 1797994637.039121,
-    "seen": 1797997139.1106017,
-    "ast_hash": "c49bea166e9e4f68e65241078cf56d00",
+    "mtime": 1798110498.1535816,
+    "seen": 1798171406.6549907,
+    "ast_hash": "5c1022376ffe5ef08ba059be974be73b",
     "semantic_hash": ""
   },
   "demos/fitcoach/index.html": {
@@ -9279,6 +9279,12 @@
     "mtime": 1797994637.0448434,
     "seen": 1797997139.1127517,
     "ast_hash": "9bf2e8e5c0680c2ce211ffcf2424ac9e",
+    "semantic_hash": ""
+  },
+  "robots.txt": {
+    "mtime": 1798171402.4559326,
+    "seen": 1798171406.6558816,
+    "ast_hash": "932477737d2a9a3879ff64a5ca878d84",
     "semantic_hash": ""
   }
 }

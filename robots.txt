@@ -1,0 +1,6 @@
+# Tovel · tovelsoftware.com
+# Las pantallas internas de las demos ya llevan su propia etiqueta noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://tovelsoftware.com/sitemap.xml

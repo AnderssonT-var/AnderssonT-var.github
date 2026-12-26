@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "contacto.html": {
-    "mtime": 1797996917.049254,
-    "seen": 1797997139.1105902,
-    "ast_hash": "83977dd177fa93d2f2675adc9e921ae6",
+    "mtime": 1798315159.72233,
+    "seen": 1798315355.4600182,
+    "ast_hash": "c29ee534029a20cdf16051177d210f21",
     "semantic_hash": ""
   },
   "css/fonts/linecons/index.html": {
@@ -2916,9 +2916,9 @@
     "semantic_hash": ""
   },
   "demos/facmit/index.html": {
-    "mtime": 1798110498.1535816,
-    "seen": 1798171406.6549907,
-    "ast_hash": "5c1022376ffe5ef08ba059be974be73b",
+    "mtime": 1798315159.6583302,
+    "seen": 1798315355.4600255,
+    "ast_hash": "c4d40c18ce80f1d323796b30bc67779b",
     "semantic_hash": ""
   },
   "demos/fitcoach/index.html": {
@@ -4968,9 +4968,9 @@
     "semantic_hash": ""
   },
   "desarrollador/index.html": {
-    "mtime": 1797996917.0503094,
-    "seen": 1797997139.1112206,
-    "ast_hash": "6bbde98770f1830f5820d5c423d95d3d",
+    "mtime": 1798315159.72233,
+    "seen": 1798315355.4604344,
+    "ast_hash": "f26ebf769b03f68d3113dffd3e0bfa91",
     "semantic_hash": ""
   },
   "futuro/indexfuturo.html": {
@@ -4980,15 +4980,15 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797996917.0490518,
-    "seen": 1797997139.111225,
-    "ast_hash": "ba0535fd6a93a60cb95541ee37d64d68",
+    "mtime": 1798315159.72233,
+    "seen": 1798315355.460437,
+    "ast_hash": "4a2059fdf96cb1e437acd2ca1939c21b",
     "semantic_hash": ""
   },
   "labs.html": {
-    "mtime": 1797996917.0487144,
-    "seen": 1797997139.1112266,
-    "ast_hash": "cac751e6b15a15ad0aa96c3e804bd135",
+    "mtime": 1798315159.72233,
+    "seen": 1798315355.460438,
+    "ast_hash": "95e609fde9ea494085aff73b77d18fdb",
     "semantic_hash": ""
   },
   "portfolio-project-1.html": {
@@ -5004,21 +5004,21 @@
     "semantic_hash": ""
   },
   "privacidad-ahorro.html": {
-    "mtime": 1797996917.0498025,
-    "seen": 1797997139.1112354,
-    "ast_hash": "6bb5c730fbe26ad116b1109e7197bce9",
+    "mtime": 1798315159.72233,
+    "seen": 1798315355.4604428,
+    "ast_hash": "b09cbab8494434efd6be7fd5a483fa21",
     "semantic_hash": ""
   },
   "privacidad-calculadora.html": {
-    "mtime": 1797996917.0483303,
-    "seen": 1797997139.111237,
-    "ast_hash": "e25a26a4d6c4cb5885cd973a620401eb",
+    "mtime": 1798315159.7263303,
+    "seen": 1798315355.460444,
+    "ast_hash": "ead9a677557d9da159452327fd6473a9",
     "semantic_hash": ""
   },
   "productos.html": {
-    "mtime": 1797996917.0500169,
-    "seen": 1797997139.111239,
-    "ast_hash": "0f68a7c61ecb353dd9062acb06675f2b",
+    "mtime": 1798315167.8054044,
+    "seen": 1798315355.460445,
+    "ast_hash": "3358964b8cf11ed287372e7fdc6939b0",
     "semantic_hash": ""
   },
   "resume.html": {
@@ -5028,9 +5028,9 @@
     "semantic_hash": ""
   },
   "servicios.html": {
-    "mtime": 1797996917.0495577,
-    "seen": 1797997139.111243,
-    "ast_hash": "80c41f0d3c0dcd531bb2259639b697ed",
+    "mtime": 1798315159.7263303,
+    "seen": 1798315355.4604487,
+    "ast_hash": "b5c7d41e356447687439b71b351c9376",
     "semantic_hash": ""
   },
   "demos/gestor/Files/Ecosistemas_del_Ecuador.pdf": {
@@ -9126,9 +9126,9 @@
     "semantic_hash": ""
   },
   "assets/sitio.css": {
-    "mtime": 1797996917.0464377,
-    "seen": 1797997139.109642,
-    "ast_hash": "47e419f8425ef677cd11a187ac71072b",
+    "mtime": 1798315159.72233,
+    "seen": 1798315355.459443,
+    "ast_hash": "002bfc1e57f09b3f6131b9d19180afb2",
     "semantic_hash": ""
   },
   "assets/sitio.js": {
@@ -9144,9 +9144,9 @@
     "semantic_hash": ""
   },
   "tovel-pdf/index.html": {
-    "mtime": 1797996917.0505874,
-    "seen": 1797997139.111248,
-    "ast_hash": "d4eab4102742a72ffb023243b88dfa62",
+    "mtime": 1798315159.7263303,
+    "seen": 1798315355.460452,
+    "ast_hash": "55bedaf9fd056b984e64f5ef8c89ecda",
     "semantic_hash": ""
   },
   "img/tovel-pdf/cedula.webp": {
@@ -9234,9 +9234,9 @@
     "semantic_hash": ""
   },
   "tovel-pc-suite/index.html": {
-    "mtime": 1797996917.051211,
-    "seen": 1797997139.1112452,
-    "ast_hash": "c57bb3842f54903cdf04a4ea80e6b932",
+    "mtime": 1798315159.7263303,
+    "seen": 1798315355.4604497,
+    "ast_hash": "b52d570953d78cb9f69d64b00ad6c566",
     "semantic_hash": ""
   },
   "img/apps/tovel-pc-suite.webp": {
@@ -9285,6 +9285,12 @@
     "mtime": 1798171402.4559326,
     "seen": 1798171406.6558816,
     "ast_hash": "932477737d2a9a3879ff64a5ca878d84",
+    "semantic_hash": ""
+  },
+  "img/tovel-pc-suite/duplicados.webp": {
+    "mtime": 1798315159.6583302,
+    "seen": 1798315355.4612837,
+    "ast_hash": "c4847c26cf811389cd5734fed67b8bae",
     "semantic_hash": ""
   }
 }

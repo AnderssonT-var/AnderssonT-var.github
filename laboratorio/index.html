@@ -113,9 +113,12 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--or);height:28px}
 <li><code>delay(milisegundos)</code>: espera. <code>millis()</code>: tiempo desde que arrancó.</li>
 <li><code>Serial.println(valor)</code>: escribe en el monitor.</li>
 <li>También: <code>map</code>, <code>constrain</code>, <code>random</code>, <code>tone</code>, <code>noTone</code>, <code>if</code>, <code>for</code>, <code>while</code> y funciones propias.</li>
+<li>Servo: <code>Servo motor;</code> <code>motor.attach(9);</code> <code>motor.write(90);</code></li>
+<li>Pantalla: <code>LiquidCrystal_I2C pantalla(0x27, 16, 2);</code> <code>pantalla.init();</code> <code>pantalla.setCursor(0, 1);</code> <code>pantalla.print("Hola");</code> <code>pantalla.clear();</code></li>
+<li>Distancia: <code>pulseIn(eco, HIGH) / 58</code> da los centímetros.</li>
 <li>La pata 13 es la luz que trae la placa.</li></ul></details>
 <button class="cerrar" data-x>Cerrar</button></div></div>
-<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 3. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
+<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 3.1. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
   <div class="ej"><button id="mCompartir"><b>Compartir este circuito</b><small>Copia un enlace que abre el mismo circuito</small></button><button id="mBorrar"><b>Mesa vacía</b><small>Quita todas las piezas</small></button>
   <button id="mAyuda"><b>Cómo se usa</b><small>Toca una pieza de abajo para ponerla. Arrástrala para moverla. Toca un punto blanco y luego otro para unirlos con un cable. Toca una pieza para cambiar su valor, girarla o borrarla.</small></button></div>
   <p style="margin-top:14px">Es un simulador para aprender: no reemplaza las medidas ni la seguridad de un circuito real. Desarrollado por A.T.</p><button class="cerrar" data-x>Cerrar</button></div></div>
@@ -200,11 +203,16 @@ function runtime(){
     random:(a,b)=>b===undefined?Math.floor(Math.random()*a):a+Math.floor(Math.random()*(b-a)),
     min:Math.min,max:Math.max,abs:Math.abs,sqrt:Math.sqrt,pow:Math.pow,round:Math.round,floor:Math.floor,
     Serial:{begin(){},print:x=>P({k:'s',t:String(x)}),println:x=>P({k:'s',t:(x===undefined?'':String(x))+'\n'})},
+    delayMicroseconds:()=>new Promise(r=>setTimeout(r,0)),
+    pulseIn:p=>new Promise(r=>setTimeout(()=>r(Math.round((IN[p]||0)/5*400)*58),30)),
+    Servo:class{attach(p){this.p=+p;P({k:'sv',p:this.p,a:this.a===undefined?90:this.a})}write(a){this.a=Math.max(0,Math.min(180,+a||0));if(this.p!==undefined)P({k:'sv',p:this.p,a:this.a})}read(){return this.a||0}detach(){}},
+    LiquidCrystal_I2C:class{constructor(){this.r=[' '.repeat(16),' '.repeat(16)];this.c=0;this.y=0;this.b=1}init(){this.s()}begin(){this.s()}backlight(){this.b=1;this.s()}noBacklight(){this.b=0;this.s()}clear(){this.r=[' '.repeat(16),' '.repeat(16)];this.c=this.y=0;this.s()}setCursor(c,y){this.c=c|0;this.y=y?1:0}print(x){for(const ch of String(x)){if(this.c>=0&&this.c<16){const r=this.r[this.y];this.r[this.y]=r.slice(0,this.c)+ch+r.slice(this.c+1)}this.c++}this.s()}s(){P({k:'lcd',t:this.r,b:this.b})}},
     __c:()=>(++n%500?0:new Promise(r=>setTimeout(r,0)))});
   const MOD='(?:(?:const|static|volatile|unsigned)\\s+)*',TY='(?:void|int|long|float|double|bool|boolean|byte|char|String|word|uint8_t|uint16_t|uint32_t)(?:\\s+(?:long|int))?';
   function tr(s){
     s=s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'').replace(/^\s*#include.*$/gm,'').replace(/^\s*#define\s+(\w+)\s+(.+?)\s*$/gm,'const $1=$2;');
-    const fns=['delay','pinMode'];for(const m of s.matchAll(new RegExp('\\b'+MOD+TY+'\\s+(\\w+)\\s*\\([^)]*\\)\\s*\\{','g')))fns.push(m[1]);
+    s=s.replace(/\b(Servo|LiquidCrystal_I2C)\s+(\w+)\s*(?:\(([^)]*)\))?\s*;/g,'let $2=new $1($3);');
+    const fns=['delay','pinMode','delayMicroseconds','pulseIn'];for(const m of s.matchAll(new RegExp('\\b'+MOD+TY+'\\s+(\\w+)\\s*\\([^)]*\\)\\s*\\{','g')))fns.push(m[1]);
     s=s.replace(new RegExp('(^|[^\\w.])('+fns.join('|')+')\\s*\\(','g'),'$1await $2(');
     s=s.replace(new RegExp('\\b'+MOD+TY+'\\s+(?:await\\s+)?(\\w+)\\s*\\(([^)]*)\\)\\s*\\{','g'),(m,nm,ar)=>'async function '+nm+'('+ar.split(',').map(a=>a.trim().split(/\s+/).pop().replace(/[*&\[\]]/g,'')).filter(a=>a&&a!=='void').join(',')+'){');
     s=s.replace(/\(\s*(?:int|long|byte)\s*\)/g,'Math.trunc').replace(/\(\s*(?:float|double)\s*\)/g,'');
@@ -224,11 +232,13 @@ const escH=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}
 const errEs=s=>s.replace(/^(\w+) is not defined$/,'«$1» no existe. Revisa si está bien escrito.').replace(/^Unexpected token '?(.+?)'?$/,'Hay un símbolo que no va: $1').replace(/^Unexpected identifier '?(.+?)'?$/,'Falta algo antes de «$1» (quizá un punto y coma).').replace(/^Unexpected end of input$/,'Falta cerrar una llave } o un paréntesis.').replace(/^missing \) after argument list$/,'Falta cerrar un paréntesis.');
 function parar(id){const P=PROG[id];if(P){P.fr.remove();delete PROG[id]}}
 function subir(c){parar(c.id);const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts');fr.setAttribute('aria-hidden','true');fr.style.display='none';fr.srcdoc=RUN;
-  const P=PROG[c.id]={fr,v:{},m:{},log:'',err:''};fr.onload=()=>{try{fr.contentWindow.postMessage({code:String(c.code||'')},'*')}catch(e){}};document.body.appendChild(fr);sucio=true;monitor()}
+  const P=PROG[c.id]={fr,v:{},m:{},sm:{},log:'',err:''};fr.onload=()=>{try{fr.contentWindow.postMessage({code:String(c.code||'')},'*')}catch(e){}};document.body.appendChild(fr);sucio=true;monitor()}
 function monitor(){const P=PROG[codId],m=$('#mon');if(!m)return;m.textContent=P&&P.log?P.log:'Aquí aparece lo que el programa escribe con Serial.println().';m.scrollTop=m.scrollHeight}
 addEventListener('message',e=>{for(const id in PROG){const P=PROG[id];if(e.source!==P.fr.contentWindow)continue;const d=e.data||{},pin=d.p|0;
   if(d.k==='m'&&pin>=0&&pin<20){if(P.m[pin]!==d.m){P.m[pin]=d.m===1?1:d.m===2?2:0;sucio=true}}
-  else if(d.k==='w'&&pin>=0&&pin<20){const v=Math.max(0,Math.min(5,+d.v||0));if(P.v[pin]!==v||P.m[pin]!==1){P.v[pin]=v;P.m[pin]=1;sucio=true}}
+  else if(d.k==='w'&&pin>=0&&pin<20){const v=Math.max(0,Math.min(5,+d.v||0));delete P.sm[pin];if(P.v[pin]!==v||P.m[pin]!==1){P.v[pin]=v;P.m[pin]=1;sucio=true}}
+  else if(d.k==='sv'&&pin>=0&&pin<20){P.v[pin]=Math.max(0,Math.min(180,+d.a||0))/180*5;P.m[pin]=1;P.sm[pin]=1;sucio=true}
+  else if(d.k==='lcd'&&Array.isArray(d.t)){P.lcd={t:[0,1].map(i=>String(d.t[i]||'').slice(0,16)),b:d.b?1:0};sucio=true}
   else if(d.k==='s'){P.log=(P.log+String(d.t)).slice(-3000);if(+id===codId)monitor()}
   else if(d.k==='e'){P.err=errEs(String(d.t).slice(0,200));P.log=(P.log+'\n⚠ '+P.err+'\n').slice(-3000);sucio=true;if(+id===codId)monitor()}}});
 function placas(){for(const id in PROG)if(!byId(+id))parar(id);
@@ -245,17 +255,28 @@ void loop() {
   delay(500);
 }
 `;
+const dcm=c=>Math.round(2+c.x*198);
+Object.assign(D,{
+ servo:{n:'Servo',t:[[-20,40],[0,40],[20,40]],p:{},
+  d:c=>{const a=c.sa===undefined?90:c.sa;return `<path d="M-20 40V14M0 40V14M20 40V14" ${leg}/><rect x="-34" y="-30" width="68" height="46" rx="8" fill="#101014"/><rect x="-44" y="-12" width="88" height="8" rx="3" fill="#2A2A33"/><circle cy="-12" r="13" fill="#2A2A33"/><g transform="rotate(${a-90} 0 -12)"><rect x="-5" y="-52" width="10" height="46" rx="5" fill="#F5F5F7" stroke="#B9B9C6" stroke-width="1.5"/><circle cy="-44" r="2" fill="#B9B9C6"/></g><circle cy="-12" r="4" fill="#F2542D"/><text y="10" class="s w">${Math.round(a)}°</text><text x="-20" y="56" class="s" fill="#F2542D">S</text><text y="56" class="s">+</text><text x="20" y="56" class="s">−</text>`}},
+ dist:{n:'Sensor de distancia',t:[[-30,40],[-10,40],[10,40],[30,40]],p:{x:.3},
+  d:c=>`<path d="M-30 40V14M-10 40V14M10 40V14M30 40V14" ${leg}/><rect x="-46" y="-30" width="92" height="46" rx="8" fill="#1F4E8C"/><circle cx="-22" cy="-8" r="15" fill="#D9D9E0" stroke="#8A8A98" stroke-width="2"/><circle cx="22" cy="-8" r="15" fill="#D9D9E0" stroke="#8A8A98" stroke-width="2"/><circle cx="-22" cy="-8" r="8" fill="#8A8A98"/><circle cx="22" cy="-8" r="8" fill="#8A8A98"/>${c.pw?`<path d="M-12-46q12-8 24 0M-20-56q20-12 40 0" stroke="#F2542D" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="${.5+.5*Math.sin(performance.now()/160)}"/>`:''}<text y="-66" class="s">${dcm(c)} cm</text><text x="-30" y="56" class="s" style="font-size:7px">VCC</text><text x="-10" y="56" class="s" style="font-size:7px">Trig</text><text x="10" y="56" class="s" style="font-size:7px">Eco</text><text x="30" y="56" class="s" style="font-size:7px">GND</text>`},
+ pant:{n:'Pantalla',t:[[-30,60],[-10,60],[10,60],[30,60]],p:{},
+  ic:'<rect x="-58" y="-30" width="116" height="60" rx="9" fill="#101014"/><rect x="-48" y="-20" width="96" height="40" rx="5" fill="#CFE8A9"/><path d="M-40-6h60M-40 8h36" stroke="#1B2A12" stroke-width="5" stroke-dasharray="6 3"/>',
+  d:(c,o)=>{const L=o&&o.lcd,on=o&&o.pw&&(!L||L.b),tx=i=>L?escH(L.t[i]).replace(/ /g,'\u00a0'):'';return `${sel&&sel.c===c.id&&c.id?'<rect x="-104" y="-54" width="208" height="128" rx="16" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>':''}<path d="M-30 60V40M-10 60V40M10 60V40M30 60V40" ${leg}/><rect x="-96" y="-46" width="192" height="92" rx="10" fill="#101014"/><rect x="-86" y="-34" width="172" height="56" rx="6" fill="${on?'#CFE8A9':'#46523F'}"/>${on?'<rect x="-86" y="-34" width="172" height="56" rx="6" fill="#CFE8A9" opacity=".35" filter="url(#glow)"/>':''}<text x="-78" y="-12" style="text-anchor:start;font:700 15px ui-monospace,Menlo,Consolas,monospace" fill="#1B2A12" textLength="${L?156:0}" lengthAdjust="spacingAndGlyphs">${tx(0)}</text><text x="-78" y="10" style="text-anchor:start;font:700 15px ui-monospace,Menlo,Consolas,monospace" fill="#1B2A12" textLength="${L?156:0}" lengthAdjust="spacingAndGlyphs">${tx(1)}</text>${['GND','VCC','SDA','SCL'].map((l,k)=>`<text x="${-30+20*k}" y="36" class="s w" style="font-size:7px">${l}</text>`).join('')}`}}
+});
 const PTX=[-50,-30,-10,30,50,70],PTL=['5V','GND','GND','A0','A1','A2'];
-D.placa={n:'Placa Tovel',t:[...Array(8)].map((_,k)=>[-70+20*k,-60]).concat(PTX.map(x=>[x,60])),p:{code:COD0},
+D.placa={n:'Placa Tovel',t:[...Array(8)].map((_,k)=>[-70+20*k,-60]).concat(PTX.map(x=>[x,60]),[[-70,60],[10,60]]),p:{code:COD0},
   d:c=>{const P=PROG[c.id]||{v:{},m:{}};let h=sel&&sel.c===c.id&&c.id?'<rect x="-112" y="-78" width="220" height="156" rx="16" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>':'';
-    for(let k=0;k<8;k++)h+=`<path d="M${-70+20*k} -60V-40" ${leg}/>`;PTX.forEach(x=>h+=`<path d="M${x} 60V40" ${leg}/>`);
+    for(let k=0;k<8;k++)h+=`<path d="M${-70+20*k} -60V-40" ${leg}/>`;PTX.concat([-70,10]).forEach(x=>h+=`<path d="M${x} 60V40" ${leg}/>`);
     h+=`<rect x="-104" y="-17" width="20" height="34" rx="4" fill="#B9B9C6"/><rect x="-92" y="-46" width="184" height="92" rx="12" fill="#101014"/><rect x="-92" y="-46" width="184" height="6" rx="3" fill="#F2542D"/><rect x="-80" y="-38" width="160" height="12" rx="3" fill="#2A2A33"/><rect x="-60" y="26" width="140" height="12" rx="3" fill="#2A2A33"/><rect x="-14" y="-12" width="70" height="26" rx="4" fill="#2A2A33"/><text x="21" y="5" class="s w">tovel</text>`;
     for(let k=0;k<8;k++){const on=P.m[k+2]===1&&P.v[k+2]>.2;h+=`<circle cx="${-70+20*k}" cy="-32" r="3.2" fill="${on?'#FFB627':'#55555F'}" ${on?`opacity="${.35+.65*P.v[k+2]/5}"`:''}/><text x="${-70+20*k}" y="-16" class="s w">${k+2}</text>`}
     PTX.forEach((x,k)=>h+=`<circle cx="${x}" cy="32" r="3.2" fill="#55555F"/><text x="${x}" y="22" class="s w" style="font-size:7px">${PTL[k]}</text>`);
+    [[-70,'SDA'],[10,'SCL']].forEach(([x,l])=>h+=`<circle cx="${x}" cy="32" r="3.2" fill="#55555F"/><text x="${x}" y="22" class="s w" style="font-size:7px">${l}</text>`);
     const l13=P.v[13]>.2;h+=`${l13?'<circle cx="-66" cy="6" r="12" fill="#FFB627" opacity=".55" filter="url(#glow)"/>':''}<circle cx="-66" cy="6" r="5" fill="${l13?'#FFB627':'#4A4A55'}"/><text x="-46" y="10" class="s w">13</text><circle cx="-66" cy="-10" r="3.5" fill="${P.err?'#E53935':'#2EB872'}"/>`;
     return h}};
-const ORDEN=['bat','res','led','btn','sw','pot','cap','proto','placa','dio','npn','ldr','ntc','rele','rgb','foco','mot','zum','vol','amp'];
-const BB={bat:[-36,-54,36,58],res:[-28,-16,28,16],btn:[-28,-18,28,18],sw:[-30,-16,30,16],dio:[-26,-14,26,14],pot:[-30,-30,30,22],vol:[-56,-42,56,26],amp:[-56,-42,56,26]},BBD=[-28,-38,28,20];BB.placa=[-96,-66,96,66];
+const ORDEN=['bat','res','led','btn','sw','pot','cap','proto','placa','servo','dist','pant','dio','npn','ldr','ntc','rele','rgb','foco','mot','zum','vol','amp'];
+const BB={bat:[-36,-54,36,58],res:[-28,-16,28,16],btn:[-28,-18,28,18],sw:[-30,-16,30,16],dio:[-26,-14,26,14],pot:[-30,-30,30,22],vol:[-56,-42,56,26],amp:[-56,-42,56,26]},BBD=[-28,-38,28,20];BB.placa=[-96,-66,96,66];BB.pant=[-98,-48,98,60];BB.servo=[-36,-56,36,40];BB.dist=[-48,-32,48,40];
 const rot=(c,x,y)=>{const r=(c.rot||0)*Math.PI/2,co=Math.round(Math.cos(r)),si=Math.round(Math.sin(r));return[x*co-y*si,x*si+y*co]};
 const caja=c=>{const b=BB[c.type]||BBD,[x0,y0]=rot(c,b[0],b[1]),[x1,y1]=rot(c,b[2],b[3]);return[c.x+Math.min(x0,x1),c.y+Math.min(y0,y1),c.x+Math.max(x0,x1),c.y+Math.max(y0,y1)]};
 const salida=(c,i)=>{if(c.type==='proto')return[0,(i/PC|0)<7?-1:1];if(c.type==='placa')return rot(c,0,D.placa.t[i][1]<0?-1:1);const [x,y]=D[c.type].t[i];return rot(c,...(c.type==='bat'?[0,-1]:y>=20?[0,1]:x<0?[-1,0]:[1,0]))};
@@ -274,7 +295,8 @@ function resolver(dt){
   for(const w of S.w){const a=byId(w.a),b=byId(w.b);if(a&&b)links.push([nodo(a,w.ai),nodo(b,w.bi),w])}
   if(prot.length)for(const c of S.c)D[c.type].t.forEach((_,i)=>{const [x,y]=tpos(c,i);for(const pb of prot){const col=Math.round((x-pb.x)/20),r=PY.indexOf(Math.round(y-pb.y));if(r>=0&&col>=0&&col<PC&&Math.abs(x-pb.x-col*20)<3)links.push([idx[c.id+':'+i],tira(pb,r*PC+col),null])}});
   if(!N){out={};msgs=[];return}
-  let pwm=false;for(const c of S.c)if(c.type==='placa'){const P=PROG[c.id];if(!P)continue;P.e=P.e||{};P.ac=P.ac||{};for(const k in P.v){const v=P.v[k];if(v>.01&&v<4.99){pwm=true;P.ac[k]=(P.ac[k]||0)+v/5;if(P.ac[k]>=1){P.ac[k]-=1;P.e[k]=5}else P.e[k]=0}else P.e[k]=v}P.pwm=pwm}
+  const uf=[...Array(N).keys()],fd=a=>{while(uf[a]!==a)a=uf[a]=uf[uf[a]];return a};for(const l of links)uf[fd(l[0])]=fd(l[1]);
+  let pwm=false;for(const c of S.c)if(c.type==='placa'){const P=PROG[c.id];if(!P)continue;P.e=P.e||{};P.ac=P.ac||{};for(const k in P.v){const v=P.v[k];if(P.sm&&P.sm[k])P.e[k]=v;else if(v>.01&&v<4.99){pwm=true;P.ac[k]=(P.ac[k]||0)+v/5;if(P.ac[k]>=1){P.ac[k]-=1;P.e[k]=5}else P.e[k]=0}else P.e[k]=v}P.pwm=pwm}
   let x=new Float64Array(N);const leds=S.c.filter(c=>(c.type==='led'&&!c.q)||c.type==='dio');leds.forEach(l=>l.vd=l.vd||0);const tr=S.c.filter(c=>c.type==='npn');tr.forEach(q=>{q.vbe=q.vbe||0;q.vbc=q.vbc||0});const VT=.02585,IS=1e-14,BF=150,BR=2;
   for(let it=0;it<120;it++){
     const A=Array.from({length:N},()=>new Float64Array(N+1));
@@ -283,8 +305,11 @@ function resolver(dt){
     for(const l of links)R(l[0],l[1],1000);
     for(const c of S.c){if(c.type==='proto')continue;const a=nd(c,0),b=nd(c,1);
       switch(c.type){
-        case'placa':{const P=PROG[c.id]||{v:{},m:{}},g=nd(c,9),v5=nd(c,8);R(g,nd(c,10),1000);R(v5,g,2);I(v5,g,-10);
+        case'placa':{const P=PROG[c.id]||{v:{},m:{}},g=nd(c,9),v5=nd(c,8);R(g,nd(c,10),1000);R(v5,g,2);I(v5,g,-10);R(nd(c,14),g,1e-8);R(nd(c,15),g,1e-8);
           for(let k=0;k<11;k++){const n=nd(c,k<8?k:k+3),pin=k<8?k+2:k+6,m=P.m[pin];if(m===1){R(n,g,1/25);I(n,g,-((P.e||P.v)[pin]||0)/25)}else if(m===2){R(n,v5,1/30000);R(n,g,1e-8)}else R(n,g,1e-8)}break}
+        case'servo':R(a,nd(c,2),1e-6);R(b,nd(c,2),1/250);break;
+        case'dist':{const g=nd(c,3),e=nd(c,2);R(a,g,1/1000);R(b,g,1e-6);if(c.pw){R(e,g,1/1000);I(e,g,-(dcm(c)/400*5)/1000)}else R(e,g,1e-6);break}
+        case'pant':R(b,a,1/500);R(nd(c,2),a,1e-8);R(nd(c,3),a,1e-8);break;
         case'ntc':R(a,b,1/ntcR(c));break;
         case'rele':R(a,b,1/100);if(c.on)R(nd(c,2),nd(c,3),100);break;
         case'rgb':[[0,1.9],[2,2.1],[3,3.0]].forEach(([ti,vf],k)=>{const an=nd(c,ti),vt=.05,is=.02/Math.exp(vf/vt),vd=c.vr[k],e=Math.exp(Math.min(vd,4)/vt),id=is*(e-1),gd=is/vt*e+1e-12;R(an,b,gd);I(an,b,id-gd*vd)});break;
@@ -315,6 +340,9 @@ function resolver(dt){
   for(const c of S.c){if(c.type==='proto'){out[c.id]={};continue}const a=nd(c,0),b=nd(c,1),v=x[a]-x[b],o=out[c.id]={v};
     switch(c.type){
       case'placa':{const g=x[nd(c,9)];o.vin={};for(let k=0;k<11;k++)o.vin[k<8?k+2:k+6]=x[nd(c,k<8?k:k+3)]-g;o.i=(5-(x[nd(c,8)]-g))*2;o.v=x[nd(c,8)]-g;if(o.i>.8)msgs.push(['rd','<b>Corto en la placa.</b> La pata 5V quedó unida a GND casi sin resistencia.']);break}
+      case'servo':{const g=x[nd(c,2)];o.v=x[b]-g;o.i=o.v/250;if(o.v>4)c.st=Math.max(0,Math.min(180,(x[a]-g)/5*180));break}
+      case'dist':{const g=x[nd(c,3)];o.v=x[a]-g;o.i=o.v/1000;const pw=o.v>4;if(pw!==!!c.pw){c.pw=pw;otra=true}break}
+      case'pant':{o.v=x[b]-x[a];o.i=o.v/500;o.pw=o.v>4;o.lcd=null;if(o.pw)for(const q of S.c)if(q.type==='placa'&&fd(nd(c,2))===fd(nd(q,14))&&fd(nd(c,3))===fd(nd(q,15))){const P=PROG[q.id];if(P&&P.lcd)o.lcd=P.lcd}break}
       case'ntc':o.i=v/ntcR(c);o.r=ntcR(c);break;
       case'rele':{o.i=v/100;const n=c.on?Math.abs(o.i)>.02:Math.abs(o.i)>.035;if(n!==c.on){c.on=n;otra=true;c.fx=performance.now()}break}
       case'rgb':{const vf=[1.9,2.1,3.0];o.q=c.vr.map((vd,k)=>Math.max(0,Math.min(1,.02/Math.exp(vf[k]/.05)*(Math.exp(Math.min(vd,4)/.05)-1)/.02)));o.i=(o.q[0]+o.q[1]+o.q[2])*.02;break}
@@ -398,7 +426,7 @@ function dibujar(){animando=false;
   gH.innerHTML=sw&&sw.pts?(()=>{const P=puntos(sw);let h='';for(let i=0;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;if(Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1])>44)h+=`<circle cx="${mx}" cy="${my}" r="6" fill="#fff" stroke="#F2542D" stroke-width="2"/><circle cx="${mx}" cy="${my}" r="17" fill="#000" opacity="0" data-hm="${i}"/>`}
     sw.pts.forEach((q,i)=>h+=`<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#F2542D" stroke="#fff" stroke-width="2.5"/><circle cx="${q[0]}" cy="${q[1]}" r="18" fill="#000" opacity="0" data-h="${i}"/>`);return h})():'';
   const ahora=performance.now();
-  gC.innerHTML=S.c.slice().sort((a,b)=>(b.type==='proto')-(a.type==='proto')).map(c=>{const o=out[c.id]||{},ed=c.t0?Math.min(1,(ahora-c.t0)/260):1,esc=ed<1?.6+.4*(1-(1-ed)**3)+.12*Math.sin(ed*Math.PI):1;if(c.type==='proto')return `<g transform="translate(${c.x},${c.y}) scale(${esc})" data-c="${c.id}">${sel&&sel.c===c.id?`<rect x="-30" y="-30" width="${(PC-1)*20+60}" height="380" rx="18" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>`:''}${D.proto.d(c)}</g>`;return `<g transform="translate(${c.x},${c.y}) rotate(${(c.rot||0)*90}) scale(${esc})" data-c="${c.id}">${efecto(c,o,ahora)}${sel&&sel.c===c.id&&c.type!=='placa'?'<rect x="-62" y="-66" width="124" height="136" rx="16" fill="#F2542D" opacity=".1" stroke="#F2542D" stroke-width="1.5" stroke-dasharray="5 4"/>':''}<rect x="-46" y="-50" width="92" height="96" fill="#000" opacity="0"/>${D[c.type].d(c,o)}</g>`}).join('');
+  gC.innerHTML=S.c.slice().sort((a,b)=>(b.type==='proto')-(a.type==='proto')).map(c=>{const o=out[c.id]||{},ed=c.t0?Math.min(1,(ahora-c.t0)/260):1,esc=ed<1?.6+.4*(1-(1-ed)**3)+.12*Math.sin(ed*Math.PI):1;if(c.type==='proto')return `<g transform="translate(${c.x},${c.y}) scale(${esc})" data-c="${c.id}">${sel&&sel.c===c.id?`<rect x="-30" y="-30" width="${(PC-1)*20+60}" height="380" rx="18" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>`:''}${D.proto.d(c)}</g>`;return `<g transform="translate(${c.x},${c.y}) rotate(${(c.rot||0)*90}) scale(${esc})" data-c="${c.id}">${efecto(c,o,ahora)}${sel&&sel.c===c.id&&c.type!=='placa'&&c.type!=='pant'?'<rect x="-62" y="-66" width="124" height="136" rx="16" fill="#F2542D" opacity=".1" stroke="#F2542D" stroke-width="1.5" stroke-dasharray="5 4"/>':''}<rect x="-46" y="-50" width="92" height="96" fill="#000" opacity="0"/>${D[c.type].d(c,o)}</g>`}).join('');
   gT.innerHTML=S.c.map(c=>D[c.type].t.map((_,i)=>{const [x,y]=tpos(c,i),p=pend&&pend[0]===c.id&&pend[1]===i;return `<circle cx="${x}" cy="${y}" r="${p?10:7}" fill="${p?'#F2542D':'#fff'}" stroke="#101014" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="19" fill="#000" opacity="0" data-t="${c.id}:${i}"/>`}).join('')).join('');
   if(pend){const pc=byId(pend[0]);if(pc&&pc.type==='proto'){const [x,y]=tpos(pc,pend[1]);gT.innerHTML+=`<circle cx="${x}" cy="${y}" r="9" fill="#F2542D" stroke="#101014" stroke-width="2"/>`}}
   gT.innerHTML+=S.w.map(w=>{if(!w.t0)return'';const e=(ahora-w.t0)/420;if(e>=1){delete w.t0;return''}return `<path d="${forma(w)}" stroke="#FFB627" stroke-width="${14*(1-e)+4}" stroke-opacity="${.8*(1-e)}" fill="none" stroke-linecap="round" pointer-events="none"/>`}).join('');
@@ -418,6 +446,9 @@ function inspector(){
   h+='</div>';
   if(d.ops)h+=`<div class="ops">${d.ops[1].map(v=>`<button class="${c[d.ops[0]]===v?'on':''}" data-set="${v}">${d.ops[2](v)}</button>`).join('')}</div>`;
   if(c.type==='npn')h=h.replace('</div>',`<span><small>Corriente de base</small>${fI(o.ib||0)}</span></div>`).replace('Voltaje<','Voltaje C a E<').replace('Corriente<','Corriente de colector<');
+  if(c.type==='servo')h+=`<p>Un motor que gira al ángulo que le ordena la placa, de 0 a 180 grados. Conecta S a una pata de la placa, + a 5V y − a GND.</p>`;
+  if(c.type==='dist')h+=`<input type="range" min="0" max="100" value="${Math.round(c.x*100)}" id="rng" aria-label="Distancia del objeto"><p>Mide qué tan lejos está un objeto. Mueve la barra para acercarlo o alejarlo. Conecta VCC a 5V, GND a GND, y Trig y Eco a dos patas de la placa.</p>`;
+  if(c.type==='pant')h+=`<p>Pantalla de dos renglones de 16 letras. Conecta SDA y SCL a las patas SDA y SCL de la placa, VCC a 5V y GND a GND.</p>`;
   if(c.type==='ntc')h+=`<input type="range" min="0" max="100" value="${Math.round(c.x*100)}" id="rng" aria-label="Temperatura"><p>Con más calor deja pasar más corriente. Ahora mide ${fR(Math.round(ntcR(c)/10)*10)}.</p>`;
   if(c.type==='rele')h+=`<p>Cuando pasa corriente por la bobina, el contacto se cierra: un circuito pequeño enciende otro más grande. Ahora está ${c.on?'cerrado':'abierto'}.</p>`;
   if(c.type==='rgb')h+=`<p>Tres LED en uno: rojo (R), verde (G) y azul (B) con el negativo en común. Mezcla los tres para hacer otros colores. Cada pata de color necesita su resistencia.</p>`;
@@ -436,7 +467,7 @@ let firma='',otra=false;
 function paso(){
   placas();const caps=S.c.some(c=>c.type==='cap');
   if(caps){for(let i=0;i<8;i++)resolver(.002)}else if(sucio){otra=false;resolver(0);if(otra)resolver(0)}
-  let mov=false;S.c.forEach(c=>{if(c.type==='mot'){const w=(out[c.id]||{}).w||0;if(Math.abs(w)>.3){c.a=((c.a||0)+w*2.2)%360;mov=true}}});
+  let mov=false;S.c.forEach(c=>{if(c.type==='servo'&&c.st!==undefined){if(c.sa===undefined)c.sa=90;const d=c.st-c.sa;if(Math.abs(d)>.3){c.sa+=Math.max(-7,Math.min(7,d));mov=true}}if(c.type==='dist'&&c.pw)mov=true;if(c.type==='mot'){const w=(out[c.id]||{}).w||0;if(Math.abs(w)>.3){c.a=((c.a||0)+w*2.2)%360;mov=true}}});
   const f=JSON.stringify([S.c.map(c=>{const o=out[c.id]||{};return[Math.round((o.v||0)*200),Math.round((o.i||0)*2e4),c.q|0,Math.round((c.vc||0)*50)]}),msgs.length]);
   if(sucio||mov||f!==firma){firma=f;const a=document.activeElement;dibujar();if(a&&a.id==='rng')inspectorLect();else inspector();sucio=false;guardar()}else if(animando)dibujar();
   fase+=1/60;flujo();sonar(S.c.some(c=>c.type==='zum'&&(out[c.id]||{}).on));
@@ -484,7 +515,7 @@ svg.addEventListener('pointerup',fin);svg.addEventListener('pointercancel',fin);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
 function zoom(f,cx,cy){const r=svg.getBoundingClientRect();cx=cx===undefined?r.width/2:cx-r.left;cy=cy===undefined?r.height/2:cy-r.top;const k=Math.max(.4,Math.min(2.5,view.k*f));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;sucio=true}
 function centrar(){const r=svg.getBoundingClientRect();if(!S.c.length){view={x:r.width/2,y:r.height/2,k:1};sucio=true;return}
-  const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:c.type==='placa'?[c.x-30,c.x+20]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
+  const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:c.type==='placa'?[c.x-30,c.x+20]:c.type==='pant'?[c.x-40,c.x+40]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
   view={k,x:r.width/2-(x0+x1)/2*k,y:r.height/2-(y0+y1)/2*k};sucio=true}
 $('#zMas').onclick=()=>zoom(1.25);$('#zMen').onclick=()=>zoom(.8);$('#zFit').onclick=centrar;
 $('#insp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=sel&&sel.c&&byId(sel.c);
@@ -507,7 +538,7 @@ $('#insp').addEventListener('input',e=>{if(e.target.id==='rng'){const c=byId(sel
 function inspectorLect2(){}
 $('#insp').addEventListener('change',e=>{if(e.target.id==='rng'){e.target.blur();sucio=true}});
 /* ───── piezas, ejemplos y guardado ───── */
-$('#pal').innerHTML=ORDEN.map(t=>`<button data-add="${t}"><svg viewBox="-64 -70 128 140">${t==='proto'?'<rect x="-56" y="-34" width="112" height="72" rx="10" fill="#F3F1EA" stroke="#C9C6BA" stroke-width="3"/><path d="M-44-22h88M-44 26h88" stroke="#D93636" stroke-width="4"/><path d="M-44-8h88M-44 2h88M-44 12h88" stroke="#3A3A47" stroke-width="5" stroke-dasharray="5 7"/>':t==='placa'?'<rect x="-56" y="-30" width="112" height="60" rx="9" fill="#101014"/><rect x="-56" y="-30" width="112" height="7" rx="3" fill="#F2542D"/><path d="M-44-12h88M-36 16h72" stroke="#8A8A98" stroke-width="6" stroke-dasharray="4 7"/><circle cx="-40" cy="2" r="5" fill="#FFB627"/>':D[t].d({...D[t].p,rot:0},{})}</svg>${D[t].n}</button>`).join('');
+$('#pal').innerHTML=ORDEN.map(t=>`<button data-add="${t}"><svg viewBox="-64 -70 128 140">${t==='proto'?'<rect x="-56" y="-34" width="112" height="72" rx="10" fill="#F3F1EA" stroke="#C9C6BA" stroke-width="3"/><path d="M-44-22h88M-44 26h88" stroke="#D93636" stroke-width="4"/><path d="M-44-8h88M-44 2h88M-44 12h88" stroke="#3A3A47" stroke-width="5" stroke-dasharray="5 7"/>':t==='placa'?'<rect x="-56" y="-30" width="112" height="60" rx="9" fill="#101014"/><rect x="-56" y="-30" width="112" height="7" rx="3" fill="#F2542D"/><path d="M-44-12h88M-36 16h72" stroke="#8A8A98" stroke-width="6" stroke-dasharray="4 7"/><circle cx="-40" cy="2" r="5" fill="#FFB627"/>':D[t].ic||D[t].d({...D[t].p,rot:0},{})}</svg>${D[t].n}</button>`).join('');
 $('#pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=svg.getBoundingClientRect(),n=S.c.length,x=Math.round(((r.width/2-view.x)/view.k+(n%4-1.5)*30)/G)*G,y=Math.round(((r.height/2-view.y)/view.k+(n%3-1)*30)/G)*G;const c=add(b.dataset.add,b.dataset.add==='proto'?x-280:x,b.dataset.add==='proto'?y-160:y);c.t0=performance.now();sel={c:c.id};pend=null;sucio=true});
 const EJ=[
  ['Encender un LED','Batería, resistencia y LED: el circuito más importante para empezar.',{c:[['bat',200,320,{v:9}],['res',360,200,{r:330}],['led',520,200,{c:'rojo'}]],w:[[0,0,1,0],[1,1,2,0],[2,1,0,1]]}],
@@ -602,6 +633,78 @@ void loop() {
   delay(200);
 }
 `}],['ldr',160,580,{x:.9}],['res',420,580,{r:10000}],['res',480,200,{r:220}],['led',620,240,{c:'amarillo'}]],w:[[1,0,0,8],[1,1,0,11],[2,0,0,11],[2,1,0,10],[0,6,3,0],[3,1,4,0],[4,1,0,9]]}],
+ ['Placa: servo que barre','El servo va de un lado al otro, como un limpiaparabrisas.',{c:[['placa',300,380,{code:`#include <Servo.h>
+Servo motor;
+
+void setup() {
+  motor.attach(9);
+}
+
+void loop() {
+  for (int angulo = 0; angulo <= 180; angulo += 5) {
+    motor.write(angulo);
+    delay(40);
+  }
+  for (int angulo = 180; angulo >= 0; angulo -= 5) {
+    motor.write(angulo);
+    delay(40);
+  }
+}
+`}],['servo',540,200,{}]],w:[[0,7,1,0],[1,1,0,8],[1,2,0,9]]}],
+ ['Placa: medir distancia','El sensor mide y la pantalla muestra los centímetros. Mueve la barra del sensor.',{c:[['placa',320,420,{code:`#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C pantalla(0x27, 16, 2);
+const int trig = 3;
+const int eco = 2;
+
+void setup() {
+  pinMode(trig, OUTPUT);
+  pinMode(eco, INPUT);
+  pantalla.init();
+  pantalla.backlight();
+}
+
+void loop() {
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  long tiempo = pulseIn(eco, HIGH);
+  int cm = tiempo / 58;
+
+  pantalla.clear();
+  pantalla.print("Distancia:");
+  pantalla.setCursor(0, 1);
+  pantalla.print(cm);
+  pantalla.print(" cm");
+  delay(300);
+}
+`}],['dist',140,200,{x:.3}],['pant',480,180,{}]],w:[[1,0,0,8],[1,1,0,1],[1,2,0,0],[1,3,0,9],[2,0,0,10],[2,1,0,8],[2,2,0,14],[2,3,0,15]]}],
+ ['Placa: barrera automática','Acerca el objeto al sensor: la placa levanta la barrera con el servo.',{c:[['placa',320,420,{code:`#include <Servo.h>
+Servo barrera;
+const int trig = 3;
+const int eco = 2;
+
+void setup() {
+  pinMode(trig, OUTPUT);
+  pinMode(eco, INPUT);
+  barrera.attach(9);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  int cm = pulseIn(eco, HIGH) / 58;
+  Serial.println(cm);
+
+  if (cm < 30) {
+    barrera.write(90);   // sube
+  } else {
+    barrera.write(0);    // baja
+  }
+  delay(200);
+}
+`}],['dist',140,200,{x:.5}],['servo',560,220,{}]],w:[[1,0,0,8],[1,1,0,1],[1,2,0,0],[1,3,0,9],[2,0,0,7],[2,1,0,8],[2,2,0,10]]}],
  ['Motor con interruptor','Un motor y un foco en paralelo, cada uno recibe todo el voltaje.',{c:[['bat',180,360,{v:5}],['sw',320,200,{on:true}],['mot',480,200,{}],['foco',640,200,{}]],w:[[0,0,1,0],[1,1,2,0],[2,0,3,0],[2,1,0,1],[3,1,2,1]]}]
 ];
 function cargar(d,sinCentrar){for(const id in PROG)parar(id);cargando=true;S={c:[],w:[]};seq=1;const ids=d.c.map(([t,x,y,p])=>add(t,x,y,p).id);d.w.forEach(([a,ai,b,bi,ex])=>wire(ids[a],ai,ids[b],bi,ex||{}));cargando=false;sel=null;pend=null;out={};sucio=true;if(!sinCentrar)centrar()}
@@ -610,7 +713,7 @@ $('#ejs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const abrir=id=>$(id).classList.add('on');$('#bEj').onclick=()=>abrir('#hEj');$('#bMas').onclick=()=>abrir('#hMas');
 document.querySelectorAll('.hoja').forEach(h=>h.addEventListener('click',e=>{if(e.target===h||e.target.hasAttribute('data-x'))h.classList.remove('on')}));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
-const empaca=()=>({c:S.c.map(c=>{const {id,type,x,y,rot,vd,vc,qi,qs,a,vbe,vbc,vr,fx,t0,qt,im,...p}=c;return[type,x,y,{...p,rot}]}),w:S.w.map(w=>[S.c.findIndex(c=>c.id===w.a),w.ai,S.c.findIndex(c=>c.id===w.b),w.bi,{...(w.pts?{pts:w.pts}:{}),...(w.auto?{auto:true}:{}),...(w.col?{col:w.col}:{})}])});
+const empaca=()=>({c:S.c.map(c=>{const {id,type,x,y,rot,vd,vc,qi,qs,a,vbe,vbc,vr,fx,t0,qt,im,sa,st,pw,...p}=c;return[type,x,y,{...p,rot}]}),w:S.w.map(w=>[S.c.findIndex(c=>c.id===w.a),w.ai,S.c.findIndex(c=>c.id===w.b),w.bi,{...(w.pts?{pts:w.pts}:{}),...(w.auto?{auto:true}:{}),...(w.col?{col:w.col}:{})}])});
 let tg=0,hist=[],hi=-1;function guardar(){clearTimeout(tg);tg=setTimeout(()=>{const s=JSON.stringify(empaca());if(s!==hist[hi]){hist.length=hi+1;hist.push(s);if(hist.length>60)hist.shift();hi=hist.length-1}try{localStorage.setItem('tovel-lab-1',s)}catch(e){}},350)}
 const ir=n=>{if(hi+n<0||hi+n>=hist.length)return toast(n<0?'Nada que deshacer':'Nada que rehacer');hi+=n;const s=hist[hi];cargar(JSON.parse(s),true);hist[hi]=s};
 $('#uDes').onclick=()=>ir(-1);$('#uRe').onclick=()=>ir(1);

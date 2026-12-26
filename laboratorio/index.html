@@ -96,7 +96,7 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--or);height:28px}
   <button id="cCol"><b>Colgar todos</b><small>Cables sueltos, como en una mesa de trabajo</small></button>
   <button id="cFlu"><b id="cFluT">Ocultar la corriente</b><small>Los puntos que se mueven muestran hacia dónde va la corriente y qué tan fuerte es</small></button>
   <button id="cSon"><b id="cSonT">Activar el sonido</b><small>El zumbador suena cuando recibe corriente</small></button></div><button class="cerrar" data-x>Cerrar</button></div></div>
-<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 2. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
+<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 2.1. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
   <div class="ej"><button id="mCompartir"><b>Compartir este circuito</b><small>Copia un enlace que abre el mismo circuito</small></button><button id="mBorrar"><b>Mesa vacía</b><small>Quita todas las piezas</small></button>
   <button id="mAyuda"><b>Cómo se usa</b><small>Toca una pieza de abajo para ponerla. Arrástrala para moverla. Toca un punto blanco y luego otro para unirlos con un cable. Toca una pieza para cambiar su valor, girarla o borrarla.</small></button></div>
   <p style="margin-top:14px">Es un simulador para aprender: no reemplaza las medidas ni la seguridad de un circuito real. Desarrollado por A.T.</p><button class="cerrar" data-x>Cerrar</button></div></div>
@@ -150,30 +150,50 @@ Object.assign(D,{
  ldr:{n:'Sensor de luz',t:[[-20,40],[20,40]],p:{x:.5},
   d:c=>`<path d="M-20 40V14M20 40V14" ${leg}/><circle cy="-4" r="20" fill="#E8D9B0" stroke="#B9A77A" stroke-width="2"/><path d="M-12-10h24v5h-24v5h24v5h-24" stroke="#C0392B" stroke-width="2.2" fill="none"/><text y="-32" class="s">luz ${Math.round(c.x*100)} %</text>`}
 });
-const ORDEN=['bat','res','led','btn','sw','pot','cap','dio','npn','ldr','foco','mot','zum','vol','amp'];
+const PY=[0,20,60,80,100,120,140,180,200,220,240,260,300,320],PC=30;
+const HOYOS=(()=>{let d='';for(const y of PY)for(let c=0;c<PC;c++)d+=`M${c*20-3} ${y-3}h6v6h-6z`;return d})();
+const ntcR=c=>10000*Math.exp(3950*(1/(c.x*100+273.15)-1/298.15));
+Object.assign(D,{
+ proto:{n:'Protoboard',t:[],p:{},
+  d:c=>`<rect x="-58" y="110" width="36" height="100" rx="10" fill="#D5D2C6"/><path d="M-46 140v40M-36 140v40" stroke="#8A8A98" stroke-width="3" stroke-linecap="round"/><rect x="-24" y="-24" width="${(PC-1)*20+48}" height="368" rx="14" fill="#F3F1EA" stroke="#D5D2C6" stroke-width="1.5"/><path d="M-10-11h${(PC-1)*20+20}M-10 309h${(PC-1)*20+20}" stroke="#D93636" stroke-width="2"/><path d="M-10 31h${(PC-1)*20+20}M-10 331h${(PC-1)*20+20}" stroke="#2F6BFF" stroke-width="2"/><rect x="-10" y="152" width="${(PC-1)*20+20}" height="16" rx="4" fill="#E4E1D6"/><path d="${HOYOS}" fill="#3A3A47"/><rect x="-10" y="-10" width="${(PC-1)*20+20}" height="340" fill="#000" opacity="0" data-ph="1"/>`},
+ rele:{n:'Relé',t:[[-40,40],[-20,40],[20,40],[40,40]],p:{on:false},
+  d:c=>`<path d="M-40 40V14M-20 40V14M20 40V14M40 40V14" ${leg}/><rect x="-48" y="-34" width="96" height="50" rx="8" fill="#1F4E8C"/><text y="-12" class="s w">RELÉ</text><path d="M12 4h10l${c.on?'12 0':'10 -9'}M36 4h6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-40 4c4-8 6 8 10 0s6 8 10 0" stroke="#FFB627" stroke-width="2" fill="none"/><text x="-30" y="56" class="s">bobina</text><text x="30" y="56" class="s">contacto</text>`},
+ ntc:{n:'Sensor de temperatura',t:[[-20,40],[20,40]],p:{x:.25},
+  d:c=>`<path d="M-20 40V10l12-6M20 40V10l-12-6" ${leg}/><circle cy="-6" r="15" fill="${c.x>.5?'#D9502E':'#3F7D5A'}"/><text y="-2" class="s w">T</text><text y="-30" class="s">${Math.round(c.x*100)} °C</text>`},
+ rgb:{n:'LED de colores',t:[[-40,40],[-20,40],[0,40],[20,40]],p:{vr:[0,0,0]},
+  d:(c,o)=>{const q=o.q||[0,0,0],on=q[0]+q[1]+q[2]>.03,col=`rgb(${Math.round(60+195*q[0])},${Math.round(60+195*q[1])},${Math.round(60+195*q[2])})`;return `${on?`<circle cx="-10" cy="-6" r="${24+12*Math.max(...q)}" fill="${col}" opacity=".7" filter="url(#glow)"/>`:''}<path d="M-40 40V22l14-8M-20 40V14M0 40V14M20 40V22l-14-8" ${leg}/><path d="M-28 14V-8a18 18 0 0 1 36 0v22z" fill="${on?col:'#E6E6EC'}" stroke="#B9B9C6" stroke-width="1.5"/><rect x="-31" y="12" width="42" height="6" rx="2" fill="#C9C9D3"/><text x="-40" y="56" class="s" fill="#D93636">R</text><text x="-20" y="56" class="s">−</text><text y="56" class="s" fill="#1E9E5A">G</text><text x="20" y="56" class="s" fill="#2F6BFF">B</text>`}}
+});
+const ORDEN=['bat','res','led','btn','sw','pot','cap','proto','dio','npn','ldr','ntc','rele','rgb','foco','mot','zum','vol','amp'];
 const BB={bat:[-36,-54,36,58],res:[-28,-16,28,16],btn:[-28,-18,28,18],sw:[-30,-16,30,16],dio:[-26,-14,26,14],pot:[-30,-30,30,22],vol:[-56,-42,56,26],amp:[-56,-42,56,26]},BBD=[-28,-38,28,20];
 const rot=(c,x,y)=>{const r=(c.rot||0)*Math.PI/2,co=Math.round(Math.cos(r)),si=Math.round(Math.sin(r));return[x*co-y*si,x*si+y*co]};
 const caja=c=>{const b=BB[c.type]||BBD,[x0,y0]=rot(c,b[0],b[1]),[x1,y1]=rot(c,b[2],b[3]);return[c.x+Math.min(x0,x1),c.y+Math.min(y0,y1),c.x+Math.max(x0,x1),c.y+Math.max(y0,y1)]};
-const salida=(c,i)=>{const [x,y]=D[c.type].t[i];return rot(c,...(c.type==='bat'?[0,-1]:y>=20?[0,1]:x<0?[-1,0]:[1,0]))};
+const salida=(c,i)=>{if(c.type==='proto')return[0,(i/PC|0)<7?-1:1];const [x,y]=D[c.type].t[i];return rot(c,...(c.type==='bat'?[0,-1]:y>=20?[0,1]:x<0?[-1,0]:[1,0]))};
 document.head.insertAdjacentHTML('beforeend','<style>svg text{font:600 12px Inter,sans-serif;text-anchor:middle;fill:#5F5F6B;pointer-events:none}svg text.w{fill:#fff}svg text.b{font:800 17px "Inter Tight",sans-serif}svg text.m{font:700 17px ui-monospace,Menlo,monospace;fill:#101014}</style>');
 /* ───── estado ───── */
 let S={c:[],w:[]},sel=null,pend=null,view={x:0,y:0,k:1},out={},msgs=[],seq=1,sucio=true;
 const byId=id=>S.c.find(c=>c.id===id);
-const tpos=(c,i)=>{const [x,y]=D[c.type].t[i],r=(c.rot||0)*Math.PI/2,co=Math.round(Math.cos(r)),si=Math.round(Math.sin(r));return [c.x+x*co-y*si,c.y+x*si+y*co]};
+const tpos=(c,i)=>{if(c.type==='proto')return[c.x+(i%PC)*20,c.y+PY[i/PC|0]];const [x,y]=D[c.type].t[i],r=(c.rot||0)*Math.PI/2,co=Math.round(Math.cos(r)),si=Math.round(Math.sin(r));return [c.x+x*co-y*si,c.y+x*si+y*co]};
 function add(type,x,y,props){const c={id:seq++,type,x,y,rot:0,...JSON.parse(JSON.stringify(D[type].p)),...props};S.c.push(c);return c}
-function wire(a,ai,b,bi,ex){if(a===b&&ai===bi)return;if(S.w.some(w=>(w.a===a&&w.ai===ai&&w.b===b&&w.bi===bi)||(w.a===b&&w.ai===bi&&w.b===a&&w.bi===ai)))return;const w={id:seq++,a,ai,b,bi,...(ex||{})};S.w.push(w);if(!ex&&S.w.some(k=>k.auto))ordenar([w])}
+let cargando=false;
+function wire(a,ai,b,bi,ex){if(a===b&&ai===bi)return;if(S.w.some(w=>(w.a===a&&w.ai===ai&&w.b===b&&w.bi===bi)||(w.a===b&&w.ai===bi&&w.b===a&&w.bi===ai)))return;const w={id:seq++,a,ai,b,bi,...(ex||{})};if(!cargando)w.t0=performance.now();S.w.push(w);if(!ex&&S.w.some(k=>k.auto))ordenar([w])}
 /* ───── motor: análisis nodal con iteración para los LED ───── */
 function resolver(dt){
-  const idx={};let N=0;S.c.forEach(c=>D[c.type].t.forEach((_,i)=>idx[c.id+':'+i]=N++));const nd=(c,i)=>idx[c.id+':'+i];
+  const idx={};let N=0;const prot=S.c.filter(c=>c.type==='proto');S.c.forEach(c=>D[c.type].t.forEach((_,i)=>idx[c.id+':'+i]=N++));const nd=(c,i)=>idx[c.id+':'+i];
+  const tira=(p,i)=>{const col=i%PC,row=i/PC|0,k=p.id+'|'+(row<2||row>11?'r'+row:(row<7?'t':'b')+col);return k in idx?idx[k]:idx[k]=N++},nodo=(c,i)=>c.type==='proto'?tira(c,i):idx[c.id+':'+i],links=[];
+  for(const w of S.w){const a=byId(w.a),b=byId(w.b);if(a&&b)links.push([nodo(a,w.ai),nodo(b,w.bi),w])}
+  if(prot.length)for(const c of S.c)D[c.type].t.forEach((_,i)=>{const [x,y]=tpos(c,i);for(const pb of prot){const col=Math.round((x-pb.x)/20),r=PY.indexOf(Math.round(y-pb.y));if(r>=0&&col>=0&&col<PC&&Math.abs(x-pb.x-col*20)<3)links.push([idx[c.id+':'+i],tira(pb,r*PC+col),null])}});
   if(!N){out={};msgs=[];return}
   let x=new Float64Array(N);const leds=S.c.filter(c=>(c.type==='led'&&!c.q)||c.type==='dio');leds.forEach(l=>l.vd=l.vd||0);const tr=S.c.filter(c=>c.type==='npn');tr.forEach(q=>{q.vbe=q.vbe||0;q.vbc=q.vbc||0});const VT=.02585,IS=1e-14,BF=150,BR=2;
   for(let it=0;it<120;it++){
     const A=Array.from({length:N},()=>new Float64Array(N+1));
     for(let i=0;i<N;i++)A[i][i]=1e-9;
     const R=(a,b,g)=>{A[a][a]+=g;A[b][b]+=g;A[a][b]-=g;A[b][a]-=g},I=(a,b,i)=>{A[a][N]-=i;A[b][N]+=i};
-    for(const w of S.w){const a=idx[w.a+':'+w.ai],b=idx[w.b+':'+w.bi];if(a!==undefined&&b!==undefined)R(a,b,1000)}
-    for(const c of S.c){const a=nd(c,0),b=nd(c,1);
+    for(const l of links)R(l[0],l[1],1000);
+    for(const c of S.c){if(c.type==='proto')continue;const a=nd(c,0),b=nd(c,1);
       switch(c.type){
+        case'ntc':R(a,b,1/ntcR(c));break;
+        case'rele':R(a,b,1/100);if(c.on)R(nd(c,2),nd(c,3),100);break;
+        case'rgb':[[0,1.9],[2,2.1],[3,3.0]].forEach(([ti,vf],k)=>{const an=nd(c,ti),vt=.05,is=.02/Math.exp(vf/vt),vd=c.vr[k],e=Math.exp(Math.min(vd,4)/vt),id=is*(e-1),gd=is/vt*e+1e-12;R(an,b,gd);I(an,b,id-gd*vd)});break;
         case'dio':{const vt=.05,is=.02/Math.exp(.72/vt),e=Math.exp(Math.min(c.vd,1.4)/vt),id=is*(e-1),gd=is/vt*e+1e-12;R(a,b,gd);I(a,b,id-gd*c.vd);break}
         case'ldr':R(a,b,1/(200*10**(3*(1-c.x))));break;
         case'npn':{const C=a,B=b,E=nd(c,2),ef=Math.exp(Math.min(c.vbe,.95)/VT),er=Math.exp(Math.min(c.vbc,.95)/VT),gf=IS/VT*ef,gr=IS/VT*er,ic=IS*(ef-er)-IS/BR*(er-1),ib=IS/BF*(ef-1)+IS/BR*(er-1),ca=gf,cb=-gr-gr/BR,ba=gf/BF+1e-12,bb=gr/BR+1e-12,kc=ic-ca*c.vbe-cb*c.vbc,kb=ib-ba*c.vbe-bb*c.vbc;
@@ -191,14 +211,18 @@ function resolver(dt){
     for(let i=0;i<N;i++){let p=i;for(let r=i+1;r<N;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;if(p!==i){const t=A[i];A[i]=A[p];A[p]=t}
       const d=A[i][i];if(Math.abs(d)<1e-18)continue;for(let r=i+1;r<N;r++){const f=A[r][i]/d;if(f)for(let k=i;k<=N;k++)A[r][k]-=f*A[i][k]}}
     const xn=new Float64Array(N);for(let i=N-1;i>=0;i--){let s=A[i][N];for(let k=i+1;k<N;k++)s-=A[i][k]*xn[k];xn[i]=Math.abs(A[i][i])<1e-18?0:s/A[i][i]}
-    let ok=true;for(const l of leds){const v=xn[nd(l,0)]-xn[nd(l,1)],nv=v>l.vd+.12?l.vd+.12:v<l.vd-1?l.vd-1:v;if(Math.abs(nv-l.vd)>1e-5)ok=false;l.vd=nv}
+    let ok=true;for(const c of S.c)if(c.type==='rgb')[0,2,3].forEach((ti,k)=>{const v=xn[nd(c,ti)]-xn[nd(c,1)],o=c.vr[k],nv=v>o+.12?o+.12:v<o-1?o-1:v;if(Math.abs(nv-o)>1e-5)ok=false;c.vr[k]=nv});
+    for(const l of leds){const v=xn[nd(l,0)]-xn[nd(l,1)],nv=v>l.vd+.12?l.vd+.12:v<l.vd-1?l.vd-1:v;if(Math.abs(nv-l.vd)>1e-5)ok=false;l.vd=nv}
     for(const q of tr){const B=xn[nd(q,1)],lim=(v,o)=>v>o+.08?o+.08:v<o-1?o-1:v,a=lim(B-xn[nd(q,2)],q.vbe),b=lim(B-xn[nd(q,0)],q.vbc);if(Math.abs(a-q.vbe)>1e-5||Math.abs(b-q.vbc)>1e-5)ok=false;q.vbe=a;q.vbc=b}
     x=xn;if(ok)break;
   }
   // lecturas
   out={};msgs=[];let ibat=0,hayBat=false;
-  for(const c of S.c){const a=nd(c,0),b=nd(c,1),v=x[a]-x[b],o=out[c.id]={v};
+  for(const c of S.c){if(c.type==='proto'){out[c.id]={};continue}const a=nd(c,0),b=nd(c,1),v=x[a]-x[b],o=out[c.id]={v};
     switch(c.type){
+      case'ntc':o.i=v/ntcR(c);o.r=ntcR(c);break;
+      case'rele':{o.i=v/100;const n=c.on?Math.abs(o.i)>.02:Math.abs(o.i)>.035;if(n!==c.on){c.on=n;otra=true;c.fx=performance.now()}break}
+      case'rgb':{const vf=[1.9,2.1,3.0];o.q=c.vr.map((vd,k)=>Math.max(0,Math.min(1,.02/Math.exp(vf[k]/.05)*(Math.exp(Math.min(vd,4)/.05)-1)/.02)));o.i=(o.q[0]+o.q[1]+o.q[2])*.02;break}
       case'bat':hayBat=true;o.i=c.v-v;ibat=Math.max(ibat,Math.abs(o.i));if(Math.abs(o.i)>1.5)msgs.push(['rd',`<b>Corto circuito.</b> La batería de ${D.bat.ops[2](c.v)} está entregando ${fI(o.i)}: sus dos polos quedaron unidos casi sin resistencia. Una batería real se calentaría.`]);break;
       case'res':o.i=v/c.r;o.p=v*o.i;if(o.p>.25)msgs.push(['am',`<b>La resistencia de ${fR(c.r)} se calienta.</b> Disipa ${num(o.p)} W y una común aguanta 0,25 W.`]);break;
       case'btn':case'sw':o.i=c.on?v*100:0;break;
@@ -212,14 +236,14 @@ function resolver(dt){
       case'npn':{const ef=Math.exp(Math.min(c.vbe,.95)/VT),er=Math.exp(Math.min(c.vbc,.95)/VT);o.i=IS*(ef-er)-IS/BR*(er-1);o.ib=IS/BF*(ef-1)+IS/BR*(er-1);o.v=x[a]-x[nd(c,2)];o.vbe=c.vbe;if(o.i>.6)msgs.push(['am',`<b>El transistor lleva ${fI(o.i)}.</b> Uno pequeño aguanta unos 600 mA.`]);break}
       case'cap':o.i=dt?c.c*(v-c.vc)/dt:0;if(dt)c.vc=v;break;
       case'led':{if(c.q){o.i=0;break}const vt=.05,is=.02/Math.exp(LED[c.c][1]/vt);o.i=is*(Math.exp(Math.min(c.vd,4)/vt)-1);o.b=Math.max(0,Math.min(1,o.i/.02));
-        if(o.i>.06){c.q=true;c.qi=o.i;const vb=Math.max(...S.c.filter(k=>k.type==='bat').map(k=>k.v),0),rs=Math.max(0,(vb-LED[c.c][1])/.015),sug=[100,220,330,470,1000,2200].find(r=>r>=rs)||2200;c.qs=sug;otra=true}
+        if(o.i>.06){c.q=true;c.qi=o.i;const vb=Math.max(...S.c.filter(k=>k.type==='bat').map(k=>k.v),0),rs=Math.max(0,(vb-LED[c.c][1])/.015),sug=[100,220,330,470,1000,2200].find(r=>r>=rs)||2200;c.qs=sug;c.qt=performance.now();otra=true}
         else if(o.i>.03)msgs.push(['am',`<b>El LED ${c.c} recibe ${fI(o.i)}.</b> Lo normal son unos 20 mA: así dura poco. Sube la resistencia.`]);
         else if(v<-1&&o.i<1e-6)msgs.push(['am',`<b>El LED ${c.c} está al revés.</b> La pata marcada con + va hacia el lado positivo. Gíralo o cambia los cables.`]);
         break}
     }
     if(c.q)msgs.push(['rd',`<b>Se quemó el LED ${c.c}.</b> Le llegaron ${fI(c.qi)} y aguanta unos 20 mA. Ponle en serie una resistencia de ${fR(c.qs)} y cámbialo.`]);
   }
-  for(const w of S.w){const a=idx[w.a+':'+w.ai],b=idx[w.b+':'+w.bi];w.i=a!==undefined&&b!==undefined?(x[a]-x[b])*1000:0}
+  S.w.forEach(w=>w.i=0);for(const l of links)if(l[2])l[2].i=(x[l[0]]-x[l[1]])*1000;
   if(hayBat&&ibat<1e-6&&S.c.length>1&&!msgs.length)msgs.push(['',`<b>No pasa corriente.</b> El camino tiene que salir del + de la batería, pasar por las piezas y volver al −, sin cortes.`]);
   if(hayBat&&ibat>1e-4&&!msgs.length)msgs.push(['gr',`<b>Circuito funcionando.</b> La batería entrega ${fI(ibat)}.`]);
 }
@@ -237,7 +261,7 @@ function forma(w){const e=extremos(w);if(!e)return'';const [[x1,y1],[x2,y2]]=e;
 const colorDe=(w,n)=>{if(w.col)return w.col;const a=byId(w.a),b=byId(w.b);return a.type==='bat'?(w.ai?COL[1]:COL[0]):b.type==='bat'?(w.bi?COL[1]:COL[0]):COL[2+n%4]};
 /* orden automático: prueba varios caminos con esquinas y se queda con el que menos estorba */
 function ordenar(lista){
-  const cajas=S.c.map(caja),usados=[];S.w.forEach(w=>{if(w.pts&&!lista.includes(w)){const P=puntos(w);for(let i=0;i<P.length-1;i++)usados.push([P[i],P[i+1]])}});
+  const cajas=S.c.filter(c=>c.type!=='proto').map(caja),usados=[];S.w.forEach(w=>{if(w.pts&&!lista.includes(w)){const P=puntos(w);for(let i=0;i<P.length-1;i++)usados.push([P[i],P[i+1]])}});
   const corta=(p,q,b)=>{const x0=Math.min(p[0],q[0]),x1=Math.max(p[0],q[0]),y0=Math.min(p[1],q[1]),y1=Math.max(p[1],q[1]);return x1>b[0]+3&&x0<b[2]-3&&y1>b[1]+3&&y0<b[3]-3};
   const solapa=(p,q,u)=>{const h=p[1]===q[1],uh=u[0][1]===u[1][1];if(h!==uh)return 0;if(h){if(Math.abs(p[1]-u[0][1])>6)return 0;return Math.max(0,Math.min(Math.max(p[0],q[0]),Math.max(u[0][0],u[1][0]))-Math.max(Math.min(p[0],q[0]),Math.min(u[0][0],u[1][0])))}
     if(Math.abs(p[0]-u[0][0])>6)return 0;return Math.max(0,Math.min(Math.max(p[1],q[1]),Math.max(u[0][1],u[1][1]))-Math.max(Math.min(p[1],q[1]),Math.min(u[0][1],u[1][1])))};
@@ -259,15 +283,28 @@ function flujo(){if(!verFlujo){if(gF.innerHTML)gF.innerHTML='';return false}let 
   for(const w of S.w){const i=w.i||0,a=Math.abs(i);if(a<5e-5)continue;hay=true;const v=18+70*Math.min(1,Math.log10(1+a*1000)/2.6);
     h+=`<path d="${forma(w)}" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="0.1 24" stroke-dashoffset="${(-Math.sign(i)*fase*v)%24.1}"/>`}
   gF.innerHTML=h;return hay}
-function dibujar(){
+/* efectos: humo al quemarse, chispas en un corto, calor en la resistencia, chasquido del relé */
+let animando=false;
+function efecto(c,o,now){let h='';
+  if(c.t0&&now-c.t0<260)animando=true;else delete c.t0;
+  if(c.type==='led'&&c.q&&c.qt){const e=(now-c.qt)/1600;if(e<1){animando=true;for(let k=0;k<5;k++){const f=(e+k*.17)%1;h+=`<circle cx="${Math.sin(k*2.3+f*5)*10}" cy="${-14-f*58}" r="${5+f*11}" fill="#55555F" opacity="${.5*(1-f)*(1-e)}"/>`}if(e<.18)h+=`<circle cy="-6" r="${10+e*220}" fill="#FFD25A" opacity="${.9*(1-e/.18)}"/>`}else delete c.qt}
+  if(c.type==='bat'&&Math.abs(o.i||0)>1.5){animando=true;const s=Math.floor(now/70);for(let k=0;k<4;k++){const a=((s*37+k*97)%360)*Math.PI/180,r1=8,r2=20+((s+k*5)%3)*7,cx=(k%2?20:-20),cy=-58;h+=`<path d="M${cx+Math.cos(a)*r1} ${cy+Math.sin(a)*r1}L${cx+Math.cos(a)*r2} ${cy+Math.sin(a)*r2}" stroke="#FFB627" stroke-width="3" stroke-linecap="round"/>`}h+=`<rect x="-34" y="-42" width="68" height="98" rx="10" fill="#D93636" opacity="${.18+.12*Math.sin(now/90)}"/>`}
+  if(c.type==='res'&&(o.p||0)>.25){animando=true;h+=`<rect x="-26" y="-13" width="52" height="26" rx="13" fill="#F2542D" opacity="${Math.min(.75,.25+o.p*.4)+.1*Math.sin(now/120)}" filter="url(#glow)"/>`}
+  if(c.type==='rele'&&c.fx){const e=(now-c.fx)/300;if(e<1){animando=true;h+=`<rect x="${-48-e*8}" y="${-34-e*8}" width="${96+e*16}" height="${50+e*16}" rx="${8+e*6}" fill="none" stroke="#FFB627" stroke-width="3" opacity="${1-e}"/>`}else delete c.fx}
+  if(c.type==='cap'&&Math.abs(o.i||0)>2e-4){h+=`<rect x="-22" y="-36" width="44" height="56" rx="10" fill="#FFB627" opacity="${Math.min(.5,Math.abs(o.i)*40)}" filter="url(#glow)"/>`}
+  return h}
+function dibujar(){animando=false;
   $('#world').setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
   gW.innerHTML=S.w.map((w,n)=>{const d=forma(w);if(!d)return'';const s=sel&&sel.w===w.id;
     return `<path d="${d}" stroke="${s?'#F2542D':'#fff'}" stroke-width="${s?11:8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${colorDe(w,n)}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#000" stroke-opacity="0" stroke-width="22" fill="none" data-w="${w.id}"/>`}).join('');
   const sw=sel&&sel.w&&S.w.find(w=>w.id===sel.w);
   gH.innerHTML=sw&&sw.pts?(()=>{const P=puntos(sw);let h='';for(let i=0;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;if(Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1])>44)h+=`<circle cx="${mx}" cy="${my}" r="6" fill="#fff" stroke="#F2542D" stroke-width="2"/><circle cx="${mx}" cy="${my}" r="17" fill="#000" opacity="0" data-hm="${i}"/>`}
     sw.pts.forEach((q,i)=>h+=`<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#F2542D" stroke="#fff" stroke-width="2.5"/><circle cx="${q[0]}" cy="${q[1]}" r="18" fill="#000" opacity="0" data-h="${i}"/>`);return h})():'';
-  gC.innerHTML=S.c.map(c=>{const o=out[c.id]||{};return `<g transform="translate(${c.x},${c.y}) rotate(${(c.rot||0)*90})" data-c="${c.id}">${sel&&sel.c===c.id?'<rect x="-62" y="-66" width="124" height="136" rx="16" fill="#F2542D" opacity=".1" stroke="#F2542D" stroke-width="1.5" stroke-dasharray="5 4"/>':''}<rect x="-46" y="-50" width="92" height="96" fill="#000" opacity="0"/>${D[c.type].d(c,o)}</g>`}).join('');
+  const ahora=performance.now();
+  gC.innerHTML=S.c.slice().sort((a,b)=>(b.type==='proto')-(a.type==='proto')).map(c=>{const o=out[c.id]||{},ed=c.t0?Math.min(1,(ahora-c.t0)/260):1,esc=ed<1?.6+.4*(1-(1-ed)**3)+.12*Math.sin(ed*Math.PI):1;if(c.type==='proto')return `<g transform="translate(${c.x},${c.y}) scale(${esc})" data-c="${c.id}">${sel&&sel.c===c.id?`<rect x="-30" y="-30" width="${(PC-1)*20+60}" height="380" rx="18" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>`:''}${D.proto.d(c)}</g>`;return `<g transform="translate(${c.x},${c.y}) rotate(${(c.rot||0)*90}) scale(${esc})" data-c="${c.id}">${efecto(c,o,ahora)}${sel&&sel.c===c.id?'<rect x="-62" y="-66" width="124" height="136" rx="16" fill="#F2542D" opacity=".1" stroke="#F2542D" stroke-width="1.5" stroke-dasharray="5 4"/>':''}<rect x="-46" y="-50" width="92" height="96" fill="#000" opacity="0"/>${D[c.type].d(c,o)}</g>`}).join('');
   gT.innerHTML=S.c.map(c=>D[c.type].t.map((_,i)=>{const [x,y]=tpos(c,i),p=pend&&pend[0]===c.id&&pend[1]===i;return `<circle cx="${x}" cy="${y}" r="${p?10:7}" fill="${p?'#F2542D':'#fff'}" stroke="#101014" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="19" fill="#000" opacity="0" data-t="${c.id}:${i}"/>`}).join('')).join('');
+  if(pend){const pc=byId(pend[0]);if(pc&&pc.type==='proto'){const [x,y]=tpos(pc,pend[1]);gT.innerHTML+=`<circle cx="${x}" cy="${y}" r="9" fill="#F2542D" stroke="#101014" stroke-width="2"/>`}}
+  gT.innerHTML+=S.w.map(w=>{if(!w.t0)return'';const e=(ahora-w.t0)/420;if(e>=1){delete w.t0;return''}return `<path d="${forma(w)}" stroke="#FFB627" stroke-width="${14*(1-e)+4}" stroke-opacity="${.8*(1-e)}" fill="none" stroke-linecap="round" pointer-events="none"/>`}).join('');
   $('#aviso').innerHTML=(pend?[['',`Ahora toca otro punto blanco para unirlo con un cable.`]]:msgs.slice(0,2)).map(m=>`<div class="${m[0]}">${m[1]}</div>`).join('');
 }
 function inspector(){
@@ -275,6 +312,7 @@ function inspector(){
   if(!c&&!w){el.classList.remove('on');el.innerHTML=`<div class="hd"><b>Laboratorio de circuitos</b></div><p>Toca una pieza para ver su voltaje y su corriente, cambiar su valor, girarla o borrarla.</p><p>Toca un punto blanco y luego otro para unirlos con un cable.</p>`;return}
   el.classList.add('on');
   if(w){const W=S.w.find(k=>k.id===w),n=S.w.indexOf(W),cc=colorDe(W,n);el.innerHTML=`<div class="hd"><b>Cable</b></div><div class="rd2"><span><small>Corriente</small>${fI(Math.abs(W.i||0))}</span></div><div class="sw6">${COL.map(c=>`<button style="background:${c}" class="${c===cc?'on':''}" data-col="${c}" aria-label="Color"></button>`).join('')}</div>${W.pts?'<p>Arrastra los puntos naranjas para mover el cable. Arrastra un punto blanco para crear una esquina nueva.</p>':''}<div class="acc"><button data-a="${W.pts?'colw':'ordw'}">${W.pts?'Colgar':'Ordenar'}</button><button class="del" data-a="delw">Quitar cable</button></div>`;return}
+  if(c.type==='proto'){el.innerHTML=`<div class="hd"><b>Protoboard</b></div><p>Los hoyos de cada columna están unidos de cinco en cinco. Las filas largas de arriba y de abajo (roja y azul) están unidas a todo lo largo: úsalas para el + y el −.</p><p>Pon las patas de las piezas sobre los hoyos. Para mover la tabla, arrástrala por la pestaña gris de la izquierda.</p><div class="acc"><button class="del" data-a="del">Borrar</button></div>`;return}
   const d=D[c.type],o=out[c.id]||{};let h=`<div class="hd"><b>${d.n}</b></div><div class="rd2">`;
   if(c.type==='pot')h+=`<span><small>Voltaje en el centro</small>${fV(o.vm||0)}</span><span><small>Corriente</small>${fI(o.i||0)}</span>`;
   else if(c.type==='vol')h+=`<span><small>Mide</small>${fV(o.v||0)}</span>`;
@@ -282,6 +320,9 @@ function inspector(){
   h+='</div>';
   if(d.ops)h+=`<div class="ops">${d.ops[1].map(v=>`<button class="${c[d.ops[0]]===v?'on':''}" data-set="${v}">${d.ops[2](v)}</button>`).join('')}</div>`;
   if(c.type==='npn')h=h.replace('</div>',`<span><small>Corriente de base</small>${fI(o.ib||0)}</span></div>`).replace('Voltaje<','Voltaje C a E<').replace('Corriente<','Corriente de colector<');
+  if(c.type==='ntc')h+=`<input type="range" min="0" max="100" value="${Math.round(c.x*100)}" id="rng" aria-label="Temperatura"><p>Con más calor deja pasar más corriente. Ahora mide ${fR(Math.round(ntcR(c)/10)*10)}.</p>`;
+  if(c.type==='rele')h+=`<p>Cuando pasa corriente por la bobina, el contacto se cierra: un circuito pequeño enciende otro más grande. Ahora está ${c.on?'cerrado':'abierto'}.</p>`;
+  if(c.type==='rgb')h+=`<p>Tres LED en uno: rojo (R), verde (G) y azul (B) con el negativo en común. Mezcla los tres para hacer otros colores. Cada pata de color necesita su resistencia.</p>`;
   if(c.type==='ldr')h+=`<input type="range" min="0" max="100" value="${Math.round(c.x*100)}" id="rng" aria-label="Cantidad de luz"><p>Mueve la barra: con más luz deja pasar más corriente.</p>`;
   if(c.type==='dio')h+=`<p>Deja pasar la corriente en un solo sentido, hacia la raya gris.</p>`;
   if(c.type==='npn')h+=`<p>Una corriente pequeña en la base (B) deja pasar una grande del colector (C) al emisor (E).</p>`;
@@ -299,14 +340,14 @@ function paso(){
   if(caps){for(let i=0;i<8;i++)resolver(.002)}else if(sucio){otra=false;resolver(0);if(otra)resolver(0)}
   let mov=false;S.c.forEach(c=>{if(c.type==='mot'){const w=(out[c.id]||{}).w||0;if(Math.abs(w)>.3){c.a=((c.a||0)+w*2.2)%360;mov=true}}});
   const f=JSON.stringify([S.c.map(c=>{const o=out[c.id]||{};return[Math.round((o.v||0)*200),Math.round((o.i||0)*2e4),c.q|0,Math.round((c.vc||0)*50)]}),msgs.length]);
-  if(sucio||mov||f!==firma){firma=f;const a=document.activeElement;dibujar();if(a&&a.id==='rng')inspectorLect();else inspector();sucio=false;guardar()}
+  if(sucio||mov||f!==firma){firma=f;const a=document.activeElement;dibujar();if(a&&a.id==='rng')inspectorLect();else inspector();sucio=false;guardar()}else if(animando)dibujar();
   fase+=1/60;flujo();sonar(S.c.some(c=>c.type==='zum'&&(out[c.id]||{}).on));
   requestAnimationFrame(paso);
 }
 let actx=null,osc=null,gan=null,sonido=false;
 function sonar(on){if(!sonido||!actx)return;gan.gain.setTargetAtTime(on?.05:0,actx.currentTime,.01)}
 function prenderSonido(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(!osc){osc=actx.createOscillator();gan=actx.createGain();gan.gain.value=0;osc.type='square';osc.frequency.value=2300;osc.connect(gan).connect(actx.destination);osc.start()}actx.resume()}catch(e){}}
-function inspectorLect(){const c=sel&&sel.c&&byId(sel.c);if(!c)return;if(c.type==='ldr'){const o=out[c.id]||{},s=$('#insp').querySelectorAll('.rd2 span');if(s.length>1){s[0].lastChild.textContent=fV(o.v||0);s[1].lastChild.textContent=fI(o.i||0)}return}const o=out[c.id]||{},s=$('#insp').querySelectorAll('.rd2 span');if(c.type==='pot'&&s.length>1){s[0].lastChild.textContent=fV(o.vm||0);s[1].lastChild.textContent=fI(o.i||0)}}
+function inspectorLect(){const c=sel&&sel.c&&byId(sel.c);if(!c)return;if(c.type==='ldr'||c.type==='ntc'){const o=out[c.id]||{},s=$('#insp').querySelectorAll('.rd2 span');if(s.length>1){s[0].lastChild.textContent=fV(o.v||0);s[1].lastChild.textContent=fI(o.i||0)}return}const o=out[c.id]||{},s=$('#insp').querySelectorAll('.rd2 span');if(c.type==='pot'&&s.length>1){s[0].lastChild.textContent=fV(o.vm||0);s[1].lastChild.textContent=fI(o.i||0)}}
 /* ───── entradas ───── */
 const svg=$('#svg'),pts=new Map();let drag=null;
 const mundo=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left-view.x)/view.k,(e.clientY-r.top-view.y)/view.k]};
@@ -314,6 +355,8 @@ svg.addEventListener('pointerdown',e=>{
   try{svg.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pts.size===2){const [a,b]=[...pts.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),k:view.k,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,vx:view.x,vy:view.y};return}
   const t=e.target,[mx,my]=mundo(e);
+  if(t.dataset.ph){const c=byId(+t.closest('[data-c]').dataset.c),col=Math.round((mx-c.x)/20),ry=my-c.y;let row=-1,bd=99;PY.forEach((y,r)=>{if(Math.abs(y-ry)<bd){bd=Math.abs(y-ry);row=r}});
+    if(col>=0&&col<PC&&bd<10&&Math.abs(mx-c.x-col*20)<10){const id=c.id,i=row*PC+col;if(pend&&(pend[0]!==id||pend[1]!==i)){wire(pend[0],pend[1],id,i);pend=null}else pend=pend?null:[id,i];drag={};sel=null;sucio=true;return}}
   if(t.dataset.t){const [id,i]=t.dataset.t.split(':').map(Number);
     if(pend&&(pend[0]!==id||pend[1]!==i)){wire(pend[0],pend[1],id,i);pend=null}else pend=pend?null:[id,i];
     drag={term:[id,i],moved:false};sel=null;sucio=true;return}
@@ -343,7 +386,7 @@ svg.addEventListener('pointerup',fin);svg.addEventListener('pointercancel',fin);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
 function zoom(f,cx,cy){const r=svg.getBoundingClientRect();cx=cx===undefined?r.width/2:cx-r.left;cy=cy===undefined?r.height/2:cy-r.top;const k=Math.max(.4,Math.min(2.5,view.k*f));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;sucio=true}
 function centrar(){const r=svg.getBoundingClientRect();if(!S.c.length){view={x:r.width/2,y:r.height/2,k:1};sucio=true;return}
-  const xs=S.c.map(c=>c.x),ys=S.c.map(c=>c.y),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
+  const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
   view={k,x:r.width/2-(x0+x1)/2*k,y:r.height/2-(y0+y1)/2*k};sucio=true}
 $('#zMas').onclick=()=>zoom(1.25);$('#zMen').onclick=()=>zoom(.8);$('#zFit').onclick=centrar;
 $('#insp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=sel&&sel.c&&byId(sel.c);
@@ -364,8 +407,8 @@ $('#insp').addEventListener('input',e=>{if(e.target.id==='rng'){const c=byId(sel
 function inspectorLect2(){}
 $('#insp').addEventListener('change',e=>{if(e.target.id==='rng'){e.target.blur();sucio=true}});
 /* ───── piezas, ejemplos y guardado ───── */
-$('#pal').innerHTML=ORDEN.map(t=>`<button data-add="${t}"><svg viewBox="-64 -70 128 140">${D[t].d({...D[t].p,rot:0},{})}</svg>${D[t].n}</button>`).join('');
-$('#pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=svg.getBoundingClientRect(),n=S.c.length,x=Math.round(((r.width/2-view.x)/view.k+(n%4-1.5)*30)/G)*G,y=Math.round(((r.height/2-view.y)/view.k+(n%3-1)*30)/G)*G;const c=add(b.dataset.add,x,y);sel={c:c.id};pend=null;sucio=true});
+$('#pal').innerHTML=ORDEN.map(t=>`<button data-add="${t}"><svg viewBox="-64 -70 128 140">${t==='proto'?'<rect x="-56" y="-34" width="112" height="72" rx="10" fill="#F3F1EA" stroke="#C9C6BA" stroke-width="3"/><path d="M-44-22h88M-44 26h88" stroke="#D93636" stroke-width="4"/><path d="M-44-8h88M-44 2h88M-44 12h88" stroke="#3A3A47" stroke-width="5" stroke-dasharray="5 7"/>':D[t].d({...D[t].p,rot:0},{})}</svg>${D[t].n}</button>`).join('');
+$('#pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=svg.getBoundingClientRect(),n=S.c.length,x=Math.round(((r.width/2-view.x)/view.k+(n%4-1.5)*30)/G)*G,y=Math.round(((r.height/2-view.y)/view.k+(n%3-1)*30)/G)*G;const c=add(b.dataset.add,b.dataset.add==='proto'?x-280:x,b.dataset.add==='proto'?y-160:y);c.t0=performance.now();sel={c:c.id};pend=null;sucio=true});
 const EJ=[
  ['Encender un LED','Batería, resistencia y LED: el circuito más importante para empezar.',{c:[['bat',200,320,{v:9}],['res',360,200,{r:330}],['led',520,200,{c:'rojo'}]],w:[[0,0,1,0],[1,1,2,0],[2,1,0,1]]}],
  ['LED sin resistencia','Mira qué pasa cuando falta la resistencia, y cómo arreglarlo.',{c:[['bat',200,320,{v:9}],['led',420,200,{c:'azul'}]],w:[[0,0,1,0],[1,1,0,1]]}],
@@ -375,15 +418,19 @@ const EJ=[
  ['Divisor de voltaje','Dos resistencias reparten el voltaje. El voltímetro lo mide.',{c:[['bat',180,360,{v:9}],['res',340,200,{r:1000}],['res',520,200,{r:2200}],['vol',520,340,{}]],w:[[0,0,1,0],[1,1,2,0],[2,1,0,1],[3,0,2,0],[3,1,2,1]]}],
  ['Transistor como interruptor','Una corriente muy pequeña en la base enciende el foco. Mantén el pulsador.',{c:[['bat',160,400,{v:9}],['btn',300,240,{}],['res',440,240,{r:10000}],['npn',600,300,{}],['foco',600,140,{}]],w:[[0,0,1,0],[1,1,2,0],[2,1,3,1],[0,0,4,0],[4,1,3,0],[3,2,0,1]]}],
  ['Luz que enciende de noche','Baja la luz del sensor: cuando oscurece, el transistor enciende el LED.',{c:[['bat',140,440,{v:9}],['res',300,200,{r:47000}],['ldr',300,340,{x:.9}],['npn',520,340,{}],['res',520,160,{r:330}],['led',660,160,{c:'azul'}]],w:[[0,0,1,0],[1,1,2,0],[2,1,0,1],[1,1,3,1],[0,0,4,0],[4,1,5,0],[5,1,3,0],[3,2,0,1]]}],
+ ['LED en la protoboard','El mismo circuito del LED, armado como en una tabla de verdad.',{c:[['proto',200,200,{}],['bat',120,640,{v:9}],['res',300,300,{r:330}],['led',360,280,{c:'verde'}]],w:[[1,0,0,0],[1,1,0,30],[0,3,0,63],[0,189,0,39]]}],
+ ['Relé que enciende un motor','El pulsador mueve poca corriente y el relé enciende el motor por otro camino.',{c:[['bat',140,420,{v:9}],['btn',280,240,{}],['rele',460,260,{}],['mot',660,260,{}]],w:[[0,0,1,0],[1,1,2,0],[2,1,0,1],[0,0,2,2],[2,3,3,0],[3,1,0,1]]}],
+ ['Mezclar colores','Enciende los interruptores y mezcla rojo, verde y azul.',{c:[['bat',120,460,{v:5}],['sw',260,160,{on:true}],['sw',260,240,{}],['sw',260,320,{on:true}],['res',420,160,{r:220}],['res',420,240,{r:220}],['res',420,320,{r:220}],['rgb',620,260,{}]],w:[[0,0,1,0],[0,0,2,0],[0,0,3,0],[1,1,4,0],[2,1,5,0],[3,1,6,0],[4,1,7,0],[5,1,7,2],[6,1,7,3],[7,1,0,1]]}],
+ ['Alarma de temperatura','Sube la temperatura del sensor: al calentarse, suena el zumbador.',{c:[['bat',140,460,{v:9}],['ntc',300,200,{x:.25}],['res',300,360,{r:470}],['npn',520,360,{}],['zum',520,180,{}]],w:[[0,0,1,0],[1,1,2,0],[2,1,0,1],[1,1,3,1],[0,0,4,0],[4,1,3,0],[3,2,0,1]]}],
  ['Motor con interruptor','Un motor y un foco en paralelo, cada uno recibe todo el voltaje.',{c:[['bat',180,360,{v:5}],['sw',320,200,{on:true}],['mot',480,200,{}],['foco',640,200,{}]],w:[[0,0,1,0],[1,1,2,0],[2,0,3,0],[2,1,0,1],[3,1,2,1]]}]
 ];
-function cargar(d,sinCentrar){S={c:[],w:[]};seq=1;const ids=d.c.map(([t,x,y,p])=>add(t,x,y,p).id);d.w.forEach(([a,ai,b,bi,ex])=>wire(ids[a],ai,ids[b],bi,ex||{}));sel=null;pend=null;out={};sucio=true;if(!sinCentrar)centrar()}
+function cargar(d,sinCentrar){cargando=true;S={c:[],w:[]};seq=1;const ids=d.c.map(([t,x,y,p])=>add(t,x,y,p).id);d.w.forEach(([a,ai,b,bi,ex])=>wire(ids[a],ai,ids[b],bi,ex||{}));cargando=false;sel=null;pend=null;out={};sucio=true;if(!sinCentrar)centrar()}
 $('#ejs').innerHTML=EJ.map((e,i)=>`<button data-ej="${i}"><b>${e[0]}</b><small>${e[1]}</small></button>`).join('');
 $('#ejs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cargar(EJ[+b.dataset.ej][2]);$('#hEj').classList.remove('on')});
 const abrir=id=>$(id).classList.add('on');$('#bEj').onclick=()=>abrir('#hEj');$('#bMas').onclick=()=>abrir('#hMas');
 document.querySelectorAll('.hoja').forEach(h=>h.addEventListener('click',e=>{if(e.target===h||e.target.hasAttribute('data-x'))h.classList.remove('on')}));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
-const empaca=()=>({c:S.c.map(c=>{const {id,type,x,y,rot,vd,vc,qi,qs,a,vbe,vbc,...p}=c;return[type,x,y,{...p,rot}]}),w:S.w.map(w=>[S.c.findIndex(c=>c.id===w.a),w.ai,S.c.findIndex(c=>c.id===w.b),w.bi,{...(w.pts?{pts:w.pts}:{}),...(w.auto?{auto:true}:{}),...(w.col?{col:w.col}:{})}])});
+const empaca=()=>({c:S.c.map(c=>{const {id,type,x,y,rot,vd,vc,qi,qs,a,vbe,vbc,vr,fx,t0,...p}=c;return[type,x,y,{...p,rot}]}),w:S.w.map(w=>[S.c.findIndex(c=>c.id===w.a),w.ai,S.c.findIndex(c=>c.id===w.b),w.bi,{...(w.pts?{pts:w.pts}:{}),...(w.auto?{auto:true}:{}),...(w.col?{col:w.col}:{})}])});
 let tg=0,hist=[],hi=-1;function guardar(){clearTimeout(tg);tg=setTimeout(()=>{const s=JSON.stringify(empaca());if(s!==hist[hi]){hist.length=hi+1;hist.push(s);if(hist.length>60)hist.shift();hi=hist.length-1}try{localStorage.setItem('tovel-lab-1',s)}catch(e){}},350)}
 const ir=n=>{if(hi+n<0||hi+n>=hist.length)return toast(n<0?'Nada que deshacer':'Nada que rehacer');hi+=n;const s=hist[hi];cargar(JSON.parse(s),true);hist[hi]=s};
 $('#uDes').onclick=()=>ir(-1);$('#uRe').onclick=()=>ir(1);

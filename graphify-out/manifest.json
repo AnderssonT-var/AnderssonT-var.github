@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "contacto.html": {
-    "mtime": 1798315159.72233,
-    "seen": 1798315355.4600182,
-    "ast_hash": "c29ee534029a20cdf16051177d210f21",
+    "mtime": 1798315878.2816162,
+    "seen": 1798315994.7071238,
+    "ast_hash": "33bb60ce230308c83f557d4710d8cbb8",
     "semantic_hash": ""
   },
   "css/fonts/linecons/index.html": {
@@ -4968,9 +4968,9 @@
     "semantic_hash": ""
   },
   "desarrollador/index.html": {
-    "mtime": 1798315159.72233,
-    "seen": 1798315355.4604344,
-    "ast_hash": "f26ebf769b03f68d3113dffd3e0bfa91",
+    "mtime": 1798315878.283767,
+    "seen": 1798315994.7074883,
+    "ast_hash": "be111736b1298de34416579f34390bf0",
     "semantic_hash": ""
   },
   "futuro/indexfuturo.html": {
@@ -4980,15 +4980,15 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1798315159.72233,
-    "seen": 1798315355.460437,
-    "ast_hash": "4a2059fdf96cb1e437acd2ca1939c21b",
+    "mtime": 1798315878.2818549,
+    "seen": 1798315994.7074904,
+    "ast_hash": "e65726d524ecb0c2137428b61e342726",
     "semantic_hash": ""
   },
   "labs.html": {
-    "mtime": 1798315159.72233,
-    "seen": 1798315355.460438,
-    "ast_hash": "95e609fde9ea494085aff73b77d18fdb",
+    "mtime": 1798315878.2820535,
+    "seen": 1798315994.7074933,
+    "ast_hash": "0e4604959177ddf3ab5a44d91766c657",
     "semantic_hash": ""
   },
   "portfolio-project-1.html": {
@@ -5004,21 +5004,21 @@
     "semantic_hash": ""
   },
   "privacidad-ahorro.html": {
-    "mtime": 1798315159.72233,
-    "seen": 1798315355.4604428,
-    "ast_hash": "b09cbab8494434efd6be7fd5a483fa21",
+    "mtime": 1798315878.2824593,
+    "seen": 1798315994.7074978,
+    "ast_hash": "47cb81efac4ec5bf579794ba5874e077",
     "semantic_hash": ""
   },
   "privacidad-calculadora.html": {
-    "mtime": 1798315159.7263303,
-    "seen": 1798315355.460444,
-    "ast_hash": "ead9a677557d9da159452327fd6473a9",
+    "mtime": 1798315878.2827554,
+    "seen": 1798315994.707499,
+    "ast_hash": "e40d082f73b815621f2f4e0a08cbb535",
     "semantic_hash": ""
   },
   "productos.html": {
-    "mtime": 1798315167.8054044,
-    "seen": 1798315355.460445,
-    "ast_hash": "3358964b8cf11ed287372e7fdc6939b0",
+    "mtime": 1798315878.283274,
+    "seen": 1798315994.7074997,
+    "ast_hash": "e6776e308225da942141bf9220da7f49",
     "semantic_hash": ""
   },
   "resume.html": {
@@ -5028,9 +5028,9 @@
     "semantic_hash": ""
   },
   "servicios.html": {
-    "mtime": 1798315159.7263303,
-    "seen": 1798315355.4604487,
-    "ast_hash": "b5c7d41e356447687439b71b351c9376",
+    "mtime": 1798315878.2835593,
+    "seen": 1798315994.707503,
+    "ast_hash": "296c41af9b6ee6e1ea81aaa27fa07374",
     "semantic_hash": ""
   },
   "demos/gestor/Files/Ecosistemas_del_Ecuador.pdf": {
@@ -9144,9 +9144,9 @@
     "semantic_hash": ""
   },
   "tovel-pdf/index.html": {
-    "mtime": 1798315159.7263303,
-    "seen": 1798315355.460452,
-    "ast_hash": "55bedaf9fd056b984e64f5ef8c89ecda",
+    "mtime": 1798315878.284717,
+    "seen": 1798315994.7075057,
+    "ast_hash": "76c1e816f5bee10470a2f6678385d728",
     "semantic_hash": ""
   },
   "img/tovel-pdf/cedula.webp": {
@@ -9234,9 +9234,9 @@
     "semantic_hash": ""
   },
   "tovel-pc-suite/index.html": {
-    "mtime": 1798315159.7263303,
-    "seen": 1798315355.4604497,
-    "ast_hash": "b52d570953d78cb9f69d64b00ad6c566",
+    "mtime": 1798315878.284025,
+    "seen": 1798315994.707504,
+    "ast_hash": "c01cfb9254874fde3a7eb29371519fea",
     "semantic_hash": ""
   },
   "img/apps/tovel-pc-suite.webp": {
@@ -9291,6 +9291,24 @@
     "mtime": 1798315159.6583302,
     "seen": 1798315355.4612837,
     "ast_hash": "c4847c26cf811389cd5734fed67b8bae",
+    "semantic_hash": ""
+  },
+  "laboratorio/index.html": {
+    "mtime": 1798315728.4604132,
+    "seen": 1798315994.707492,
+    "ast_hash": "7bfa1813bbb92ee070d656e3d980a0cb",
+    "semantic_hash": ""
+  },
+  "img/apps/laboratorio.webp": {
+    "mtime": 1798315744.382365,
+    "seen": 1798315994.708081,
+    "ast_hash": "6d3e8a5d22c1816d8b7068d8f18b3721",
+    "semantic_hash": ""
+  },
+  "img/labs/laboratorio.webp": {
+    "mtime": 1798315766.2823663,
+    "seen": 1798315994.7081203,
+    "ast_hash": "06b49f93a3e32008e509e3e624df7b1b",
     "semantic_hash": ""
   }
 }

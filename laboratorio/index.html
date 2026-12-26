@@ -432,8 +432,13 @@ function dibujar(){animando=false;
   gT.innerHTML+=S.w.map(w=>{if(!w.t0)return'';const e=(ahora-w.t0)/420;if(e>=1){delete w.t0;return''}return `<path d="${forma(w)}" stroke="#FFB627" stroke-width="${14*(1-e)+4}" stroke-opacity="${.8*(1-e)}" fill="none" stroke-linecap="round" pointer-events="none"/>`}).join('');
   $('#aviso').innerHTML=(pend?[['',`Ahora toca otro punto blanco para unirlo con un cable.`]]:msgs.slice(0,2)).map(m=>`<div class="${m[0]}">${m[1]}</div>`).join('');
 }
-function inspector(){
-  const el=$('#insp'),c=sel&&sel.c&&byId(sel.c),w=sel&&sel.w;
+/* El panel solo se vuelve a escribir si cambió, y nunca mientras hay un dedo encima:
+   si el botón se reemplaza entre que el dedo baja y sube, el celular no cuenta el toque. */
+const INS=document.createElement('div');let insTxt=null,insDedo=false,insT=0;
+function inspector(){if(insDedo)return;inspector0();const el=$('#insp'),h=INS.innerHTML;el.classList.toggle('on',INS.classList.contains('on'));if(h!==insTxt){insTxt=h;el.innerHTML=h}}
+function insSuelta(){clearTimeout(insT);insT=setTimeout(()=>{insDedo=false;sucio=true},60)}
+function inspector0(){
+  const el=INS,c=sel&&sel.c&&byId(sel.c),w=sel&&sel.w;
   if(!c&&!w){el.classList.remove('on');el.innerHTML=`<div class="hd"><b>Laboratorio de circuitos</b></div><p>Toca una pieza para ver su voltaje y su corriente, cambiar su valor, girarla o borrarla.</p><p>Toca un punto blanco y luego otro para unirlos con un cable.</p>`;return}
   el.classList.add('on');
   if(w){const W=S.w.find(k=>k.id===w),n=S.w.indexOf(W),cc=colorDe(W,n);el.innerHTML=`<div class="hd"><b>Cable</b></div><div class="rd2"><span><small>Corriente</small>${fI(Math.abs(W.i||0))}</span></div><div class="sw6">${COL.map(c=>`<button style="background:${c}" class="${c===cc?'on':''}" data-col="${c}" aria-label="Color"></button>`).join('')}</div>${W.pts?'<p>Arrastra los puntos naranjas para mover el cable. Arrastra un punto blanco para crear una esquina nueva.</p>':''}<div class="acc"><button data-a="${W.pts?'colw':'ordw'}">${W.pts?'Colgar':'Ordenar'}</button><button class="del" data-a="delw">Quitar cable</button></div>`;return}
@@ -518,6 +523,8 @@ function centrar(){const r=svg.getBoundingClientRect();if(!S.c.length){view={x:r
   const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:c.type==='placa'?[c.x-30,c.x+20]:c.type==='pant'?[c.x-40,c.x+40]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
   view={k,x:r.width/2-(x0+x1)/2*k,y:r.height/2-(y0+y1)/2*k};sucio=true}
 $('#zMas').onclick=()=>zoom(1.25);$('#zMen').onclick=()=>zoom(.8);$('#zFit').onclick=centrar;
+$('#insp').addEventListener('pointerdown',()=>{insDedo=true;clearTimeout(insT);insT=setTimeout(()=>{insDedo=false},1500)});
+addEventListener('pointerup',insSuelta);addEventListener('pointercancel',insSuelta);
 $('#insp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=sel&&sel.c&&byId(sel.c);
   if(b.dataset.set!==undefined&&c){const d=D[c.type].ops,v=d[1].find(v=>String(v)===b.dataset.set);c[d[0]]=v;if(c.type==='led'){c.vd=0}}
   const a=b.dataset.a;

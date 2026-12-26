@@ -63,6 +63,12 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--or);height:28px}
 #hCod .sub{background:#F2542D;color:#2a0d04}#hCod h3{font-size:15px;margin-top:14px}
 #mon{margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--bg);font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;height:96px;overflow:auto;white-space:pre-wrap}
 #hCod details{margin-top:12px;font-size:14px}#hCod summary{font-weight:700;cursor:pointer}#hCod ul{margin:8px 0 0 18px;display:grid;gap:6px;color:var(--mut)}#hCod code{font:13px ui-monospace,Menlo,monospace;color:var(--ink)}
+#hEj h3{font-size:15px;margin-top:18px}#hEj h3+.ej{margin-top:8px}
+#lec{position:fixed;left:12px;right:12px;top:64px;z-index:25;display:none;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:14px;background:#101014;color:#fff;box-shadow:0 10px 28px -12px #000a}
+#lec.on{display:block}#lec small{font:600 12px/1 Inter,sans-serif;color:#FFB627}#lec p{margin-top:8px;font:500 15px/1.4 Inter,sans-serif}#lec p b{color:#FFB627}
+#lec .pb{height:4px;border-radius:2px;background:#2A2A33;margin-top:8px;overflow:hidden}#lec .pb i{display:block;height:100%;background:#F2542D;transition:width .3s}
+#lec .lb{display:flex;gap:8px;margin-top:10px}#lec .lb button{height:36px;padding:0 14px;border-radius:10px;background:#2A2A33;color:#fff;font:600 13px/1 Inter,sans-serif}#lec .lb .pr{background:#F2542D;color:#2a0d04}
+.aviso,.zoom{top:calc(12px + var(--lh,0px))}
 .cerrar{margin-top:14px;width:100%;height:44px;border-radius:12px;background:var(--ink);color:#fff;font:700 15px/1 Inter,sans-serif}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font:600 14px/1.2 Inter,sans-serif;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
 @media(min-width:900px){
@@ -80,7 +86,7 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--or);height:28px}
 <header class="bar">
   <a href="../labs.html" aria-label="Volver a Tovel Labs"><svg width="26" height="26" viewBox="0 0 58 58" aria-hidden="true"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="7" fill="#FFB627"/></svg>tovel</a>
   <h1>Laboratorio de circuitos</h1>
-  <button class="tb" id="bCab">Cables</button><button class="tb" id="bEj">Ejemplos</button><button class="tb" id="bMas">Más</button>
+  <button class="tb" id="bCab">Cables</button><button class="tb" id="bEj">Aprender</button><button class="tb" id="bMas">Más</button>
 </header>
 <main class="mesa" id="mesa">
   <svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="Mesa de trabajo">
@@ -94,7 +100,7 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--or);height:28px}
 <section class="insp" id="insp"></section>
 <nav class="pal" id="pal" aria-label="Piezas"></nav>
 
-<div class="hoja" id="hEj"><div><h2>Circuitos de ejemplo</h2><p>Carga uno, juega con él y cámbialo.</p><div class="ej" id="ejs"></div><button class="cerrar" data-x>Cerrar</button></div></div>
+<div class="hoja" id="hEj"><div><h2>Aprender</h2><p>Sigue una lección paso a paso o carga un circuito listo y cámbialo.</p><h3>Lecciones paso a paso</h3><div class="ej" id="lecs"></div><h3>Circuitos listos</h3><div class="ej" id="ejs"></div><button class="cerrar" data-x>Cerrar</button></div></div>
 <div class="hoja" id="hCab"><div><h2>Cables</h2><p>Elige cómo se ven. Toca un cable para cambiarle el color o moverlo a mano.</p>
   <div class="ej"><button id="cOrd"><b>Ordenar todos</b><small>Cada cable sigue un camino recto con esquinas, sin pasar por encima de las piezas</small></button>
   <button id="cCol"><b>Colgar todos</b><small>Cables sueltos, como en una mesa de trabajo</small></button>
@@ -118,10 +124,11 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--or);height:28px}
 <li>Distancia: <code>pulseIn(eco, HIGH) / 58</code> da los centímetros.</li>
 <li>La pata 13 es la luz que trae la placa.</li></ul></details>
 <button class="cerrar" data-x>Cerrar</button></div></div>
-<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 3.1. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
+<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 4. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
   <div class="ej"><button id="mCompartir"><b>Compartir este circuito</b><small>Copia un enlace que abre el mismo circuito</small></button><button id="mBorrar"><b>Mesa vacía</b><small>Quita todas las piezas</small></button>
   <button id="mAyuda"><b>Cómo se usa</b><small>Toca una pieza de abajo para ponerla. Arrástrala para moverla. Toca un punto blanco y luego otro para unirlos con un cable. Toca una pieza para cambiar su valor, girarla o borrarla.</small></button></div>
   <p style="margin-top:14px">Es un simulador para aprender: no reemplaza las medidas ni la seguridad de un circuito real. Desarrollado por A.T.</p><button class="cerrar" data-x>Cerrar</button></div></div>
+<div id="lec" aria-live="polite"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -256,6 +263,10 @@ void loop() {
 }
 `;
 const dcm=c=>Math.round(2+c.x*198);
+D.osc={n:'Osciloscopio',t:[[-20,80],[20,80]],p:{},
+  ic:'<rect x="-56" y="-36" width="112" height="72" rx="9" fill="#101014"/><rect x="-46" y="-26" width="92" height="52" rx="5" fill="#0B1F17"/><path d="M-40 14h14v-28h18v28h18v-28h18v28h10" stroke="#5DF2A0" stroke-width="4" fill="none" stroke-linejoin="round"/>',
+  d:c=>{const H=c.h||[],mx=Math.max(1,...H.map(Math.abs)),es=[1,2,5,10,20,50].find(e=>e>=mx)||50;let pts='';H.forEach((v,i)=>pts+=`${-70+i} ${(-6-v/es*34).toFixed(1)} `);
+    return `${sel&&sel.c===c.id&&c.id?'<rect x="-90" y="-66" width="180" height="162" rx="16" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>':''}<path d="M-20 80V56M20 80V56" ${leg}/><rect x="-82" y="-58" width="164" height="116" rx="12" fill="#101014"/><rect x="-72" y="-46" width="144" height="80" rx="6" fill="#0B1F17"/><path d="M-72-6h144M-36-46v80M0-46v80M36-46v80M-72-26h144M-72 14h144" stroke="#1E4634" stroke-width="1"/>${pts?`<polyline points="${pts}" fill="none" stroke="#5DF2A0" stroke-width="2" stroke-linejoin="round"/>`:''}<text x="-66" y="-36" style="text-anchor:start;font:600 8px Inter,sans-serif" fill="#5DF2A0">${es} V</text><text x="66" y="30" style="text-anchor:end;font:600 8px Inter,sans-serif" fill="#5DF2A0">${H.length?fV(H[H.length-1]):''}</text><text x="-20" y="50" class="s w">+</text><text x="20" y="50" class="s w">−</text>`}};
 Object.assign(D,{
  servo:{n:'Servo',t:[[-20,40],[0,40],[20,40]],p:{},
   d:c=>{const a=c.sa===undefined?90:c.sa;return `<path d="M-20 40V14M0 40V14M20 40V14" ${leg}/><rect x="-34" y="-30" width="68" height="46" rx="8" fill="#101014"/><rect x="-44" y="-12" width="88" height="8" rx="3" fill="#2A2A33"/><circle cy="-12" r="13" fill="#2A2A33"/><g transform="rotate(${a-90} 0 -12)"><rect x="-5" y="-52" width="10" height="46" rx="5" fill="#F5F5F7" stroke="#B9B9C6" stroke-width="1.5"/><circle cy="-44" r="2" fill="#B9B9C6"/></g><circle cy="-12" r="4" fill="#F2542D"/><text y="10" class="s w">${Math.round(a)}°</text><text x="-20" y="56" class="s" fill="#F2542D">S</text><text y="56" class="s">+</text><text x="20" y="56" class="s">−</text>`}},
@@ -275,8 +286,8 @@ D.placa={n:'Placa Tovel',t:[...Array(8)].map((_,k)=>[-70+20*k,-60]).concat(PTX.m
     [[-70,'SDA'],[10,'SCL']].forEach(([x,l])=>h+=`<circle cx="${x}" cy="32" r="3.2" fill="#55555F"/><text x="${x}" y="22" class="s w" style="font-size:7px">${l}</text>`);
     const l13=P.v[13]>.2;h+=`${l13?'<circle cx="-66" cy="6" r="12" fill="#FFB627" opacity=".55" filter="url(#glow)"/>':''}<circle cx="-66" cy="6" r="5" fill="${l13?'#FFB627':'#4A4A55'}"/><text x="-46" y="10" class="s w">13</text><circle cx="-66" cy="-10" r="3.5" fill="${P.err?'#E53935':'#2EB872'}"/>`;
     return h}};
-const ORDEN=['bat','res','led','btn','sw','pot','cap','proto','placa','servo','dist','pant','dio','npn','ldr','ntc','rele','rgb','foco','mot','zum','vol','amp'];
-const BB={bat:[-36,-54,36,58],res:[-28,-16,28,16],btn:[-28,-18,28,18],sw:[-30,-16,30,16],dio:[-26,-14,26,14],pot:[-30,-30,30,22],vol:[-56,-42,56,26],amp:[-56,-42,56,26]},BBD=[-28,-38,28,20];BB.placa=[-96,-66,96,66];BB.pant=[-98,-48,98,60];BB.servo=[-36,-56,36,40];BB.dist=[-48,-32,48,40];
+const ORDEN=['bat','res','led','btn','sw','pot','cap','proto','placa','servo','dist','pant','osc','dio','npn','ldr','ntc','rele','rgb','foco','mot','zum','vol','amp'];
+const BB={bat:[-36,-54,36,58],res:[-28,-16,28,16],btn:[-28,-18,28,18],sw:[-30,-16,30,16],dio:[-26,-14,26,14],pot:[-30,-30,30,22],vol:[-56,-42,56,26],amp:[-56,-42,56,26]},BBD=[-28,-38,28,20];BB.placa=[-96,-66,96,66];BB.osc=[-84,-60,84,80];BB.pant=[-98,-48,98,60];BB.servo=[-36,-56,36,40];BB.dist=[-48,-32,48,40];
 const rot=(c,x,y)=>{const r=(c.rot||0)*Math.PI/2,co=Math.round(Math.cos(r)),si=Math.round(Math.sin(r));return[x*co-y*si,x*si+y*co]};
 const caja=c=>{const b=BB[c.type]||BBD,[x0,y0]=rot(c,b[0],b[1]),[x1,y1]=rot(c,b[2],b[3]);return[c.x+Math.min(x0,x1),c.y+Math.min(y0,y1),c.x+Math.max(x0,x1),c.y+Math.max(y0,y1)]};
 const salida=(c,i)=>{if(c.type==='proto')return[0,(i/PC|0)<7?-1:1];if(c.type==='placa')return rot(c,0,D.placa.t[i][1]<0?-1:1);const [x,y]=D[c.type].t[i];return rot(c,...(c.type==='bat'?[0,-1]:y>=20?[0,1]:x<0?[-1,0]:[1,0]))};
@@ -322,7 +333,7 @@ function resolver(dt){
         case'btn':case'sw':if(c.on)R(a,b,100);break;
         case'pot':{const w=nd(c,2),m=nd(c,1);R(a,m,1/Math.max(1,c.r*c.x));R(m,w,1/Math.max(1,c.r*(1-c.x)));break}
         case'foco':R(a,b,1/30);break;case'mot':R(a,b,1/24);break;case'zum':R(a,b,1/180);break;
-        case'vol':R(a,b,1e-7);break;case'amp':R(a,b,20);break;
+        case'vol':case'osc':R(a,b,1e-7);break;case'amp':R(a,b,20);break;
         case'cap':if(dt){const g=c.c/dt;R(a,b,g);I(b,a,g*c.vc)}break;
         case'led':if(!c.q){const vt=.05,is=.02/Math.exp(LED[c.c][1]/vt),e=Math.exp(Math.min(c.vd,4)/vt),id=is*(e-1),gd=is/vt*e+1e-12;R(a,b,gd);I(a,b,id-gd*c.vd)}break;
       }}
@@ -353,7 +364,7 @@ function resolver(dt){
       case'foco':o.i=v/30;o.b=Math.min(1,v*o.i/1.2);break;
       case'mot':o.i=v/24;o.w=v;break;
       case'zum':o.i=v/180;o.on=Math.abs(v)>2.5;break;
-      case'vol':o.i=0;break;case'amp':o.i=v*20;break;
+      case'vol':case'osc':o.i=0;break;case'amp':o.i=v*20;break;
       case'dio':{const vt=.05,is=.02/Math.exp(.72/vt);o.i=is*(Math.exp(Math.min(c.vd,1.4)/vt)-1);break}
       case'ldr':o.i=v/(200*10**(3*(1-c.x)));break;
       case'npn':{const ef=Math.exp(Math.min(c.vbe,.95)/VT),er=Math.exp(Math.min(c.vbc,.95)/VT);o.i=IS*(ef-er)-IS/BR*(er-1);o.ib=IS/BF*(ef-1)+IS/BR*(er-1);o.v=x[a]-x[nd(c,2)];o.vbe=c.vbe;if(o.i>.6)msgs.push(['am',`<b>El transistor lleva ${fI(o.i)}.</b> Uno pequeño aguanta unos 600 mA.`]);break}
@@ -426,7 +437,7 @@ function dibujar(){animando=false;
   gH.innerHTML=sw&&sw.pts?(()=>{const P=puntos(sw);let h='';for(let i=0;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;if(Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1])>44)h+=`<circle cx="${mx}" cy="${my}" r="6" fill="#fff" stroke="#F2542D" stroke-width="2"/><circle cx="${mx}" cy="${my}" r="17" fill="#000" opacity="0" data-hm="${i}"/>`}
     sw.pts.forEach((q,i)=>h+=`<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#F2542D" stroke="#fff" stroke-width="2.5"/><circle cx="${q[0]}" cy="${q[1]}" r="18" fill="#000" opacity="0" data-h="${i}"/>`);return h})():'';
   const ahora=performance.now();
-  gC.innerHTML=S.c.slice().sort((a,b)=>(b.type==='proto')-(a.type==='proto')).map(c=>{const o=out[c.id]||{},ed=c.t0?Math.min(1,(ahora-c.t0)/260):1,esc=ed<1?.6+.4*(1-(1-ed)**3)+.12*Math.sin(ed*Math.PI):1;if(c.type==='proto')return `<g transform="translate(${c.x},${c.y}) scale(${esc})" data-c="${c.id}">${sel&&sel.c===c.id?`<rect x="-30" y="-30" width="${(PC-1)*20+60}" height="380" rx="18" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>`:''}${D.proto.d(c)}</g>`;return `<g transform="translate(${c.x},${c.y}) rotate(${(c.rot||0)*90}) scale(${esc})" data-c="${c.id}">${efecto(c,o,ahora)}${sel&&sel.c===c.id&&c.type!=='placa'&&c.type!=='pant'?'<rect x="-62" y="-66" width="124" height="136" rx="16" fill="#F2542D" opacity=".1" stroke="#F2542D" stroke-width="1.5" stroke-dasharray="5 4"/>':''}<rect x="-46" y="-50" width="92" height="96" fill="#000" opacity="0"/>${D[c.type].d(c,o)}</g>`}).join('');
+  gC.innerHTML=S.c.slice().sort((a,b)=>(b.type==='proto')-(a.type==='proto')).map(c=>{const o=out[c.id]||{},ed=c.t0?Math.min(1,(ahora-c.t0)/260):1,esc=ed<1?.6+.4*(1-(1-ed)**3)+.12*Math.sin(ed*Math.PI):1;if(c.type==='proto')return `<g transform="translate(${c.x},${c.y}) scale(${esc})" data-c="${c.id}">${sel&&sel.c===c.id?`<rect x="-30" y="-30" width="${(PC-1)*20+60}" height="380" rx="18" fill="none" stroke="#F2542D" stroke-width="2" stroke-dasharray="6 5"/>`:''}${D.proto.d(c)}</g>`;return `<g transform="translate(${c.x},${c.y}) rotate(${(c.rot||0)*90}) scale(${esc})" data-c="${c.id}">${efecto(c,o,ahora)}${sel&&sel.c===c.id&&c.type!=='placa'&&c.type!=='pant'&&c.type!=='osc'?'<rect x="-62" y="-66" width="124" height="136" rx="16" fill="#F2542D" opacity=".1" stroke="#F2542D" stroke-width="1.5" stroke-dasharray="5 4"/>':''}<rect x="-46" y="-50" width="92" height="96" fill="#000" opacity="0"/>${D[c.type].d(c,o)}</g>`}).join('');
   gT.innerHTML=S.c.map(c=>D[c.type].t.map((_,i)=>{const [x,y]=tpos(c,i),p=pend&&pend[0]===c.id&&pend[1]===i;return `<circle cx="${x}" cy="${y}" r="${p?10:7}" fill="${p?'#F2542D':'#fff'}" stroke="#101014" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="19" fill="#000" opacity="0" data-t="${c.id}:${i}"/>`}).join('')).join('');
   if(pend){const pc=byId(pend[0]);if(pc&&pc.type==='proto'){const [x,y]=tpos(pc,pend[1]);gT.innerHTML+=`<circle cx="${x}" cy="${y}" r="9" fill="#F2542D" stroke="#101014" stroke-width="2"/>`}}
   gT.innerHTML+=S.w.map(w=>{if(!w.t0)return'';const e=(ahora-w.t0)/420;if(e>=1){delete w.t0;return''}return `<path d="${forma(w)}" stroke="#FFB627" stroke-width="${14*(1-e)+4}" stroke-opacity="${.8*(1-e)}" fill="none" stroke-linecap="round" pointer-events="none"/>`}).join('');
@@ -451,6 +462,7 @@ function inspector0(){
   h+='</div>';
   if(d.ops)h+=`<div class="ops">${d.ops[1].map(v=>`<button class="${c[d.ops[0]]===v?'on':''}" data-set="${v}">${d.ops[2](v)}</button>`).join('')}</div>`;
   if(c.type==='npn')h=h.replace('</div>',`<span><small>Corriente de base</small>${fI(o.ib||0)}</span></div>`).replace('Voltaje<','Voltaje C a E<').replace('Corriente<','Corriente de colector<');
+  if(c.type==='osc')h+=`<p>Dibuja cómo cambia el voltaje con el tiempo. Pon la punta + donde quieres medir y la − en el negativo o en GND. La pantalla muestra los últimos cinco segundos.</p>`;
   if(c.type==='servo')h+=`<p>Un motor que gira al ángulo que le ordena la placa, de 0 a 180 grados. Conecta S a una pata de la placa, + a 5V y − a GND.</p>`;
   if(c.type==='dist')h+=`<input type="range" min="0" max="100" value="${Math.round(c.x*100)}" id="rng" aria-label="Distancia del objeto"><p>Mide qué tan lejos está un objeto. Mueve la barra para acercarlo o alejarlo. Conecta VCC a 5V, GND a GND, y Trig y Eco a dos patas de la placa.</p>`;
   if(c.type==='pant')h+=`<p>Pantalla de dos renglones de 16 letras. Conecta SDA y SCL a las patas SDA y SCL de la placa, VCC a 5V y GND a GND.</p>`;
@@ -470,9 +482,9 @@ function inspector0(){
 /* ───── bucle ───── */
 let firma='',otra=false;
 function paso(){
-  placas();const caps=S.c.some(c=>c.type==='cap');
+  placas();lecRevisa();const caps=S.c.some(c=>c.type==='cap');
   if(caps){for(let i=0;i<8;i++)resolver(.002)}else if(sucio){otra=false;resolver(0);if(otra)resolver(0)}
-  let mov=false;S.c.forEach(c=>{if(c.type==='servo'&&c.st!==undefined){if(c.sa===undefined)c.sa=90;const d=c.st-c.sa;if(Math.abs(d)>.3){c.sa+=Math.max(-7,Math.min(7,d));mov=true}}if(c.type==='dist'&&c.pw)mov=true;if(c.type==='mot'){const w=(out[c.id]||{}).w||0;if(Math.abs(w)>.3){c.a=((c.a||0)+w*2.2)%360;mov=true}}});
+  let mov=false;S.c.forEach(c=>{if(c.type==='servo'&&c.st!==undefined){if(c.sa===undefined)c.sa=90;const d=c.st-c.sa;if(Math.abs(d)>.3){c.sa+=Math.max(-7,Math.min(7,d));mov=true}}if(c.type==='dist'&&c.pw)mov=true;if(c.type==='osc'){c.n=(c.n||0)+1;if(c.n%2===0){(c.h=c.h||[]).push((out[c.id]||{}).v||0);if(c.h.length>140)c.h.shift()}mov=true}if(c.type==='mot'){const w=(out[c.id]||{}).w||0;if(Math.abs(w)>.3){c.a=((c.a||0)+w*2.2)%360;mov=true}}});
   const f=JSON.stringify([S.c.map(c=>{const o=out[c.id]||{};return[Math.round((o.v||0)*200),Math.round((o.i||0)*2e4),c.q|0,Math.round((c.vc||0)*50)]}),msgs.length]);
   if(sucio||mov||f!==firma){firma=f;const a=document.activeElement;dibujar();if(a&&a.id==='rng')inspectorLect();else inspector();sucio=false;guardar()}else if(animando)dibujar();
   fase+=1/60;flujo();sonar(S.c.some(c=>c.type==='zum'&&(out[c.id]||{}).on));
@@ -520,7 +532,7 @@ svg.addEventListener('pointerup',fin);svg.addEventListener('pointercancel',fin);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
 function zoom(f,cx,cy){const r=svg.getBoundingClientRect();cx=cx===undefined?r.width/2:cx-r.left;cy=cy===undefined?r.height/2:cy-r.top;const k=Math.max(.4,Math.min(2.5,view.k*f));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;sucio=true}
 function centrar(){const r=svg.getBoundingClientRect();if(!S.c.length){view={x:r.width/2,y:r.height/2,k:1};sucio=true;return}
-  const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:c.type==='placa'?[c.x-30,c.x+20]:c.type==='pant'?[c.x-40,c.x+40]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
+  const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:c.type==='placa'?[c.x-30,c.x+20]:c.type==='pant'||c.type==='osc'?[c.x-40,c.x+40]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
   view={k,x:r.width/2-(x0+x1)/2*k,y:r.height/2-(y0+y1)/2*k};sucio=true}
 $('#zMas').onclick=()=>zoom(1.25);$('#zMen').onclick=()=>zoom(.8);$('#zFit').onclick=centrar;
 $('#insp').addEventListener('pointerdown',()=>{insDedo=true;clearTimeout(insT);insT=setTimeout(()=>{insDedo=false},1500)});
@@ -712,6 +724,18 @@ void loop() {
   delay(200);
 }
 `}],['dist',140,200,{x:.5}],['servo',560,220,{}]],w:[[1,0,0,8],[1,1,0,1],[1,2,0,0],[1,3,0,9],[2,0,0,7],[2,1,0,8],[2,2,0,10]]}],
+ ['Osciloscopio: la señal de la placa','El osciloscopio dibuja cómo la pata 8 sube a 5 V y baja a 0.',{c:[['placa',300,440,{code:`void setup() {
+  pinMode(8, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(8, HIGH);
+  delay(400);
+  digitalWrite(8, LOW);
+  delay(400);
+}
+`}],['res',180,240,{r:220}],['led',80,280,{c:'verde'}],['osc',500,180,{}]],w:[[0,6,1,1],[1,0,2,0],[2,1,0,9],[3,0,0,6],[3,1,0,10]]}],
+ ['Osciloscopio: cargar un capacitor','Enciende el interruptor y mira la curva con la que se llena el capacitor.',{c:[['bat',120,460,{v:9}],['sw',260,200,{}],['res',400,200,{r:1000}],['cap',540,300,{}],['osc',360,520,{}]],w:[[0,0,1,0],[1,1,2,0],[2,1,3,0],[3,1,0,1],[4,0,3,0],[4,1,0,1]]}],
  ['Motor con interruptor','Un motor y un foco en paralelo, cada uno recibe todo el voltaje.',{c:[['bat',180,360,{v:5}],['sw',320,200,{on:true}],['mot',480,200,{}],['foco',640,200,{}]],w:[[0,0,1,0],[1,1,2,0],[2,0,3,0],[2,1,0,1],[3,1,2,1]]}]
 ];
 function cargar(d,sinCentrar){for(const id in PROG)parar(id);cargando=true;S={c:[],w:[]};seq=1;const ids=d.c.map(([t,x,y,p])=>add(t,x,y,p).id);d.w.forEach(([a,ai,b,bi,ex])=>wire(ids[a],ai,ids[b],bi,ex||{}));cargando=false;sel=null;pend=null;out={};sucio=true;if(!sinCentrar)centrar()}
@@ -720,7 +744,7 @@ $('#ejs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const abrir=id=>$(id).classList.add('on');$('#bEj').onclick=()=>abrir('#hEj');$('#bMas').onclick=()=>abrir('#hMas');
 document.querySelectorAll('.hoja').forEach(h=>h.addEventListener('click',e=>{if(e.target===h||e.target.hasAttribute('data-x'))h.classList.remove('on')}));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
-const empaca=()=>({c:S.c.map(c=>{const {id,type,x,y,rot,vd,vc,qi,qs,a,vbe,vbc,vr,fx,t0,qt,im,sa,st,pw,...p}=c;return[type,x,y,{...p,rot}]}),w:S.w.map(w=>[S.c.findIndex(c=>c.id===w.a),w.ai,S.c.findIndex(c=>c.id===w.b),w.bi,{...(w.pts?{pts:w.pts}:{}),...(w.auto?{auto:true}:{}),...(w.col?{col:w.col}:{})}])});
+const empaca=()=>({c:S.c.map(c=>{const {id,type,x,y,rot,vd,vc,qi,qs,a,vbe,vbc,vr,fx,t0,qt,im,sa,st,pw,h,n,...p}=c;return[type,x,y,{...p,rot}]}),w:S.w.map(w=>[S.c.findIndex(c=>c.id===w.a),w.ai,S.c.findIndex(c=>c.id===w.b),w.bi,{...(w.pts?{pts:w.pts}:{}),...(w.auto?{auto:true}:{}),...(w.col?{col:w.col}:{})}])});
 let tg=0,hist=[],hi=-1;function guardar(){clearTimeout(tg);tg=setTimeout(()=>{const s=JSON.stringify(empaca());if(s!==hist[hi]){hist.length=hi+1;hist.push(s);if(hist.length>60)hist.shift();hi=hist.length-1}try{localStorage.setItem('tovel-lab-1',s)}catch(e){}},350)}
 const ir=n=>{if(hi+n<0||hi+n>=hist.length)return toast(n<0?'Nada que deshacer':'Nada que rehacer');hi+=n;const s=hist[hi];cargar(JSON.parse(s),true);hist[hi]=s};
 $('#uDes').onclick=()=>ir(-1);$('#uRe').onclick=()=>ir(1);
@@ -739,7 +763,45 @@ $('#mAyuda').onclick=()=>$('#hMas').classList.remove('on');
   if(!d||!d.c||!d.c.length)d=EJ[0][2];
   try{cargar(d)}catch(e){cargar(EJ[0][2])}
   addEventListener('resize',()=>{sucio=true});requestAnimationFrame(()=>{centrar();paso()})})();
-window.__lab={PROG,get S(){return S},get out(){return out},get msgs(){return msgs},cargar,EJ,resolver};
+/* ───── v4: lecciones paso a paso ───── */
+const tipo=id=>(byId(id)||{}).type,hay=t=>S.c.some(c=>c.type===t);
+const une=(ta,tb,ia)=>S.w.some(w=>{const A=tipo(w.a),B=tipo(w.b);return(A===ta&&B===tb&&(ia==null||w.ai===ia))||(A===tb&&B===ta&&(ia==null||w.bi===ia))});
+const iLed=()=>Math.max(0,...S.c.filter(c=>c.type==='led'&&!c.q).map(c=>Math.abs((out[c.id]||{}).i||0)));
+const LECS=[
+ {n:'Tu primer circuito',d:'Arma desde cero un LED que enciende.',c:{c:[],w:[]},salta:true,fin:'¡Encendió! La corriente sale del + de la batería, pasa por la resistencia y el LED, y vuelve al −. Si el camino se corta en cualquier punto, se apaga.',p:[
+  ['Agrega una <b>batería</b>: tócala en la barra de abajo.',()=>hay('bat')],
+  ['Ahora agrega un <b>LED</b>.',()=>hay('led')],
+  ['Agrega una <b>resistencia</b>. Sin ella el LED se quema.',()=>hay('res')],
+  ['Arrastra las piezas para separarlas. Luego une el <b>+ de la batería</b> con la resistencia: toca un punto blanco y después el otro.',()=>une('bat','res')],
+  ['Une el otro lado de la resistencia con la pata <b>+ del LED</b>.',()=>une('res','led')],
+  ['Cierra el camino: une la otra pata del LED con el <b>− de la batería</b>.',()=>iLed()>.001]]},
+ {n:'Por qué hace falta la resistencia',d:'Quema un LED a propósito y aprende a protegerlo.',c:{c:[['bat',160,420,{v:9}],['led',400,240,{c:'rojo'}]],w:[[0,0,1,0]]},fin:'Eso es: la resistencia frena la corriente. Con 9 V y 330 Ω al LED le llegan unos 20 mA, justo lo que aguanta.',p:[
+  ['Une la pata libre del LED con el <b>− de la batería</b> y mira qué pasa.',()=>S.c.some(c=>c.type==='led'&&c.q)],
+  ['Se quemó: le llegó demasiada corriente. Toca uno de los <b>cables</b> y bórralo.',()=>S.w.length<2],
+  ['Toca el LED quemado y elige <b>«Cambiar LED»</b>.',()=>!S.c.some(c=>c.type==='led'&&c.q)],
+  ['Agrega una <b>resistencia</b> y ponla en el camino, entre la batería y el LED.',()=>hay('res')&&iLed()>.001&&iLed()<.04]]},
+ {n:'Controlar con un pulsador',d:'Haz que el LED encienda solo cuando tú quieres.',c:{c:[['bat',140,440,{v:9}],['res',320,220,{r:330}],['led',480,260,{c:'verde'}]],w:[[0,0,1,0],[1,1,2,0],[2,1,0,1]]},fin:'Un pulsador es un corte en el camino que tú cierras con el dedo. Así funcionan un timbre y las teclas de un teclado.',p:[
+  ['Este LED está siempre encendido. Agrega un <b>pulsador</b>.',()=>hay('btn')],
+  ['Toca el cable que sale del <b>+ de la batería</b> y bórralo.',()=>!une('bat','res',0)||iLed()<.001],
+  ['Mete el pulsador en ese hueco: un lado al + de la batería y el otro a la resistencia.',()=>une('bat','btn')&&une('btn','res')],
+  ['<b>Mantén presionado</b> el pulsador.',()=>iLed()>.001&&S.c.some(c=>c.type==='btn'&&c.on)]]},
+ {n:'Tu primer programa',d:'Cambia el código de la placa y mira el resultado.',c:null,ej:'Placa: LED que parpadea',fin:'Acabas de programar. La placa repite lo que está dentro de loop() una y otra vez, y delay() es la pausa en milésimas de segundo.',p:[
+  ['La placa enciende y apaga el LED cada medio segundo. <b>Toca la placa</b> y luego «Abrir código».',()=>$('#hCod').classList.contains('on')],
+  ['Cambia los dos <b>delay(500)</b> por <b>delay(100)</b> y toca «Subir a la placa».',()=>{const c=S.c.find(c=>c.type==='placa');return!!c&&/delay\(\s*100\s*\)/.test(c.code)&&!/delay\(\s*500\s*\)/.test(c.code)}]]}];
+let LEC=null;
+function lecPinta(){const el=$('#lec');if(!LEC){el.classList.remove('on');document.body.style.removeProperty('--lh');return}
+  const L=LECS[LEC.i],fin=LEC.p>=L.p.length,sig=LEC.i+1<LECS.length;
+  el.innerHTML=`<small>${L.n} · ${fin?'Terminada':'Paso '+(LEC.p+1)+' de '+L.p.length}</small><div class="pb"><i style="width:${Math.round(LEC.p/L.p.length*100)}%"></i></div><p>${fin?L.fin:L.p[LEC.p][0]}</p><div class="lb">${fin&&sig?'<button data-l="sig" class="pr">Siguiente lección</button>':''}<button data-l="fin">${fin?'Terminar':'Salir de la lección'}</button></div>`;
+  el.classList.add('on');requestAnimationFrame(()=>document.body.style.setProperty('--lh',el.offsetHeight+8+'px'))}
+function lecAbre(i){const L=LECS[i];cargar(L.c||EJ.find(e=>e[0]===L.ej)[2]);LEC={i,p:0,t:performance.now()+600};lecPinta()}
+function lecRevisa(){if(!LEC)return;const L=LECS[LEC.i];if(LEC.p>=L.p.length||performance.now()<LEC.t)return;let ok=false;
+  try{ok=L.p[LEC.p][1]();if(!ok&&L.salta&&L.p[L.p.length-1][1]()){LEC.p=L.p.length-1;ok=true}}catch(e){}
+  if(ok){LEC.p++;LEC.t=performance.now()+500;toast(LEC.p>=L.p.length?'¡Lección terminada!':'¡Bien!');lecPinta()}}
+$('#lec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l==='sig')lecAbre(LEC.i+1);else{LEC=null;lecPinta()}});
+$('#lecs').innerHTML=LECS.map((l,i)=>`<button data-lec="${i}"><b>${i+1}. ${l.n}</b><small>${l.d}</small></button>`).join('');
+$('#lecs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#hEj').classList.remove('on');lecAbre(+b.dataset.lec)});
+$('#ejs').addEventListener('click',()=>{LEC=null;lecPinta()},true);
+window.__lab={get LEC(){return LEC},lecAbre,PROG,get S(){return S},get out(){return out},get msgs(){return msgs},cargar,EJ,resolver};
 </script>
 </body>
 </html>

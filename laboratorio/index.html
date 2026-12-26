@@ -80,6 +80,14 @@ nav.pal{display:block;padding:0;overflow:visible}
 .lst{display:grid;gap:8px;margin-top:12px}.lst:empty{display:none}.lst>div{padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;line-height:1.4;border-left:4px solid var(--line)}.lst .rd{border-left-color:var(--rd)}.lst .am{border-left-color:#E0A21A}.lst .gr{border-left-color:var(--gr)}.lst p{margin-top:2px;font-size:14px}.lst button{margin-top:8px;height:34px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);font:600 13px/1 Inter,sans-serif}
 #bFal{position:relative;display:grid;place-items:center}#bFal.hay{color:#B4530C}#bFal.hay::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#E53935;color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
 #intro small{font:600 12px/1 Inter,sans-serif;color:var(--mut)}#intro h2{margin-top:6px}#intro p{font-size:15px;line-height:1.5;margin-top:8px}#intro p b{color:var(--ink)}#intro pre{margin-top:12px;padding:12px;border-radius:12px;background:#101014;color:#F5F5F7;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:auto;white-space:pre}#intro .sub{background:#F2542D;color:#2a0d04}#intro button:disabled{opacity:.4}
+.cav{margin-top:14px;font-size:14px}.pb{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;background:#F2542D;transition:width .3s}
+.niv{margin-top:18px;display:grid;gap:8px}.niv h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:17px;margin:0}.niv h3 small{font:600 12px/1 Inter,sans-serif;color:var(--mut);white-space:nowrap}.niv>p{margin:0;font-size:14px}
+.niv button{text-align:left;padding:12px 14px;border-radius:14px;background:var(--bg);display:block}.niv button small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.niv button.he b{color:#1B7F4B}.niv button.ex{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}.niv button:disabled{opacity:.45}.niv.blq h3{color:var(--mut)}
+.lst2{margin-top:20px}.lst2 summary{font-weight:700;cursor:pointer;padding:8px 0}
+#ex small{font:600 12px/1 Inter,sans-serif;color:var(--mut)}#ex h2{margin-top:10px;font-size:20px;line-height:1.25}#ex p{font-size:15px;margin-top:10px}#ex p.gr{color:#1B7F4B}#ex p.rd{color:#B3261E}#ex .sub{background:#F2542D;color:#2a0d04}
+.ops2{display:grid;gap:8px;margin-top:14px}.ops2 button{text-align:left;padding:13px 14px;border-radius:14px;background:var(--bg);font:500 15px/1.35 Inter,sans-serif}.ops2 .bien{background:#DDF3E6;box-shadow:0 0 0 1.5px #1B7F4B}.ops2 .mal{background:#FBE3E1;box-shadow:0 0 0 1.5px #B3261E}.ops2 button:disabled{opacity:1}
+body:has(#hEj.on) #lec,body:has(#hEx.on) #lec,body:has(#hMas.on) #lec{display:none}
+#lec.min p,#lec.min .pb{display:none}#lec.min .lb{margin-top:6px}
 .cerrar{margin-top:14px;width:100%;height:44px;border-radius:12px;background:var(--ink);color:#fff;font:700 15px/1 Inter,sans-serif}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font:600 14px/1.2 Inter,sans-serif;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
 @media(min-width:900px){
@@ -112,7 +120,7 @@ nav.pal{display:block;padding:0;overflow:visible}
 <section class="insp" id="insp"></section>
 <nav class="pal" id="pal" aria-label="Piezas"></nav>
 
-<div class="hoja" id="hEj"><div><h2>Aprender</h2><p>Sigue una lección paso a paso o carga un circuito listo y cámbialo.</p><h3>Lecciones paso a paso</h3><div class="ej" id="lecs"></div><h3>Circuitos listos</h3><div class="ej" id="ejs"></div><button class="cerrar" data-x>Cerrar</button></div></div>
+<div class="hoja" id="hEj"><div><h2>Curso de electrónica</h2><p>Tres niveles con lecciones paso a paso, un examen por nivel y dos proyectos finales.</p><div id="lecs"></div><details class="lst2"><summary>Circuitos listos para abrir</summary><div class="ej" id="ejs"></div></details><button class="cerrar" data-x>Cerrar</button></div></div>
 <div class="hoja" id="hCab"><div><h2>Cables</h2><p>Elige cómo se ven. Toca un cable para cambiarle el color o moverlo a mano.</p>
   <div class="ej"><button id="cOrd"><b>Ordenar todos</b><small>Cada cable sigue un camino recto con esquinas, sin pasar por encima de las piezas</small></button>
   <button id="cCol"><b>Colgar todos</b><small>Cables sueltos, como en una mesa de trabajo</small></button>
@@ -141,6 +149,7 @@ nav.pal{display:block;padding:0;overflow:visible}
 <li>A0, A1 y A2 también sirven de salida o entrada, como las patas 2 a 9.</li>
 <li>La pata 13 es la luz que trae la placa.</li></ul></details>
 <button class="cerrar" data-x>Cerrar</button></div></div>
+<div class="hoja" id="hEx"><div id="ex"></div></div>
 <div class="hoja" id="hIntro"><div id="intro"></div></div>
 <div class="hoja" id="hFal"><div><h2>Detector de fallas</h2><p>Revisa los cables, las piezas y el programa, y te dice qué arreglar.</p><div id="fal" class="lst"></div><button class="cerrar" data-x>Cerrar</button></div></div>
 <div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 5. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
@@ -439,7 +448,7 @@ function resolver(dt){
       case'led':{if(c.q){o.i=0;break}const vt=.05,is=.02/Math.exp(LED[c.c][1]/vt);o.i=is*(Math.exp(Math.min(c.vd,4)/vt)-1);o.b=Math.max(0,Math.min(1,o.i/.02));
         if(o.i>.06){c.q=true;c.qi=o.i;const vb=Math.max(...S.c.filter(k=>k.type==='bat').map(k=>k.v),0),rs=Math.max(0,(vb-LED[c.c][1])/.015),sug=[100,220,330,470,1000,2200].find(r=>r>=rs)||2200;c.qs=sug;c.qt=performance.now();otra=true}
         else if(o.i>.03)msgs.push(['am',`<b>El LED ${c.c} recibe ${fI(o.i)}.</b> Lo normal son unos 20 mA: así dura poco. Sube la resistencia.`]);
-        else if(v<-1&&o.i<1e-6)msgs.push(['am',`<b>El LED ${c.c} está al revés.</b> La pata marcada con + va hacia el lado positivo. Gíralo o cambia los cables.`]);
+        else if(v<-1&&o.i<1e-6)msgs.push(['am',`<b>El LED ${c.c} está al revés.</b> La pata marcada con + va hacia el lado positivo. Tócalo y elige «Voltear».`]);
         break}
     }
     if(c.q)msgs.push(['rd',`<b>Se quemó el LED ${c.c}.</b> Le llegaron ${fI(c.qi)} y aguanta unos 20 mA. Ponle en serie una resistencia de ${fR(c.qs)} y cámbialo.`]);
@@ -549,7 +558,7 @@ function inspector0(){
   if(c.type==='vol')h+=`<p>Pon la punta roja y la negra en los dos puntos entre los que quieres medir.</p>`;
   if(c.type==='amp')h+=`<p>Va en el camino de la corriente, entre dos piezas, como un cable más.</p>`;
   if(c.type==='cap')h+=`<p>Guarda carga. La barra amarilla muestra cuánto voltaje tiene.</p>`;
-  h+=`<div class="acc">${c.q?'<button data-a="fix">Cambiar LED</button>':''}${c.type==='cap'?'<button data-a="desc">Descargar</button>':''}<button data-a="rot">Girar</button><button data-a="dup">Duplicar</button><button class="del" data-a="del">Borrar</button></div>`;
+  h+=`<div class="acc">${c.q?'<button data-a="fix">Cambiar LED</button>':''}${c.type==='cap'?'<button data-a="desc">Descargar</button>':''}${c.type==='led'||c.type==='dio'?'<button data-a="inv">Voltear</button>':''}<button data-a="rot">Girar</button><button data-a="dup">Duplicar</button><button class="del" data-a="del">Borrar</button></div>`;
   el.innerHTML=h;
 }
 /* ───── bucle ───── */
@@ -607,8 +616,8 @@ svg.addEventListener('pointerup',fin);svg.addEventListener('pointercancel',fin);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
 function zoom(f,cx,cy){const r=svg.getBoundingClientRect();cx=cx===undefined?r.width/2:cx-r.left;cy=cy===undefined?r.height/2:cy-r.top;const k=Math.max(.4,Math.min(2.5,view.k*f));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;sucio=true}
 function centrar(){const r=svg.getBoundingClientRect();if(!S.c.length){view={x:r.width/2,y:r.height/2,k:1};sucio=true;return}
-  const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:c.type==='placa'?[c.x-30,c.x+20]:c.type==='pant'||c.type==='osc'||c.type==='tecl'||c.type==='seg7'?[c.x-40,c.x+40]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:c.type==='seg7'||c.type==='tecl'?[c.y-50,c.y+10]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))));
-  view={k,x:r.width/2-(x0+x1)/2*k,y:r.height/2-(y0+y1)/2*k};sucio=true}
+  const xs=S.c.flatMap(c=>c.type==='proto'?[c.x-20,c.x+(PC-1)*20-20]:c.type==='placa'?[c.x-30,c.x+20]:c.type==='pant'||c.type==='osc'||c.type==='tecl'||c.type==='seg7'?[c.x-40,c.x+40]:[c.x]),ys=S.c.flatMap(c=>c.type==='proto'?[c.y+60,c.y+270]:c.type==='seg7'||c.type==='tecl'?[c.y-50,c.y+10]:[c.y]),x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-100,y1=Math.max(...ys)+100,lh=window.lecAlto||0,k=Math.max(.4,Math.min(1.4,Math.min(r.width/(x1-x0),(r.height-lh)/(y1-y0))));
+  view={k,x:r.width/2-(x0+x1)/2*k,y:lh+(r.height-lh)/2-(y0+y1)/2*k};sucio=true}
 $('#zMas').onclick=()=>zoom(1.25);$('#zMen').onclick=()=>zoom(.8);$('#zFit').onclick=centrar;
 $('#insp').addEventListener('pointerdown',()=>{insDedo=true;clearTimeout(insT);insT=setTimeout(()=>{insDedo=false},1500)});
 addEventListener('pointerup',insSuelta);addEventListener('pointercancel',insSuelta);
@@ -619,6 +628,7 @@ $('#insp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(a==='cod'&&c){codId=c.id;$('#cod').value=c.code||'';monitor();pintaLint();$('#hCod').classList.add('on');let v=false;try{v=!!localStorage.getItem('tovel-lab-intro')}catch(e){}if(!v&&!LEC)abreIntro();return}
   if(a==='rst'&&c){subir(c);toast('Programa reiniciado')}
   if(a==='rot'&&c)c.rot=((c.rot||0)+1)%4;
+  if(a==='inv'&&c){S.w.forEach(w=>{if(w.a===c.id)w.ai=1-w.ai;if(w.b===c.id)w.bi=1-w.bi;if(w.auto)delete w.pts});const l=S.w.filter(w=>w.auto);if(l.length)ordenar(l);c.vd=0;toast('Volteado: sus dos cables cambiaron de pata')}
   if(a==='dup'&&c){const {id,x,y,...p}=c,n=add(c.type,c.x+80,c.y+40,p);n.q=false;sel={c:n.id}}
   if(a==='del'&&c){S.w=S.w.filter(w=>w.a!==c.id&&w.b!==c.id);S.c=S.c.filter(k=>k!==c);sel=null}
   if(a==='delw'){S.w=S.w.filter(w=>w.id!==sel.w);sel=null}
@@ -1032,18 +1042,196 @@ const LECS=[
  {n:'Tu primer programa',d:'Cambia el código de la placa y mira el resultado.',c:null,ej:'Placa: LED que parpadea',fin:'Acabas de programar. La placa repite lo que está dentro de loop() una y otra vez, y delay() es la pausa en milésimas de segundo.',p:[
   ['La placa enciende y apaga el LED cada medio segundo. <b>Toca la placa</b> y luego «Abrir código».',()=>$('#hCod').classList.contains('on')],
   ['Cambia los dos <b>delay(500)</b> por <b>delay(100)</b> y toca «Subir a la placa».',()=>{const c=S.c.find(c=>c.type==='placa');return!!c&&/delay\(\s*100\s*\)/.test(c.code)&&!/delay\(\s*500\s*\)/.test(c.code)}]]}];
+['l1','l2','l3','p2'].forEach((id,i)=>LECS[i].id=id);
+const P1=t=>S.c.find(c=>c.type===t),cur=c=>c?Math.abs((out[c.id]||{}).i||0):0,cod=()=>(P1('placa')||{}).code||'',progOk=()=>{const c=P1('placa'),P=c&&PROG[c.id];return!!P&&!P.err};
+const CARRO=`#include <SoftwareSerial.h>
+SoftwareSerial bt(2, 3);
+
+// Motor izquierdo: patas 5 y 6. Motor derecho: patas 7 y 8.
+void motores(int a, int b, int c, int d) {
+  digitalWrite(5, a);
+  digitalWrite(6, b);
+  digitalWrite(7, c);
+  digitalWrite(8, d);
+}
+
+void setup() {
+  for (int pata = 5; pata <= 8; pata++) {
+    pinMode(pata, OUTPUT);
+  }
+  bt.begin(9600);
+}
+
+void loop() {
+  if (bt.available()) {
+    char orden = bt.read();
+    if (orden == 'F') {
+      motores(HIGH, LOW, HIGH, LOW);   // adelante
+    }
+    if (orden == 'S') {
+      motores(LOW, LOW, LOW, LOW);     // parar
+    }
+    // Completa aquí: 'B' atrás, 'L' izquierda, 'R' derecha
+
+  }
+}
+`,MANO=`#include <Servo.h>
+#include <SoftwareSerial.h>
+SoftwareSerial bt(2, 3);
+Servo pulgar;
+Servo indice;
+Servo medio;
+Servo anular;
+Servo menique;
+
+void setup() {
+  pulgar.attach(5);
+  indice.attach(6);
+  medio.attach(7);
+  anular.attach(8);
+  menique.attach(9);
+  pulgar.write(0);
+  indice.write(0);
+  medio.write(0);
+  anular.write(0);
+  menique.write(0);
+  bt.begin(9600);
+}
+
+void loop() {
+  if (bt.available()) {
+    char orden = bt.read();
+    if (orden == '1') {
+      pulgar.write(90);    // dobla el pulgar
+    }
+    // Completa aquí: '2' índice, '3' medio, '4' anular, '5' meñique
+    // y '0' para abrir toda la mano (los cinco a 0)
+
+  }
+}
+`;
+const netDe=(c,i)=>(NET[c.id+':'+i]||[-1])[0],junto=(a,ai,b,bi)=>!!a&&!!b&&netDe(a,ai)>=0&&netDe(a,ai)===netDe(b,bi),enPata=(c,i,pin)=>{const q=P1('placa');return junto(c,i,q,pin>=14?pin-3:pin-2)};
+const mots=()=>{const d=P1('drv'),m=S.c.filter(c=>c.type==='mot'),en=(a,b)=>m.find(x=>(junto(x,0,d,a)&&junto(x,1,d,b))||(junto(x,0,d,b)&&junto(x,1,d,a)));return d?[en(4,5),en(8,9)]:[]};
+const servos=()=>S.c.filter(c=>c.type==='servo'),ultBT=()=>(P1('bt')||{}).ult;
+LECS.push(
+ {id:'l4',n:'Regular el brillo',d:'Una perilla cambia cuánta corriente pasa.',ej:'Regular el brillo',fin:'La perilla es una resistencia que cambia al girarla. Más resistencia, menos corriente, menos brillo. Así funciona el control de volumen de un parlante.',p:[
+  ['Toca la <b>perilla</b> y mueve su barra hasta que el LED quede casi apagado.',()=>iLed()>0&&iLed()<.007],
+  ['Ahora muévela al otro lado, hasta el brillo máximo.',()=>iLed()>.02]]},
+ {id:'l5',n:'Encuentra la falla',d:'Usa el detector para arreglar un circuito que no enciende.',c:{c:[['bat',140,440,{v:9}],['res',320,220,{r:330}],['led',480,260,{c:'amarillo'}]],w:[[0,0,1,0],[1,1,2,1],[2,0,0,1]]},fin:'Un LED solo deja pasar la corriente en un sentido. Cuando algo no funcione, abre el detector antes de desarmar todo.',p:[
+  ['Este circuito está completo pero no enciende. Toca el <b>triángulo</b> de arriba a la derecha.',()=>$('#hFal').classList.contains('on')],
+  ['El detector encontró el problema. Cierra, toca el <b>LED</b> y elige <b>«Voltear»</b>.',()=>iLed()>.001]]},
+ {id:'m1',n:'Guardar energía: el capacitor',d:'Mira cómo se llena y cómo guarda la carga.',ej:'Osciloscopio: cargar un capacitor',fin:'El capacitor se llena rápido al principio y cada vez más lento: esa es la curva que viste. Y se queda con la carga aunque cortes la batería.',p:[
+  ['Toca el <b>interruptor</b> para encenderlo y mira la curva en el osciloscopio. Espera a que el capacitor se llene.',()=>(P1('sw')||{}).on&&(P1('cap')||{}).vc>7],
+  ['Ahora apaga el interruptor. La línea no baja: el capacitor guarda la energía.',()=>!(P1('sw')||{}).on&&(P1('cap')||{}).vc>6]]},
+ {id:'m2',n:'El transistor',d:'Una corriente pequeña manda sobre una grande.',ej:'Transistor como interruptor',fin:'Por el pulsador pasa muy poca corriente y por el foco pasa mucha. El transistor deja que algo débil, como la pata de una placa, controle algo fuerte.',p:[
+  ['<b>Mantén presionado</b> el pulsador y mira el foco.',()=>(P1('btn')||{}).on&&cur(P1('foco'))>.05],
+  ['Suelta el pulsador y toca la <b>resistencia</b> que va a la base del transistor: es de muchos ohmios, así que por ahí pasa muy poca corriente. Aun así alcanza para encender el foco.',()=>sel&&sel.c&&tipo(sel.c)==='res']]},
+ {id:'m3',n:'Sensores: medir la luz',d:'Una pieza que cambia según lo que pasa afuera.',ej:'Luz que enciende de noche',fin:'El sensor de luz es una resistencia que cambia con la luz. Con el transistor, el circuito «decide» solo cuándo encender, sin placa ni programa.',p:[
+  ['Toca el <b>sensor de luz</b> y baja su barra hasta que quede oscuro.',()=>iLed()>.005],
+  ['Ahora sube la luz hasta que el LED se apague.',()=>iLed()<.0005&&(P1('ldr')||{}).x>.6]]},
+ {id:'m4',n:'El relé',d:'Un circuito enciende a otro sin tocarlo.',ej:'Relé que enciende un motor',fin:'El relé separa dos circuitos: uno débil que da la orden y uno fuerte que hace el trabajo. Se usa para encender bombas, luces de casa y motores grandes.',p:[
+  ['<b>Mantén presionado</b> el pulsador: el relé hace clic y el motor gira.',()=>(P1('rele')||{}).on&&cur(P1('mot'))>.1]]},
+ {id:'m5',n:'Decidir con compuertas',d:'Piezas que dicen sí o no según sus entradas.',ej:'Compuerta Y: dos llaves',fin:'«Y» pide las dos entradas encendidas; «O» se conforma con una. Con millones de compuertas como estas se construye el chip de un celular.',p:[
+  ['Enciende los <b>dos interruptores</b>. Con uno solo no alcanza.',()=>iLed()>.005],
+  ['Toca la <b>compuerta</b>, cámbiala a <b>«O (OR)»</b> y apaga uno de los interruptores: el LED sigue encendido.',()=>(P1('comp')||{}).op==='OR'&&S.c.filter(c=>c.type==='sw'&&c.on).length===1&&iLed()>.005]]},
+ {id:'p1',n:'Cómo piensa la placa',d:'El lenguaje, explicado desde cero.',ej:'Placa: LED que parpadea',fin:'Ya sabes lo que hace cada parte de un programa. En las próximas lecciones lo vas a cambiar tú.',p:[
+  ['Esta placa enciende y apaga un LED porque un programa se lo ordena. <b>Toca la placa</b> y luego «Abrir código».',()=>$('#hCod').classList.contains('on')],
+  ['Toca <b>«Cómo funciona el lenguaje»</b> y lee las 12 pantallas hasta «Entendido».',()=>!!window.introVista]]},
+ {id:'p3',n:'Encuentra el error en el código',d:'Un programa que no corre y cómo arreglarlo.',c:{c:[['placa',300,340,{code:`void setup() {
+  pinMode(8, OUTPUT)
+}
+
+void loop() {
+  digitalwrite(8, HIGH);
+  delay(300);
+  digitalWrite(8, LOW);
+  delay(300);
+}
+`}],['res',440,160,{r:220}],['led',580,200,{c:'rojo'}]],w:[[0,6,1,0],[1,1,2,0],[2,1,0,9]]},fin:'Un punto y coma y una mayúscula: los dos errores más comunes. La placa no adivina lo que quisiste decir, así que cada letra cuenta.',p:[
+  ['La luz de la placa está roja: el programa tiene errores. <b>Toca la placa</b>, abre el código y toca <b>«Revisar código»</b>.',()=>!!window.revisado],
+  ['Corrige las dos líneas que marca y toca <b>«Subir a la placa»</b>.',()=>revisaCodigo(cod()).length===0&&progOk()&&/digitalWrite\(8,\s*HIGH\)/.test(cod())]]},
+ {id:'p4',n:'La placa lee un botón',d:'Entradas: el programa decide según lo que lee.',ej:'Placa: botón que enciende',fin:'El programa pregunta muchas veces por segundo cómo está la pata 2 y decide. Cambiando una palabra cambiaste el comportamiento, sin mover un solo cable.',p:[
+  ['<b>Mantén presionado</b> el pulsador: la placa lo lee y enciende el LED.',()=>(P1('btn')||{}).on&&iLed()>.001],
+  ['Abre el código y, en la línea del <b>if</b>, cambia <b>LOW</b> por <b>HIGH</b>. Súbelo: ahora el LED está encendido cuando <b>no</b> presionas.',()=>/digitalRead\(2\)\s*==\s*HIGH/.test(cod())&&!(P1('btn')||{}).on&&iLed()>.001]]},
+ {id:'p5',n:'Mover un servo',d:'Un motor que va al ángulo que le ordenas.',ej:'Placa: servo que barre',fin:'El servo no gira sin parar: va a un ángulo y se queda ahí. Por eso sirve para brazos, barreras y dedos.',p:[
+  ['El servo barre de 0 a 180 grados. Abre el código y cambia los dos <b>delay(40)</b> por <b>delay(10)</b> para que vaya más rápido. Súbelo.',()=>/delay\(\s*10\s*\)/.test(cod())&&!/delay\(\s*40\s*\)/.test(cod())&&progOk()]]},
+ {id:'p6',n:'Medir y mostrar',d:'Un sensor, una pantalla y un programa en medio.',ej:'Placa: medir distancia',fin:'El sensor mide, el programa convierte el tiempo del eco en centímetros y la pantalla lo escribe. Casi todos los aparatos hacen eso: leer, calcular y mostrar.',p:[
+  ['Toca el <b>sensor de distancia</b> y acerca el objeto a menos de 20 cm. Mira la pantalla.',()=>{const d=P1('dist');return!!d&&dcm(d)<20}],
+  ['Ahora aléjalo a más de 150 cm.',()=>{const d=P1('dist');return!!d&&dcm(d)>150}]]},
+ {id:'p7',n:'Motores con el controlador',d:'Girar en los dos sentidos con una batería aparte.',ej:'Placa: motor en los dos sentidos',fin:'La placa solo da las órdenes; la fuerza la pone la batería a través del controlador. Y el GND del controlador va unido al de la placa para que se entiendan.',p:[
+  ['El motor gira, para y gira al revés. <b>Toca el controlador</b> y lee cómo va conectado.',()=>sel&&sel.c&&tipo(sel.c)==='drv'],
+  ['Abre el código y cambia los dos <b>delay(2000)</b> por <b>delay(4000)</b> para que gire más tiempo. Súbelo.',()=>(cod().match(/delay\(\s*4000\s*\)/g)||[]).length>=2&&progOk()]]},
+ {id:'p8',n:'Órdenes por Bluetooth',d:'Manda letras desde el celular y haz que la placa responda.',ej:'Placa: LED por Bluetooth',fin:'El celular manda una letra, la placa la lee con bt.read() y decide qué hacer. Con esto ya puedes manejar un carro a control remoto.',p:[
+  ['<b>Toca el módulo Bluetooth</b> y, en el control que aparece, toca el <b>1</b>.',()=>iLed()>.001],
+  ['Ahora toca el <b>0</b> para apagarlo.',()=>ultBT()==='0'&&iLed()<.0005]]},
+ {id:'f1',final:true,n:'Carro Bluetooth',d:'Cablea dos motores y programa las órdenes del control.',c:{c:[['placa',320,660,{code:CARRO}],['drv',320,380,{}],['mot',100,220,{}],['mot',540,220,{}],['bat',600,560,{v:9}],['bt',80,560,{}]],w:[]},fin:'¡Aprobado! Cableaste dos motores, compartiste GND, conectaste el Bluetooth y escribiste las órdenes. Eso es un carro a control remoto completo.',p:[
+  ['Las piezas están en la mesa, sin cables. Dale energía al <b>controlador</b>: V+ al + de la batería y GND al −.',()=>{const d=P1('drv'),b=P1('bat');return junto(d,6,b,0)&&junto(d,7,b,1)}],
+  ['Une el <b>GND del controlador</b> con un GND de la placa.',()=>{const d=P1('drv'),q=P1('placa');return junto(d,7,q,9)||junto(d,7,q,10)}],
+  ['Conecta el motor izquierdo a las dos patas <b>M1</b> y el derecho a las dos <b>M2</b>.',()=>{const m=mots();return!!m[0]&&!!m[1]}],
+  ['Conecta <b>IN1, IN2, IN3 e IN4</b> a las patas <b>5, 6, 7 y 8</b> de la placa, en ese orden.',()=>{const d=P1('drv');return[0,1,2,3].every(k=>enPata(d,k,5+k))}],
+  ['Conecta el <b>Bluetooth</b>: VCC a 5V, GND a GND y TX a la pata 2.',()=>{const b=P1('bt'),o=b&&out[b.id];return!!o&&o.pw&&o.con&&o.con.rx===2}],
+  ['Prueba: toca el <b>módulo Bluetooth</b> y luego <b>▲</b>. Los dos motores tienen que girar.',()=>{const m=mots();return(P1('drv')||{}).es===5&&cur(m[0])>.1&&cur(m[1])>.1}],
+  ['Toca <b>■</b> para parar.',()=>ultBT()==='S'&&(P1('drv')||{}).es===0],
+  ['Falta programar. Abre el código y completa la orden <b>B</b> (atrás). Súbelo y toca <b>▼</b>: los dos motores giran al revés.',()=>ultBT()==='B'&&(P1('drv')||{}).es===10],
+  ['Completa <b>L</b>: para girar a la izquierda, para el motor izquierdo y deja el derecho hacia adelante. Toca <b>◀</b>.',()=>ultBT()==='L'&&(P1('drv')||{}).es===4],
+  ['Completa <b>R</b>: al revés que la anterior. Toca <b>▶</b>.',()=>ultBT()==='R'&&(P1('drv')||{}).es===1]]},
+ {id:'f2',final:true,n:'Mano biónica',d:'Cinco servos que se doblan como dedos, mandados por Bluetooth.',c:{c:[['placa',360,640,{code:MANO}],['servo',120,220,{}],['servo',240,220,{}],['servo',360,220,{}],['servo',480,220,{}],['servo',600,220,{}],['bt',140,470,{}]],w:[[1,1,0,8],[1,2,0,9],[2,1,0,8],[2,2,0,9],[3,1,0,8],[3,2,0,9],[4,1,0,8],[4,2,0,9],[5,1,0,8],[5,2,0,10],[6,0,0,8],[6,1,0,10]]},fin:'¡Aprobado! Cinco servos, un control y tu programa: así funciona una mano biónica de verdad, solo que la de verdad lee los músculos en vez de un celular.',p:[
+  ['Cada servo es un dedo y ya tiene energía. Conecta la pata <b>S</b> de cada uno a las patas <b>5, 6, 7, 8 y 9</b>, de izquierda a derecha (pulgar a meñique).',()=>{const s=servos();return s.length===5&&s.every((c,k)=>enPata(c,0,5+k))}],
+  ['Conecta <b>TX</b> del Bluetooth a la pata 2.',()=>{const b=P1('bt'),o=b&&out[b.id];return!!o&&o.con&&o.con.rx===2}],
+  ['Toca el <b>módulo Bluetooth</b> y luego el <b>1</b>: el pulgar se dobla.',()=>servos()[0]&&servos()[0].st>60],
+  ['Abre el código y completa las órdenes <b>2, 3, 4 y 5</b> para los otros dedos. Súbelo y toca los cinco números: la mano queda cerrada.',()=>servos().length===5&&servos().every(c=>c.st>60)],
+  ['Programa el <b>0</b> para abrir toda la mano y tócalo.',()=>ultBT()==='0'&&servos().every(c=>c.st<20)]]});
+const lecI=id=>LECS.findIndex(l=>l.id===id);
+const QUIZ={
+ n1:[['¿Qué necesita la corriente para circular?',['Un camino cerrado que salga del + y vuelva al −','Solo un cable conectado al +','Un LED de cualquier color'],0,'Si el camino se corta en cualquier punto, la corriente se detiene.'],
+  ['¿Para qué se pone una resistencia junto a un LED?',['Para que brille más','Para limitar la corriente y que no se queme','Para que cambie de color'],1,'Sin resistencia le llega demasiada corriente y se quema al instante.'],
+  ['El detector dice que un LED «está al revés». ¿Qué significa?',['Que está quemado','Que su pata + no apunta hacia el lado positivo','Que le falta una resistencia'],1,'Un LED solo deja pasar la corriente en un sentido.'],
+  ['¿Qué hace un pulsador?',['Guarda energía','Cambia el color del LED','Cierra el camino solo mientras lo presionas'],2,'Es un corte en el camino que cierras con el dedo.'],
+  ['Si cambias la resistencia por una de más ohmios, el LED…',['Brilla menos','Brilla más','Se quema'],0,'Más resistencia deja pasar menos corriente.'],
+  ['¿Qué es un corto circuito?',['Un circuito con pocos cables','El + y el − unidos casi sin resistencia','Un LED pequeño'],1,'La corriente se dispara y la batería se calienta.']],
+ n2:[['¿Qué hace un capacitor?',['Guarda energía y la entrega después','Mide el voltaje','Enciende solo de noche'],0,'Se llena al conectarlo y se queda cargado aunque cortes la batería.'],
+  ['En un transistor, la corriente pequeña de la base…',['Se pierde','Controla una corriente grande entre las otras dos patas','Apaga la batería'],1,'Por eso algo débil puede mandar sobre algo fuerte.'],
+  ['¿Qué cambia en un sensor de luz cuando oscurece?',['Su color','Su resistencia','Su tamaño'],1,'Es una resistencia que depende de la luz.'],
+  ['¿Para qué sirve un relé?',['Para que un circuito de poca corriente encienda otro de mucha, sin tocarse','Para medir la corriente','Para guardar un programa'],0,'Separa el circuito que da la orden del que hace el trabajo.'],
+  ['Una compuerta «Y» enciende su salida cuando…',['Una sola entrada está encendida','Ninguna está encendida','Las dos entradas están encendidas'],2,'«Y» pide las dos; «O» se conforma con una.'],
+  ['¿Qué dibuja un osciloscopio?',['El circuito completo','Cómo cambia el voltaje con el tiempo','La temperatura'],1,'Sirve para ver señales que cambian muy rápido.']],
+ n3:[['¿Cuál es la diferencia entre setup() y loop()?',['setup se hace una vez; loop se repite sin parar','Son lo mismo','loop se hace una vez; setup se repite'],0,'En setup preparas la placa; en loop va lo que se repite.'],
+  ['¿Cuánto espera delay(500)?',['500 segundos','Medio segundo','5 segundos'],1,'El número va en milésimas de segundo.'],
+  ['¿Qué hace pinMode(8, OUTPUT)?',['Enciende la pata 8','Lee la pata 8','Le dice a la placa que la pata 8 es una salida'],2,'Después, digitalWrite es quien la enciende o la apaga.'],
+  ['¿Qué responde analogRead(A0)?',['HIGH o LOW','Un número de 0 a 1023','Una letra'],1,'Mide cuánto voltaje hay, no solo si hay.'],
+  ['¿Qué está mal en  if (x = 5) ?',['Nada','Falta un punto y coma','Para comparar se usan dos signos igual: =='],2,'Un solo = guarda el 5 en x en vez de comparar.'],
+  ['El programa usa la pata 9, pero el cable está en la 8. ¿Qué pasa?',['Funciona igual','La pieza no hace nada: el número del código tiene que ser el del cable','La placa se quema'],1,'Es de las fallas más comunes, y el detector la señala.'],
+  ['¿Por qué se une el GND del controlador de motores con el de la placa?',['Para que compartan la misma referencia y el controlador entienda las órdenes','Para que gire más rápido','No hace falta'],0,'Sin un GND común, los 5 V de la placa no significan nada para el controlador.'],
+  ['¿Qué hace bt.read()?',['Enciende el Bluetooth','Entrega la letra que mandó el celular','Borra el programa'],1,'Con esa letra el programa decide qué hacer.']]};
+const CURSO=[{id:'n1',n:'Nivel 1 · Principiante',d:'Qué es un circuito y cómo se arma.',L:['l1','l2','l3','l4','l5']},{id:'n2',n:'Nivel 2 · Intermedio',d:'Piezas que guardan, deciden y sienten.',L:['m1','m2','m3','m4','m5']},{id:'n3',n:'Nivel 3 · Avanzado',d:'La placa: escribir programas que leen y mandan.',L:['p1','p2','p3','p4','p5','p6','p7','p8']},{id:'nf',n:'Exámenes finales',d:'Construye un proyecto completo: tú pones los cables y terminas el programa.',L:['f1','f2']}];
+let AV={l:{},x:{}};try{const a=JSON.parse(localStorage.getItem('tovel-lab-curso'));if(a&&a.l&&a.x)AV=a}catch(e){}
+const avGuarda=()=>{try{localStorage.setItem('tovel-lab-curso',JSON.stringify(AV))}catch(e){}},pasa=id=>(AV.x[id]||0)>=Math.ceil(QUIZ[id].length*.8),abierto=k=>k===0||pasa(CURSO[k-1].id==='nf'?'n3':CURSO[k-1].id);
+function pintaCurso(){const tot=LECS.length,he=LECS.filter(l=>AV.l[l.id]).length;
+  $('#lecs').innerHTML=`<div class="cav"><b>${he} de ${tot} lecciones</b><div class="pb"><i style="width:${Math.round(he/tot*100)}%"></i></div></div>`+CURSO.map((n,k)=>{const ab=abierto(k),q=QUIZ[n.id],ap=q&&pasa(n.id),todas=n.L.every(id=>AV.l[id]);
+   return `<section class="niv${ab?'':' blq'}"><h3>${n.n}<small>${!ab?'Bloqueado':n.id==='nf'?(todas?'Aprobado':'Abierto'):ap?'Aprobado':'En curso'}</small></h3><p>${ab?n.d:'Aprueba el examen del nivel anterior para abrirlo.'}</p>${n.L.map((id,i)=>{const l=LECS[lecI(id)];return `<button data-lec="${id}" ${ab?'':'disabled'} class="${AV.l[id]?'he':''}"><b>${AV.l[id]?'✓ ':''}${n.id==='nf'?'':(i+1)+'. '}${l.n}</b><small>${l.d}</small></button>`}).join('')}${q?`<button data-ex="${n.id}" ${ab?'':'disabled'} class="ex${ap?' he':''}"><b>${ap?'✓ ':''}Examen del nivel</b><small>${AV.x[n.id]!==undefined?'Tu mejor nota: '+AV.x[n.id]+' de '+q.length+'. ':''}${q.length} preguntas. Se aprueba con ${Math.ceil(q.length*.8)}.</small></button>`:''}</section>`}).join('')}
 let LEC=null;
-function lecPinta(){const el=$('#lec');if(!LEC){el.classList.remove('on');document.body.style.removeProperty('--lh');return}
-  const L=LECS[LEC.i],fin=LEC.p>=L.p.length,sig=LEC.i+1<LECS.length;
-  el.innerHTML=`<small>${L.n} · ${fin?'Terminada':'Paso '+(LEC.p+1)+' de '+L.p.length}</small><div class="pb"><i style="width:${Math.round(LEC.p/L.p.length*100)}%"></i></div><p>${fin?L.fin:L.p[LEC.p][0]}</p><div class="lb">${fin&&sig?'<button data-l="sig" class="pr">Siguiente lección</button>':''}<button data-l="fin">${fin?'Terminar':'Salir de la lección'}</button></div>`;
-  el.classList.add('on');requestAnimationFrame(()=>document.body.style.setProperty('--lh',el.offsetHeight+8+'px'))}
-function lecAbre(i){const L=LECS[i];cargar(L.c||EJ.find(e=>e[0]===L.ej)[2]);LEC={i,p:0,t:performance.now()+600};lecPinta()}
+function lecPinta(){const el=$('#lec');if(!LEC){el.classList.remove('on');document.body.style.removeProperty('--lh');window.lecAlto=0;return}
+  const L=LECS[LEC.i],fin=LEC.p>=L.p.length,niv=CURSO.find(n=>n.L.includes(L.id)),k=niv.L.indexOf(L.id),sig=niv.L[k+1],q=QUIZ[niv.id];
+  el.innerHTML=`<small>${L.final?'Examen final · ':''}${L.n} · ${fin?'Terminada':'Paso '+(LEC.p+1)+' de '+L.p.length}</small><div class="pb"><i style="width:${Math.round(LEC.p/L.p.length*100)}%"></i></div><p>${fin?L.fin:L.p[LEC.p][0]}</p><div class="lb">${fin&&sig?`<button data-l="sig" class="pr">${L.final?'Otro examen final':'Siguiente lección'}</button>`:fin&&q?'<button data-l="ex" class="pr">Dar el examen del nivel</button>':''}<button data-l="fin">${fin?'Terminar':'Salir'}</button>${fin?'':'<button data-l="min">'+(LEC.min?'Mostrar':'Ocultar')+'</button>'}</div>`;
+  el.classList.toggle('min',!!LEC.min&&!fin);el.classList.add('on');requestAnimationFrame(()=>{window.lecAlto=el.offsetHeight+8;document.body.style.setProperty('--lh',window.lecAlto+'px');if(LEC&&LEC.cen){LEC.cen=false;centrar()}})}
+function lecAbre(i){const L=LECS[i];window.introVista=false;window.revisado=false;cargar(L.c||EJ.find(e=>e[0]===L.ej)[2]);LEC={i,p:0,t:performance.now()+600,cen:true};lecPinta()}
 function lecRevisa(){if(!LEC)return;const L=LECS[LEC.i];if(LEC.p>=L.p.length||performance.now()<LEC.t)return;let ok=false;
-  try{ok=L.p[LEC.p][1]();if(!ok&&L.salta&&L.p[L.p.length-1][1]()){LEC.p=L.p.length-1;ok=true}}catch(e){}
-  if(ok){LEC.p++;LEC.t=performance.now()+500;toast(LEC.p>=L.p.length?'¡Lección terminada!':'¡Bien!');lecPinta()}}
-$('#lec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l==='sig')lecAbre(LEC.i+1);else{LEC=null;lecPinta()}});
-$('#lecs').innerHTML=LECS.map((l,i)=>`<button data-lec="${i}"><b>${i+1}. ${l.n}</b><small>${l.d}</small></button>`).join('');
-$('#lecs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#hEj').classList.remove('on');lecAbre(+b.dataset.lec)});
+  try{ok=!!L.p[LEC.p][1]();if(!ok&&L.salta&&L.p[L.p.length-1][1]()){LEC.p=L.p.length-1;ok=true}}catch(e){}
+  if(ok){LEC.p++;LEC.t=performance.now()+500;const fin=LEC.p>=L.p.length;if(fin){AV.l[L.id]=1;avGuarda()}toast(fin?(L.final?'¡Examen final aprobado!':'¡Lección terminada!'):'¡Bien!');lecPinta()}}
+$('#lec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!LEC)return;const L=LECS[LEC.i],niv=CURSO.find(n=>n.L.includes(L.id));
+  if(b.dataset.l==='sig')lecAbre(lecI(niv.L[niv.L.indexOf(L.id)+1]));else if(b.dataset.l==='ex'){LEC=null;lecPinta();exAbre(niv.id)}else if(b.dataset.l==='min'){LEC.min=!LEC.min;lecPinta()}else{LEC=null;lecPinta()}});
+$('#lecs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('#hEj').classList.remove('on');if(b.dataset.ex)exAbre(b.dataset.ex);else lecAbre(lecI(b.dataset.lec))});
+$('#bEj').addEventListener('click',pintaCurso);
+/* exámenes de preguntas */
+let EX=null;
+function exAbre(id){EX={id,i:0,ok:0,r:null};exPinta();$('#hEx').classList.add('on')}
+function exPinta(){const Q=QUIZ[EX.id],el=$('#ex'),niv=CURSO.find(n=>n.id===EX.id);
+  if(EX.i>=Q.length){const min=Math.ceil(Q.length*.8),ap=EX.ok>=min;if(EX.ok>(AV.x[EX.id]??-1)){AV.x[EX.id]=EX.ok;avGuarda()}
+    el.innerHTML=`<small>Examen · ${niv.n}</small><h2>${ap?'¡Aprobado!':'Todavía no'}</h2><p>Acertaste <b>${EX.ok} de ${Q.length}</b>. Se aprueba con ${min}.</p><p>${ap?(EX.id==='n3'?'Se abrieron los exámenes finales: el carro Bluetooth y la mano biónica.':'Se abrió el siguiente nivel.'):'Repasa las lecciones del nivel y vuelve a intentarlo. Puedes repetirlo las veces que quieras.'}</p><div class="acc">${ap?'':'<button data-e="rep">Repetir el examen</button>'}<button data-e="cur" class="sub">Volver al curso</button></div>`;return}
+  const q=Q[EX.i];el.innerHTML=`<small>Examen · ${niv.n} · Pregunta ${EX.i+1} de ${Q.length}</small><div class="pb"><i style="width:${Math.round(EX.i/Q.length*100)}%"></i></div><h2>${escH(q[0])}</h2><div class="ops2">${q[1].map((o,k)=>`<button data-o="${k}" ${EX.r===null?'':'disabled'} class="${EX.r===null?'':k===q[2]?'bien':k===EX.r?'mal':''}">${escH(o)}</button>`).join('')}</div>${EX.r===null?'':`<p class="${EX.r===q[2]?'gr':'rd'}"><b>${EX.r===q[2]?'Correcto.':'No es esa.'}</b> ${escH(q[3])}</p><div class="acc"><button data-e="sig" class="sub">${EX.i+1<Q.length?'Siguiente pregunta':'Ver resultado'}</button></div>`}`}
+$('#ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!EX)return;
+  if(b.dataset.o!==undefined&&EX.r===null){EX.r=+b.dataset.o;if(EX.r===QUIZ[EX.id][EX.i][2])EX.ok++;exPinta()}
+  else if(b.dataset.e==='sig'){EX.i++;EX.r=null;exPinta()}else if(b.dataset.e==='rep')exAbre(EX.id);else if(b.dataset.e==='cur'){$('#hEx').classList.remove('on');pintaCurso();$('#hEj').classList.add('on')}});
 $('#ejs').addEventListener('click',()=>{LEC=null;lecPinta()},true);
 /* ───── mis circuitos (se guardan en este navegador) ───── */
 const MIOS='tovel-lab-mios',escA=s=>escH(s).replace(/"/g,'&quot;'),leeMios=()=>{try{const l=JSON.parse(localStorage.getItem(MIOS));return Array.isArray(l)?l:[]}catch(e){return[]}};
@@ -1066,7 +1254,7 @@ function fallas(){const F=[],cnt={},R0=(c,i)=>(NET[c.id+':'+i]||[-1,0])[0],V=(c,
     if(n&&ns===n&&S.c.length>1&&c.type!=='placa'){add('am',(N+' no está conectado a nada').replace(/^(La .*) conectado/,'$1 conectada'),'Une sus patas con cables: toca un punto blanco y luego otro.',c);continue}
     if(n===2&&ns===1)add('rd',N+' tiene una pata sin conectar','La corriente necesita entrar por una pata y salir por la otra. Con una sola pata conectada, por ahí no pasa nada.',c);
     if(n===2&&!su[0]&&R0(c,0)===R0(c,1)&&c.type!=='vol'&&c.type!=='osc')add(c.type==='bat'?'rd':'am',c.type==='bat'?'Un cable une el + y el − de la batería':'Un cable une las dos patas de '+N.replace(/^(El|La) /,m=>m.toLowerCase()),c.type==='bat'?'Eso es un corto circuito: quita ese cable.':'La corriente prefiere el cable y se salta la pieza, como si no estuviera. Quita ese cable.',c);
-    if(c.type==='led'){if(c.q)add('rd',N+' se quemó','Le llegó demasiada corriente. Ponle una resistencia en serie'+(c.qs?' de '+fR(c.qs):'')+' y después tócalo y elige «Cambiar LED».',c);else if(!su[0]&&!su[1]&&V(c,0)-V(c,1)<-1)add('am',N+' está al revés','La pata marcada con + va hacia el lado positivo. Gíralo o cambia sus cables.',c)}
+    if(c.type==='led'){if(c.q)add('rd',N+' se quemó','Le llegó demasiada corriente. Ponle una resistencia en serie'+(c.qs?' de '+fR(c.qs):'')+' y después tócalo y elige «Cambiar LED».',c);else if(!su[0]&&!su[1]&&V(c,0)-V(c,1)<-1)add('am',N+' está al revés','La pata marcada con + va hacia el lado positivo. Tócalo y elige «Voltear».',c)}
     if(c.type==='bat'&&Math.abs(o.i||0)>1.5)add('rd','Corto circuito en la batería','El + y el − quedaron unidos casi sin resistencia ('+fI(o.i)+'). Busca el cable que los une sin pasar por ninguna pieza.',c);
     if(c.type==='res'&&(o.p||0)>.25)add('am',N+' se calienta','Disipa '+num(o.p*1000,0)+' mW y aguanta unos 250. Usa una resistencia de más ohmios.',c);
     if(c.type==='npn'&&ns>0&&ns<3)add('rd','El transistor tiene una pata sin conectar','Necesita las tres: por la base le llega la orden y la corriente grande pasa del colector al emisor.',c);
@@ -1115,7 +1303,7 @@ function pintaFallas(){const F=fallas();$('#fal').innerHTML=F.length?F.map((f,i)
 let falN=-1,falT=0;function falCuenta(){if(++falT%30)return;const n=S.c.length?fallas().length:0;if(n!==falN){falN=n;const b=$('#bFal');b.dataset.n=n||'';b.classList.toggle('hay',n>0);b.setAttribute('aria-label','Detector de fallas'+(n?': '+n+(n===1?' falla':' fallas'):''))}}
 $('#bFal').onclick=()=>{pintaFallas();$('#hFal').classList.add('on')};
 $('#fal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=byId(+b.dataset.fv);$('#hFal').classList.remove('on');if(c){sel={c:c.id};const r=svg.getBoundingClientRect();view.x=r.width/2-c.x*view.k;view.y=r.height/2-c.y*view.k;sucio=true}});
-$('#cRev').onclick=()=>{pintaLint();$('#lint').scrollIntoView({block:'nearest'})};
+$('#cRev').onclick=()=>{window.revisado=true;pintaLint();$('#lint').scrollIntoView({block:'nearest'})};
 /* ───── cómo funciona el lenguaje ───── */
 const INTRO=[
  ['Una placa hace caso, nada más','La placa no piensa: sigue una lista de órdenes que tú escribes, una por una, de arriba hacia abajo y muy rápido. Esa lista es el <b>programa</b>. Si la lista dice «enciende», enciende. Si no lo dice, no lo hace.',''],
@@ -1135,7 +1323,7 @@ function pintaIntro(){const p=INTRO[introP];$('#intro').innerHTML=`<small>${intr
 function abreIntro(){introP=0;pintaIntro();$('#hIntro').classList.add('on')}
 $('#intro').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;introP+=+b.dataset.i;if(introP>=INTRO.length){introP=INTRO.length-1;$('#hIntro').classList.remove('on');try{localStorage.setItem('tovel-lab-intro','1')}catch(e){}window.introVista=true;return}pintaIntro()});
 $('#cIntro').onclick=abreIntro;
-window.__lab={fallas,revisaCodigo,get LEC(){return LEC},lecAbre,PROG,get S(){return S},get out(){return out},get msgs(){return msgs},cargar,EJ,resolver};
+window.__lab={fallas,revisaCodigo,subir,lecId:id=>lecAbre(lecI(id)),get AV(){return AV},QUIZ,get LEC(){return LEC},lecAbre,PROG,get S(){return S},get out(){return out},get msgs(){return msgs},cargar,EJ,resolver};
 </script>
 </body>
 </html>

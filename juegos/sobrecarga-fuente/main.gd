@@ -3,7 +3,7 @@ extends Node2D
 ## La placa es la base. Desde ahí el robot entra a cada componente tomado por las fallas,
 ## lo libera, gana un arma nueva y la amenaza sube. Todo se dibuja con formas.
 
-enum { MENU, HUB, INFO, PLAY, PICK, END }
+enum { MENU, HUB, INFO, PLAY, PICK, END, CODE }
 
 const HUB_RECT := Rect2(0, 0, 900, 900)
 const LVL_RECT := Rect2(0, 0, 1300, 1300)
@@ -74,6 +74,34 @@ const PERMS := [
 	{"id": "rlj", "n": "Reloj", "d": "+6 % cadencia"},
 	{"id": "rec", "n": "Recolector", "d": "+25 % recogida"},
 	{"id": "aut", "n": "Autorreparación", "d": "recupera vida"},
+]
+
+## Núcleos del microcontrolador: lo que el virus infecta por dentro.
+const NODES := [
+	{"n": "Memoria Flash", "pos": Vector2(330, 340)},
+	{"n": "Memoria RAM", "pos": Vector2(970, 340)},
+	{"n": "Procesador", "pos": Vector2(650, 650)},
+	{"n": "Reloj", "pos": Vector2(330, 960)},
+	{"n": "Puertos de entrada y salida", "pos": Vector2(970, 960)},
+]
+
+## Líneas de código para desinfectar. La primera opción es siempre la correcta; se barajan al mostrarlas.
+const CODE_QS := [
+	{"q": "Enciende el LED del pin 13.", "o": ["digitalWrite(13, HIGH);", "digitalWrite(13, LOW);", "digitalRead(13);"]},
+	{"q": "Configura el pin 7 como salida.", "o": ["pinMode(7, OUTPUT);", "pinMode(7, INPUT);", "analogRead(7);"]},
+	{"q": "Espera un segundo.", "o": ["delay(1000);", "delay(1);", "digitalWrite(1000);"]},
+	{"q": "Lee el botón conectado al pin 2.", "o": ["digitalRead(2);", "digitalWrite(2, HIGH);", "pinMode(2, OUTPUT);"]},
+	{"q": "Lee el sensor de la entrada analógica A0.", "o": ["analogRead(A0);", "analogWrite(A0, 0);", "digitalWrite(A0, HIGH);"]},
+	{"q": "Repite algo diez veces.", "o": ["for (int i = 0; i < 10; i++)", "for (int i = 0; i > 10; i++)", "if (i < 10)"]},
+	{"q": "Si la temperatura pasa de 30, enciende el ventilador.", "o": ["if (temp > 30)", "if (temp < 30)", "if (temp = 30)"]},
+	{"q": "Guarda un número entero.", "o": ["int cuenta = 0;", "int cuenta = \"cero\";", "cuenta int 0"]},
+	{"q": "Pon el LED del pin 9 a medio brillo (el máximo es 255).", "o": ["analogWrite(9, 127);", "analogWrite(9, 512);", "digitalRead(9);"]},
+	{"q": "Abre el puerto serie a 9600.", "o": ["Serial.begin(9600);", "Serial.println(9600);", "Serial.read(9600);"]},
+	{"q": "Muestra un texto por el puerto serie.", "o": ["Serial.println(\"Hola\");", "Serial.begin(\"Hola\");", "delay(\"Hola\");"]},
+	{"q": "El virus dejó un bucle que nunca acaba. ¿Cuál sí termina?", "o": ["while (i < 5) { i++; }", "while (true) { }", "while (i < 5) { }"]},
+	{"q": "Apaga el motor del pin 5.", "o": ["digitalWrite(5, LOW);", "digitalWrite(5, HIGH);", "pinMode(5, INPUT);"]},
+	{"q": "Comprueba si dos valores son iguales.", "o": ["if (a == b)", "if (a = b)", "if (a != b)"]},
+	{"q": "¿Dónde va lo que se hace una sola vez al encender?", "o": ["void setup() { }", "void loop() { }", "void delay() { }"]},
 ]
 
 ## Armas: nombre, nombre al evolucionar (nivel 3) y qué hacen.
@@ -160,6 +188,14 @@ var music: AudioStreamPlayer
 var lbl_toast: Label
 var toast_box: PanelContainer
 var toast_t := 0.0
+
+var node_clean: Array = []
+var node_gate := -1
+var stand_t := 0.0
+var boss_out := false
+var code_node := -1
+var code_left := 0
+var code_pool: Array = []
 
 var joy_id := -1
 var joy_o := Vector2.ZERO
@@ -412,7 +448,7 @@ func _toggle_pause() -> void:
 		tree.paused = true
 		joy_id = -1
 		joy_v = Vector2.ZERO
-		_panel("Pausa", "%s · oleada %d de %d" % [comp["n"], wave, WAVES], [
+		_panel("Pausa", ("Microcontrolador · núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]) if comp["id"] == "mcu" else "%s · oleada %d de %d" % [comp["n"], wave, WAVES], [
 			_button("Seguir", true, _toggle_pause),
 			_button("Volver a la base", false, _hub),
 			_sound_button(),
@@ -473,7 +509,10 @@ func _info(c: Dictionary) -> void:
 			if String(c["arma"]) != "":
 				var a: Dictionary = ARMAS[c["arma"]]
 				body += "\n\nAl liberarlo ganas el arma %s: %s." % [a["n"], String(a["d"]).to_lower()]
-			body += "\n\nDespués, las fallas de toda la placa serán más fuertes."
+			if id == "mcu":
+				body += "\n\nPor dentro hay cinco núcleos infectados por un virus. Párate junto a cada uno, abre la laptop y elige la línea de código correcta para limpiarlo."
+			else:
+				body += "\n\nDespués, las fallas de toda la placa serán más fuertes."
 		buttons.append(_button("Entrar", true, _enter.bind(c)))
 	buttons.append(_button("Seguir en la base", false, _leave_info.bind(id)))
 	_panel(c["n"], body, buttons)
@@ -523,7 +562,15 @@ func _enter(c: Dictionary) -> void:
 	sparks.clear()
 	warns.clear()
 	fx.clear()
+	node_clean.clear()
+	for n in NODES:
+		node_clean.append(false)
+	node_gate = -1
+	stand_t = 0.0
+	boss_out = false
 	_next_wave()
+	if comp["id"] == "mcu":
+		p_pos = Vector2(650, 830)
 
 
 func _next_wave() -> void:
@@ -555,6 +602,10 @@ func _end_wave() -> void:
 	if wave >= WAVES:
 		_finish(true)
 		return
+	_offer("Oleada %d superada" % wave, "Elige una mejora. Llevas %d fichas." % chips)
+
+
+func _offer(title: String, text: String) -> void:
 	state = PICK
 	_set_hud(false, false)
 	var options: Array = []
@@ -581,7 +632,7 @@ func _end_wave() -> void:
 		var u: Dictionary = pool[i]
 		i += 1
 		options.append(_button("%s · %s\n%s" % [u["n"], u["d"], u["f"]], options.is_empty(), _pick.bind(String(u["id"])), true))
-	_panel("Oleada %d superada" % wave, "Elige una mejora. Llevas %d fichas." % chips, options)
+	_panel(title, text, options)
 
 
 func _pick(id: String) -> void:
@@ -609,7 +660,10 @@ func _pick(id: String) -> void:
 			"bat":
 				p_hp = minf(p_max, p_hp + 40.0)
 				p_regen += 1.2
-	_next_wave()
+	if comp["id"] == "mcu":
+		_code_close()
+	else:
+		_next_wave()
 
 
 func _finish(won: bool) -> void:
@@ -641,6 +695,8 @@ func _finish(won: bool) -> void:
 	else:
 		title = "Te sacaron del componente"
 		body = "Caíste en la oleada %d de %d de %s. %d fichas · %d fallas eliminadas.\n\nNo pierdes lo que ya liberaste." % [wave, WAVES, comp["n"], chips, kills]
+		if id == "mcu":
+			body = "El virus te sacó con %d de %d núcleos limpios. %d fichas · %d virus eliminados.\n\nNo pierdes lo que ya liberaste." % [_clean_count(), NODES.size(), chips, kills]
 		buttons.append(_button("Intentar otra vez", true, _enter.bind(comp)))
 		buttons.append(_button("Volver a la base", false, _hub))
 	_save()
@@ -883,6 +939,177 @@ func _buy(id: String) -> void:
 	_save()
 	_sfx("compra")
 	_shop()
+
+
+# ───────────────────────── dentro del microcontrolador ─────────────────────────
+
+## Cada cierto tiempo llegan virus; mientras más núcleos limpias, más rápido.
+## Devuelve true si la partida terminó en este cuadro.
+func _mcu_tick(dt: float, moving: bool) -> bool:
+	var clean := _clean_count()
+	if clean >= NODES.size():
+		if not boss_out:
+			boss_out = true
+			warns.append({"pos": _spawn_point(), "t": 1.3, "k": 5})
+			_sfx("jefe")
+		elif not _boss_alive():
+			wave = WAVES
+			_end_wave()
+			return true
+	spawn_t -= dt
+	if spawn_t <= 0.0 and enemies.size() < 90:
+		spawn_t = maxf(0.45, 1.05 - 0.1 * clean) * (2.0 if boss_out else 1.0)
+		for i in 1 + int(clean / 2.0):
+			var k := _spawn_kind()
+			var at := _spawn_point()
+			if k == 3:
+				for j in 4:
+					warns.append({"pos": at + Vector2.from_angle(rng.randf() * TAU) * 26.0, "t": 0.75, "k": 3})
+			else:
+				warns.append({"pos": at, "t": 0.75, "k": k})
+	# los núcleos son sólidos: el robot los rodea
+	var near := -1
+	for i in NODES.size():
+		var np: Vector2 = NODES[i]["pos"]
+		var box := Rect2(np - Vector2(62, 46), Vector2(124, 92))
+		if box.has_point(p_pos):
+			var d := p_pos - np
+			if absf(d.x) / 62.0 > absf(d.y) / 46.0:
+				p_pos.x = np.x + 63.0 * signf(d.x)
+			else:
+				p_pos.y = np.y + 47.0 * signf(d.y)
+		if not node_clean[i] and p_pos.distance_to(np) < 125.0:
+			near = i
+	if near == -1:
+		node_gate = -1
+		stand_t = 0.0
+	elif near != node_gate:
+		stand_t = 0.0 if moving else stand_t + dt
+		if stand_t > 0.45:
+			_code_open(near)
+			return true
+	return false
+
+
+func _clean_count() -> int:
+	var n := 0
+	for c in node_clean:
+		if c:
+			n += 1
+	return n
+
+
+func _code_open(i: int) -> void:
+	state = CODE
+	code_node = i
+	code_left = 3
+	joy_id = -1
+	joy_v = Vector2.ZERO
+	_set_hud(false, true)
+	_sfx("entra")
+	_code_ask("")
+
+
+func _code_ask(lead: String) -> void:
+	if code_pool.is_empty():
+		code_pool = range(CODE_QS.size())
+		code_pool.shuffle()
+	var q: Dictionary = CODE_QS[code_pool.pop_back()]
+	var opts: Array = []
+	var list: Array = q["o"]
+	for j in list.size():
+		opts.append({"t": list[j], "ok": j == 0})
+	opts.shuffle()
+	var buttons: Array = []
+	for o in opts:
+		var b := _button(String(o["t"]), false, _code_answer.bind(bool(o["ok"])))
+		b.add_theme_font_size_override("font_size", 15)
+		b.add_theme_color_override("font_color", Color("9DFFB0"))
+		b.add_theme_color_override("font_hover_color", Color("9DFFB0"))
+		b.add_theme_stylebox_override("normal", _flat(Color(0.02, 0.09, 0.05), 12, 12))
+		b.add_theme_stylebox_override("hover", _flat(Color(0.04, 0.16, 0.09), 12, 12))
+		buttons.append(b)
+	buttons.append(_button("Cerrar la laptop", false, _code_close))
+	var body := lead + ("\n\n" if lead != "" else "") + "Línea %d de 3. %s" % [4 - code_left, q["q"]]
+	_panel("Laptop · %s" % NODES[code_node]["n"], body, buttons)
+
+
+func _code_answer(ok: bool) -> void:
+	if ok:
+		code_left -= 1
+		_sfx("mejora")
+		if code_left > 0:
+			_code_ask("Línea correcta: el virus retrocede.")
+			return
+		node_clean[code_node] = true
+		chips += 10
+		_sfx("listo")
+		var np: Vector2 = NODES[code_node]["pos"]
+		_burst(np, C_OK, 24)
+		for e in enemies:
+			var ep: Vector2 = e["pos"]
+			if int(e["k"]) != 5 and ep.distance_to(np) < 280.0:
+				e["hp"] = 0.0
+		if _clean_count() < NODES.size():
+			_offer("%s limpio" % NODES[code_node]["n"], "Núcleos limpios: %d de %d. Elige una mejora." % [_clean_count(), NODES.size()])
+		else:
+			_panel("Todos los núcleos limpios", "Ya no le queda dónde esconderse: Sobrecarga sale a pelear.", [_button("Cerrar la laptop", true, _code_close)])
+	else:
+		_sfx("no")
+		p_hp = maxf(1.0, p_hp - 8.0)
+		for i in 2:
+			warns.append({"pos": p_pos + Vector2.from_angle(rng.randf() * TAU) * 150.0, "t": 0.9, "k": 0})
+		_code_ask("Esa línea no era: el virus se copió y perdiste 8 de vida.")
+
+
+func _code_close() -> void:
+	node_gate = code_node
+	stand_t = 0.0
+	state = PLAY
+	p_inv = 1.0
+	center.visible = false
+	_set_hud(true, true)
+
+
+func _draw_nodes() -> void:
+	var cpu: Vector2 = NODES[2]["pos"]
+	for i in NODES.size():
+		if i == 2:
+			continue
+		var np: Vector2 = NODES[i]["pos"]
+		var live: bool = node_clean[i]
+		var col := Color("2FA36F") if live else Color("5A2030")
+		for off in [-8.0, 0.0, 8.0]:
+			draw_polyline(PackedVector2Array([np + Vector2(off, 0), Vector2(np.x + off, cpu.y + off), cpu + Vector2(off, off)]), col, 3.0)
+		if live:
+			draw_circle(_along([np, Vector2(np.x, cpu.y), cpu], fmod(clock * 0.5 + i * 0.2, 1.0)), 4.0, Color("C8FFE0"))
+	for i in NODES.size():
+		var n: Dictionary = NODES[i]
+		var np: Vector2 = n["pos"]
+		var live: bool = node_clean[i]
+		var top := _box(np, Vector2(120, 88), 22.0, Color("24242E"), Color("111118"))
+		for r in 5:
+			var ry := top.position.y + 8.0 + r * 15.0
+			draw_rect(Rect2(Vector2(top.position.x + 8, ry), Vector2(104, 11)), Color("0E0E14"))
+			for l in 7:
+				var blink := sin(clock * (5.0 + l) + r * 1.7 + i) > 0.0
+				var lc := (C_OK if blink else Color("1E5A3C")) if live else (Color(1, 0.25, 0.25) if blink else Color("5A1E1E"))
+				draw_rect(Rect2(Vector2(top.position.x + 13 + l * 8, ry + 4), Vector2(4, 3)), lc)
+			draw_rect(Rect2(Vector2(top.position.x + 76, ry + 3), Vector2(30, 5)), Color("2A2A36"))
+		if not live:
+			# la infección: venas rojas que salen del núcleo
+			for v in 6:
+				var a := TAU * v / 6.0 + sin(clock + v) * 0.2
+				var len := 84.0 + 12.0 * sin(clock * 2.0 + v)
+				draw_line(np, np + Vector2.from_angle(a) * len, Color(1, 0.2, 0.3, 0.4), 3.0)
+				draw_circle(np + Vector2.from_angle(a) * len, 4.0, Color(1, 0.2, 0.3, 0.7))
+			draw_arc(np, 125.0, 0.0, TAU, 48, Color(1, 1, 1, 0.12 + 0.08 * sin(clock * 4.0)), 2.0)
+		var title := String(n["n"])
+		var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		draw_string(font, np + Vector2(-w / 2.0, 66), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+		var sub := "Limpio" if live else "Infectado"
+		var w2 := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		draw_string(font, np + Vector2(-w2 / 2.0, 81), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_OK if live else Color(1, 0.45, 0.45))
 
 
 # ───────────────────────── entrada ─────────────────────────
@@ -1193,32 +1420,38 @@ func _process(dt: float) -> void:
 		queue_redraw()
 		return
 
+	var was := p_pos
 	_move(dt)
+	var moved := p_pos.distance_to(was) > 0.5
 	p_inv = maxf(0.0, p_inv - dt)
 	shake = maxf(0.0, shake - dt)
 	if p_regen > 0.0:
 		p_hp = minf(p_max, p_hp + p_regen * dt)
 
-	# oleada
-	wave_t -= dt
-	if wave == WAVES:
-		if wave_t < 18.0 and not _boss_alive():
+	if comp["id"] == "mcu":
+		if _mcu_tick(dt, moved):
+			return
+	else:
+		# oleada
+		wave_t -= dt
+		if wave == WAVES:
+			if wave_t < 18.0 and not _boss_alive():
+				_end_wave()
+				return
+		elif wave_t <= 0.0:
 			_end_wave()
 			return
-	elif wave_t <= 0.0:
-		_end_wave()
-		return
-	spawn_t -= dt
-	if spawn_t <= 0.0 and (wave == WAVES or wave_t > 1.5) and enemies.size() < 110:
-		spawn_t = maxf(0.34, 0.95 - 0.07 * wave - 0.04 * _threat()) * (2.3 if wave == WAVES else 1.0)
-		for i in 1 + int(wave / 3.0):
-			var k := _spawn_kind()
-			var at := _spawn_point()
-			if k == 3:
-				for j in 4:
-					warns.append({"pos": at + Vector2.from_angle(rng.randf() * TAU) * 26.0, "t": 0.75, "k": 3})
-			else:
-				warns.append({"pos": at, "t": 0.75, "k": k})
+		spawn_t -= dt
+		if spawn_t <= 0.0 and (wave == WAVES or wave_t > 1.5) and enemies.size() < 110:
+			spawn_t = maxf(0.34, 0.95 - 0.07 * wave - 0.04 * _threat()) * (2.3 if wave == WAVES else 1.0)
+			for i in 1 + int(wave / 3.0):
+				var k := _spawn_kind()
+				var at := _spawn_point()
+				if k == 3:
+					for j in 4:
+						warns.append({"pos": at + Vector2.from_angle(rng.randf() * TAU) * 26.0, "t": 0.75, "k": 3})
+				else:
+					warns.append({"pos": at, "t": 0.75, "k": k})
 	for i in range(warns.size() - 1, -1, -1):
 		var w: Dictionary = warns[i]
 		w["t"] = float(w["t"]) - dt
@@ -1336,7 +1569,9 @@ func _process(dt: float) -> void:
 	bar.max_value = p_max
 	bar.value = p_hp
 	lbl_chips.text = "%d fichas" % chips
-	if wave == WAVES:
+	if comp["id"] == "mcu":
+		lbl_top.text = "Acaba con Sobrecarga" if boss_out else "Núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]
+	elif wave == WAVES:
 		lbl_top.text = "%s · acaba con %s" % [comp["n"], comp["jefe"]]
 	else:
 		lbl_top.text = "%s · oleada %d de %d · %d s" % [comp["n"], wave, WAVES, int(ceil(maxf(wave_t, 0.0)))]
@@ -1417,6 +1652,8 @@ func _draw() -> void:
 
 	var bg: Color = comp["bg"]
 	_draw_board(bg, bg.darkened(0.45))
+	if comp["id"] == "mcu":
+		_draw_nodes()
 	var hr := _heat_radius()
 	if hr > 0.0:
 		draw_circle(p_pos, hr, Color(1, 0.45, 0.15, 0.1 + 0.03 * sin(clock * 8.0)))
@@ -1718,10 +1955,18 @@ func _draw_bug(e: Dictionary) -> void:
 	if float(e["hit"]) > 0.0:
 		col = Color.WHITE
 	var step := sin(clock * 14.0 + float(e["ph"])) * 0.35
-	for i in 3:
-		var a := -0.9 + i * 0.9 + step * (1.0 if i % 2 == 0 else -1.0)
-		draw_line(pos, pos + Vector2(cos(a), sin(a)) * (r + 7.0), col.darkened(0.35), 2.5)
-		draw_line(pos, pos + Vector2(-cos(a), sin(a)) * (r + 7.0), col.darkened(0.35), 2.5)
+	if comp["id"] == "mcu":
+		# dentro del microcontrolador las fallas son virus: púas con bolita
+		for i in 8:
+			var va := TAU * i / 8.0 + clock * 0.8 + float(e["ph"])
+			var tip := pos + Vector2.from_angle(va) * (r + 6.0)
+			draw_line(pos, tip, col.darkened(0.3), 2.5)
+			draw_circle(tip, 2.6, col)
+	else:
+		for i in 3:
+			var a := -0.9 + i * 0.9 + step * (1.0 if i % 2 == 0 else -1.0)
+			draw_line(pos, pos + Vector2(cos(a), sin(a)) * (r + 7.0), col.darkened(0.35), 2.5)
+			draw_line(pos, pos + Vector2(-cos(a), sin(a)) * (r + 7.0), col.darkened(0.35), 2.5)
 	draw_circle(pos, r, col)
 	draw_circle(pos, r * 0.62, col.darkened(0.22))
 	if k == 4:
@@ -1757,9 +2002,111 @@ func _draw_robot() -> void:
 		draw_arc(pos, 24.0, 0.0, TAU, 28, Color(1, 0.71, 0.15, 0.9), 2.5)
 	if world == HUB_RECT and carrying:
 		_smd(pos + Vector2(0, -38.0 + bob), C_INK, "")
+	if state == CODE:
+		# la laptop abierta frente al robot
+		var lp := pos + Vector2(0, 20)
+		draw_rect(Rect2(lp + Vector2(-15, 0), Vector2(30, 9)), Color("8A8E96"))
+		draw_rect(Rect2(lp + Vector2(-14, -18), Vector2(28, 18)), Color("2A2A36"))
+		draw_rect(Rect2(lp + Vector2(-12, -16), Vector2(24, 14)), Color("0A2A16"))
+		for i in 3:
+			draw_rect(Rect2(lp + Vector2(-10, -14 + i * 4), Vector2(8.0 + 8.0 * absf(sin(clock * 3.0 + i)), 2)), Color("9DFFB0"))
+
+
+## Minimapa (arriba a la derecha) y brújula que apunta a la avería o a la falla más cercana.
+func _draw_nav() -> void:
+	var vs := hud.size
+	var side := 86.0
+	var o := Vector2(vs.x - side - 14.0, 80.0)
+	var k := side / world.size.x
+	hud.draw_rect(Rect2(o - Vector2(4, 4), Vector2(side + 8, side + 8)), Color(0.04, 0.04, 0.06, 0.72))
+	hud.draw_rect(Rect2(o, Vector2(side, side)), (C_BOARD if world == HUB_RECT else Color(comp["bg"])).lightened(0.06))
+	hud.draw_rect(Rect2(o, Vector2(side, side)), C_PAD, false, 1.5)
+	var target := Vector2.INF
+	var label := ""
+	var tcol := C_AMBER
+	if world == HUB_RECT:
+		for tr in TRACES:
+			var pts: Array = tr["p"]
+			var mp := PackedVector2Array()
+			for q in pts:
+				var qv: Vector2 = q
+				mp.append(o + qv * k)
+			hud.draw_polyline(mp, Color("2FA36F") if (String(tr["c"]) == "" or freed.has(tr["c"])) else Color("1A5C45"), 1.0)
+		for c in COMPS:
+			var cp: Vector2 = c["pos"]
+			var col := C_OK if freed.has(c["id"]) else (Color("77777F") if (c["id"] == "mcu" and not _mcu_open()) else Color(1, 0.3, 0.3))
+			hud.draw_rect(Rect2(o + cp * k - Vector2(4, 4), Vector2(8, 8)), col)
+		hud.draw_rect(Rect2(o + SHOP.position * k, SHOP.size * k), C_PAD)
+		hud.draw_rect(Rect2(o + TRAY.position * k, TRAY.size * k), Color("E8DDC0"))
+		var best := INF
+		for t in tasks:
+			var s: Dictionary = SITES[int(t["s"])]
+			var sp: Vector2 = s["pos"]
+			var goal := sp
+			var name := String(s["n"])
+			if String(s["t"]) == "cambiar" and not carrying:
+				goal = TRAY.get_center()
+				name = "Ir por repuesto"
+			if int(clock * 3.0) % 2 == 0:
+				hud.draw_circle(o + sp * k, 4.0, C_AMBER)
+			hud.draw_arc(o + sp * k, 5.5, 0.0, TAU, 12, C_AMBER, 1.0)
+			var d := p_pos.distance_to(goal)
+			if d < best:
+				best = d
+				target = goal
+				label = name
+	else:
+		for d in drops:
+			var dp: Vector2 = d["pos"]
+			hud.draw_rect(Rect2(o + dp * k - Vector2(0.5, 0.5), Vector2(1.5, 1.5)), C_PAD)
+		var best := INF
+		for e in enemies:
+			var ep: Vector2 = e["pos"]
+			var boss := int(e["k"]) == 5
+			hud.draw_circle(o + ep * k, 4.5 if boss else 1.8, C_AMBER if boss else Color(1, 0.35, 0.35))
+			var d := p_pos.distance_to(ep) - (100000.0 if boss else 0.0)
+			if d < best:
+				best = d
+				target = ep
+				label = String(comp["jefe"]) if boss else "Falla más cercana"
+				tcol = C_AMBER if boss else Color(1, 0.45, 0.45)
+		if comp["id"] == "mcu":
+			var nbest := INF
+			for i in NODES.size():
+				var np: Vector2 = NODES[i]["pos"]
+				hud.draw_rect(Rect2(o + np * k - Vector2(4, 3), Vector2(8, 6)), C_OK if node_clean[i] else Color(1, 0.3, 0.3))
+				if not node_clean[i] and p_pos.distance_to(np) < nbest:
+					nbest = p_pos.distance_to(np)
+					target = np
+					label = "Núcleo infectado"
+					tcol = C_AMBER
+	hud.draw_circle(o + p_pos * k, 3.5, C_ORANGE)
+	hud.draw_arc(o + p_pos * k, 5.0, 0.0, TAU, 12, Color.WHITE, 1.0)
+	if target == Vector2.INF:
+		return
+	# brújula: aguja y distancia bajo el minimapa
+	var cc := Vector2(o.x + 20.0, o.y + side + 30.0)
+	var dir := (target - p_pos).normalized()
+	hud.draw_circle(cc, 18.0, Color(0.04, 0.04, 0.06, 0.72))
+	hud.draw_arc(cc, 18.0, 0.0, TAU, 28, Color(1, 1, 1, 0.5), 1.5)
+	var side_v := Vector2(-dir.y, dir.x)
+	hud.draw_colored_polygon(PackedVector2Array([cc + dir * 15.0, cc - dir * 6.0 + side_v * 6.0, cc - dir * 6.0 - side_v * 6.0]), tcol)
+	hud.draw_circle(cc, 2.5, Color.WHITE)
+	var cm := int(p_pos.distance_to(target) / 10.0)
+	hud.draw_string(font, Vector2(cc.x + 24.0, cc.y - 2.0), "%d cm" % cm, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+	hud.draw_string(font, Vector2(o.x - 4.0, cc.y + 34.0), label, HORIZONTAL_ALIGNMENT_LEFT, side + 12.0, 11, Color(1, 1, 1, 0.8))
+	# flecha junto al robot cuando el objetivo queda fuera de la pantalla
+	var sc := cam.zoom.x
+	var on_screen := (target - cam.get_screen_center_position()) * sc + vs / 2.0
+	if not Rect2(Vector2(20, 20), vs - Vector2(40, 40)).has_point(on_screen):
+		var pp := (p_pos - (Vector2(0, p_z) if world == HUB_RECT else Vector2.ZERO) - cam.get_screen_center_position()) * sc + vs / 2.0
+		var tip := pp + dir * 46.0
+		hud.draw_colored_polygon(PackedVector2Array([tip + dir * 10.0, tip + side_v * 7.0, tip - side_v * 7.0]), tcol)
 
 
 func _draw_hud() -> void:
+	if state == PLAY or state == HUB or state == CODE:
+		_draw_nav()
 	if state == PLAY:
 		# armas que llevas, con su nivel
 		var y := 96.0

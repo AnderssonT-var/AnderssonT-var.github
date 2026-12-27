@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "contacto.html": {
-    "mtime": 1798345310.895103,
-    "seen": 1798345395.5073717,
-    "ast_hash": "0c3c725b0e55655fa135c14ccf58fa62",
+    "mtime": 1798404269.4009666,
+    "seen": 1798404321.6916466,
+    "ast_hash": "9722818269d86b1b5e6ae25a4db0ee98",
     "semantic_hash": ""
   },
   "css/fonts/linecons/index.html": {
@@ -4968,9 +4968,9 @@
     "semantic_hash": ""
   },
   "desarrollador/index.html": {
-    "mtime": 1798345310.899957,
-    "seen": 1798345395.50773,
-    "ast_hash": "027189e72763ca8794e6890dc74180c2",
+    "mtime": 1798404269.4017053,
+    "seen": 1798404321.691964,
+    "ast_hash": "4349477575ec3814c2a2cab70d6d906f",
     "semantic_hash": ""
   },
   "futuro/indexfuturo.html": {
@@ -4980,15 +4980,15 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1798345362.4091654,
-    "seen": 1798345395.507732,
-    "ast_hash": "fa9702a7052d800bcc8c9354a2184523",
+    "mtime": 1798404281.7288852,
+    "seen": 1798404321.6919656,
+    "ast_hash": "c183b63360defd4b008faa8d204740db",
     "semantic_hash": ""
   },
   "labs.html": {
-    "mtime": 1798345310.8938942,
-    "seen": 1798345395.507735,
-    "ast_hash": "22a627e74ed56be7400ced4b7b15d0cc",
+    "mtime": 1798404269.400549,
+    "seen": 1798404321.6919718,
+    "ast_hash": "59e073470e1d6a8724ffc51973165ed6",
     "semantic_hash": ""
   },
   "portfolio-project-1.html": {
@@ -5004,21 +5004,21 @@
     "semantic_hash": ""
   },
   "privacidad-ahorro.html": {
-    "mtime": 1798345310.8961785,
-    "seen": 1798345395.50774,
-    "ast_hash": "b5cfd6cc47292f3ad05b780b944da922",
+    "mtime": 1798404269.4036992,
+    "seen": 1798404321.6919758,
+    "ast_hash": "4e04496c432ed2a33cacf982662d73cf",
     "semantic_hash": ""
   },
   "privacidad-calculadora.html": {
-    "mtime": 1798345310.89299,
-    "seen": 1798345395.507741,
-    "ast_hash": "af1c1bde57f89ee608be9e70d1617105",
+    "mtime": 1798404269.403956,
+    "seen": 1798404321.691977,
+    "ast_hash": "2d5e1939b6a98c09e0ab490a10aa7b9b",
     "semantic_hash": ""
   },
   "productos.html": {
-    "mtime": 1798345310.8966568,
-    "seen": 1798345395.507742,
-    "ast_hash": "4cdef1a8c2785da1669609d38d939035",
+    "mtime": 1798404269.4002004,
+    "seen": 1798404321.6919777,
+    "ast_hash": "a1aeabbe5a5a86cf727136c6087b8307",
     "semantic_hash": ""
   },
   "resume.html": {
@@ -5028,9 +5028,9 @@
     "semantic_hash": ""
   },
   "servicios.html": {
-    "mtime": 1798345310.895687,
-    "seen": 1798345395.507745,
-    "ast_hash": "cbd492dce0e985e874c6077c440c37be",
+    "mtime": 1798404269.3998983,
+    "seen": 1798404321.691981,
+    "ast_hash": "c5aeff04838d2887e1a675e3a7e5b870",
     "semantic_hash": ""
   },
   "demos/gestor/Files/Ecosistemas_del_Ecuador.pdf": {
@@ -9144,9 +9144,9 @@
     "semantic_hash": ""
   },
   "tovel-pdf/index.html": {
-    "mtime": 1798345310.9007654,
-    "seen": 1798345395.5077481,
-    "ast_hash": "7883b3193590f37e2faff6da81eb5744",
+    "mtime": 1798404269.4027796,
+    "seen": 1798404321.691984,
+    "ast_hash": "bd0f2f8872b10136b2395c6e61b21a73",
     "semantic_hash": ""
   },
   "img/tovel-pdf/cedula.webp": {
@@ -9234,9 +9234,9 @@
     "semantic_hash": ""
   },
   "tovel-pc-suite/index.html": {
-    "mtime": 1798345310.9014838,
-    "seen": 1798345395.507746,
-    "ast_hash": "60342e25aa1a8cb49bdeb1b669bab79c",
+    "mtime": 1798404269.4034042,
+    "seen": 1798404321.6919823,
+    "ast_hash": "5dc2efab3b3cde5e7de219b2ac16b6eb",
     "semantic_hash": ""
   },
   "img/apps/tovel-pc-suite.webp": {
@@ -9309,6 +9309,54 @@
     "mtime": 1798315766.2823663,
     "seen": 1798315994.7081203,
     "ast_hash": "06b49f93a3e32008e509e3e624df7b1b",
+    "semantic_hash": ""
+  },
+  "juegos/sobrecarga/index.audio.position.worklet.js": {
+    "mtime": 1798404236.4657483,
+    "seen": 1798404321.691368,
+    "ast_hash": "8a7370a54ea5758d957875cbeb24416c",
+    "semantic_hash": ""
+  },
+  "juegos/sobrecarga/index.audio.worklet.js": {
+    "mtime": 1798404236.4657345,
+    "seen": 1798404321.6913717,
+    "ast_hash": "c55ea38b7dbd5eb296a8353e7e360ae9",
+    "semantic_hash": ""
+  },
+  "juegos/sobrecarga/index.js": {
+    "mtime": 1798404236.4567068,
+    "seen": 1798404321.6913729,
+    "ast_hash": "108d217fe8f41cace0f64d1d0ba537e5",
+    "semantic_hash": ""
+  },
+  "juegos.html": {
+    "mtime": 1798404269.4011304,
+    "seen": 1798404321.691967,
+    "ast_hash": "00c50ccd5f7136015b7f07576bda0064",
+    "semantic_hash": ""
+  },
+  "juegos/sobrecarga-fuente/shell.html": {
+    "mtime": 1798404236.4671812,
+    "seen": 1798404321.6919682,
+    "ast_hash": "72db92c1cbbe2cabe24862987e3d73ed",
+    "semantic_hash": ""
+  },
+  "juegos/sobrecarga/index.html": {
+    "mtime": 1798404236.4566891,
+    "seen": 1798404321.691969,
+    "ast_hash": "94a0774608123bcfbd16710df682781a",
+    "semantic_hash": ""
+  },
+  "img/apps/sobrecarga.webp": {
+    "mtime": 1798404236.7041373,
+    "seen": 1798404321.692571,
+    "ast_hash": "e64675d14fbf7f3db76de3538c3dd48e",
+    "semantic_hash": ""
+  },
+  "img/juegos/sobrecarga.webp": {
+    "mtime": 1798404236.7001374,
+    "seen": 1798404321.6926048,
+    "ast_hash": "16e3b5d7436d5a5ca7222ecab901bbab",
     "semantic_hash": ""
   }
 }

@@ -1,17 +1,17 @@
-# Graph Report - anderssont-var.github  (2026-12-11)
+# Graph Report - anderssont-var.github  (2026-12-27)
 
 ## Corpus Check
-- 482 files · ~1,447,444 words
+- 485 files · ~1,488,743 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 52 file(s) not represented in the graph (top: .ttf 21, .woff2 8, .eot 7)
+- Unclassified: 60 file(s) not represented in the graph (top: .ttf 21, .woff2 9, .eot 7)
 
 ## Summary
-- 5975 nodes · 12164 edges · 396 communities (367 shown, 29 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 1293 edges (avg confidence: 0.85)
+- 6474 nodes · 12795 edges · 419 communities (373 shown, 46 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 1309 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `86aab79a`
+- Built from commit: `ceebf8cc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -346,7 +346,7 @@
 - The Sonner Principles (Building Loved Components)
 - Spring Animations
 - aula.js
-- qr
+- sobrecarga/index.js
 - reportep.js
 - 12. Modals and Native Dialogs
 - 7. Forms and Input Controls
@@ -378,16 +378,16 @@
 - owl.carousel.min.js
 - .claude/CLAUDE.md
 - EMILKOWALSKI-SKILLS.md
-- UserActivityLog
+- assert
 - Bt
 - vy
 - we
-- Bt
-- um
+- om
+- fm
 - K
 - cm
 - Ky
-- o
+- it
 - o
 - dr
 - l6
@@ -396,8 +396,31 @@
 - Jp
 - ce
 - Yy
-- grabar_ficha_estadistica
-- lv
+- constructor
+- abort
+- .process
+- createWasm
+- Preloader
+- InternalConfig
+- llamarAHAH
+- GodotPositionReportingProcessor
+- _godot_js_tts_speak
+- RingBuffer
+- getInputNode
+- solo
+- startPersist
+- clearFocusTimerInterval
+- convertReturnValue
+- _duplicateAudioBuffer
+- ExitStatus
+- _godot_js_display_fullscreen_cb
+- _godot_js_input_mouse_button_cb
+- _godot_js_input_mouse_move_cb
+- _godot_js_input_mouse_wheel_cb
+- _godot_js_input_touch_cb
+- missingLibrarySymbol
+- requestReferenceSpace
+- readdir
 
 ## God Nodes (most connected - your core abstractions)
 1. `Wp()` - 394 edges
@@ -426,7 +449,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (396 total, 29 thin omitted)
+## Communities (419 total, 46 thin omitted)
 
 ### Community 0 - "index-Bkby_RM7.js"
 Cohesion: 0.02
@@ -434,7 +457,7 @@ Nodes (133): $3(), $4, A1, Ac(), Al(), Au(), B0, B2 (+125 more)
 
 ### Community 1 - "prueva.js"
 Cohesion: 0.02
-Nodes (47): addClass(), App, changeSemestre(), controlAvance(), controlPorcentaje(), Course, createCheckboxOrRadio(), createErrorMessage() (+39 more)
+Nodes (49): addClass(), App, changeSemestre(), controlAvance(), controlPorcentaje(), Course, createCheckboxOrRadio(), createErrorMessage() (+41 more)
 
 ### Community 2 - "a"
 Cohesion: 0.08
@@ -442,7 +465,7 @@ Nodes (94): _2(), a(), am(), x(), b1(), Ba(), bo(), c6() (+86 more)
 
 ### Community 3 - "datatables.min.js"
 Cohesion: 0.05
-Nodes (75): aa(), Ab(), Ao(), at(), ba(), Bb(), bo(), ca() (+67 more)
+Nodes (79): aa(), Ab(), Ao(), at(), ba(), Bb(), bo(), ca() (+71 more)
 
 ### Community 4 - "pdfmake.min.js"
 Cohesion: 0.09
@@ -461,8 +484,8 @@ Cohesion: 0.09
 Nodes (33): $1(), a6(), ad(), b(), e6(), f(), f1(), f2() (+25 more)
 
 ### Community 8 - "nuevoAjax"
-Cohesion: 0.10
-Nodes (50): botonPrint(), botonPrint2(), botonPrint3(), cargarCargaAcademicaDocente(), cargarCargaAcademicaFacultad(), cargarCursListAlu(), cargarCursosActivosFacultad(), cargarDistritos() (+42 more)
+Cohesion: 0.08
+Nodes (57): botonPrint(), botonPrint2(), botonPrint3(), cargarCargaAcademicaDocente(), cargarCargaAcademicaFacultad(), cargarConsultSilab(), cargarCursListAlu(), cargarCursosActivosFacultad() (+49 more)
 
 ### Community 9 - "showModal"
 Cohesion: 0.04
@@ -473,8 +496,8 @@ Cohesion: 0.12
 Nodes (52): dashboard(), entries(), loadUsers(), moderation(), prs(), reports(), ago(), avatar() (+44 more)
 
 ### Community 11 - "r"
-Cohesion: 0.28
-Nodes (43): A(), a(), B(), c(), ct(), d(), e(), g() (+35 more)
+Cohesion: 0.32
+Nodes (40): A(), a(), B(), c(), d(), e(), g(), h() (+32 more)
 
 ### Community 12 - "Login/vendor/sweetalert2/sweetalert2.js"
 Cohesion: 0.08
@@ -521,16 +544,16 @@ Cohesion: 0.05
 Nodes (36): 10. Usability Testing and Analytics, 11. Multi-Page Forms, 1. Semantic Structure and Form Element, 2. Accessible Labeling and State, 3. Autofill and Input Hints, 4. Constraints and Validation, 5. Responsive Design and Typography, 6. Styling Form Controls (+28 more)
 
 ### Community 23 - "RequestAjax2"
-Cohesion: 0.11
-Nodes (14): ClassRegistrationSave(), entregarActa(), EvaluationMethod, getNotifications(), hideModalContent(), overlayOff(), overlayOn(), pideRequest() (+6 more)
+Cohesion: 0.07
+Nodes (29): addRowTable(), Agregando(), alumnoNotifications(), Borrar_Fila(), Borrar_Todo(), ClassRegistrationSave(), confirmarMatricula(), confirmarRetiroCurso() (+21 more)
 
 ### Community 24 - "Choreographing Motion"
 Cohesion: 0.06
 Nodes (32): Carry: steer a shared layout animation through its parent, Choreography Recipes, Direction-aware steps, Imperative orchestration (`useAnimate`), Overlap: CSS stagger with an index variable, Overlap: Motion variants with a non-uniform stagger, Sequence: morph between two rich states with a crossfade, Sequence: one draw after another (+24 more)
 
 ### Community 25 - "Wp"
-Cohesion: 0.05
-Nodes (87): Wp(), a0(), Ae(), ag(), ai(), ap(), b0(), Ba() (+79 more)
+Cohesion: 0.04
+Nodes (109): Wp(), _0(), $1(), a0(), ad(), Ae(), af(), Ba() (+101 more)
 
 ### Community 26 - "Animation Recipes"
 Cohesion: 0.06
@@ -641,8 +664,8 @@ Cohesion: 0.09
 Nodes (21): Allow password pasting, Build a sign-in form that follows best practice, Don't double up inputs, Enable the browser to suggest a strong password, Fallback strategies, Give mobile users the right keyboard, Help save users from accidentally missing inputs, Help users avoid re-entering sign-in data (+13 more)
 
 ### Community 53 - "Validate"
-Cohesion: 0.09
-Nodes (14): 1. Generate cryptographic integrity digests for immutable assets, 2. Secure HTML scripts, stylesheets, and preloads, 3. Secure CSS images, fonts, and imported stylesheets with `url()` modifiers, Fallback strategies, Secure external subresources with Subresource Integrity, CORS, and Referrer Policy, Accessible color, Color, Contrast (+6 more)
+Cohesion: 0.10
+Nodes (12): 1. Generate cryptographic integrity digests for immutable assets, 2. Secure HTML scripts, stylesheets, and preloads, 3. Secure CSS images, fonts, and imported stylesheets with `url()` modifiers, Fallback strategies, Secure external subresources with Subresource Integrity, CORS, and Referrer Policy, Accessible color, Color, Contrast (+4 more)
 
 ### Community 54 - "Build a popup menu"
 Cohesion: 0.09
@@ -1037,8 +1060,8 @@ Cohesion: 0.17
 Nodes (12): Bottom sheet you can drag to dismiss, Collapsing header on scroll, Expo Animation Recipes, Firing something once at a threshold, Keyboard-synced UI, List entrances, Screen transitions (Expo Router), Setup the recipes assume (+4 more)
 
 ### Community 154 - "RequestAjax"
-Cohesion: 0.21
-Nodes (13): buscaCheckSus(), buscaMinimo(), CAShowHorarioxDia(), docenteCargarCursosAplazados(), docenteCargarHorario(), docenteIngNotas(), docenteVerNotas(), GuardarNota() (+5 more)
+Cohesion: 0.23
+Nodes (12): buscaCheckSus(), buscaMinimo(), CAShowHorarioxDia(), docenteCargarCursosAplazados(), docenteCargarHorario(), docenteIngNotas(), docenteVerNotas(), GuardarNota() (+4 more)
 
 ### Community 155 - "masonry.pkgd.min.js"
 Cohesion: 0.38
@@ -1736,10 +1759,6 @@ Nodes (5): Interruptibility advantage, Spring Animations, Spring-based mouse int
 Cohesion: 0.60
 Nodes (4): filterGlobal(), linpiarregistroAula(), listar_Aulas(), registarAula()
 
-### Community 330 - "qr"
-Cohesion: 0.11
-Nodes (25): $1(), bd(), bu(), De(), ed(), F1(), J1(), K1() (+17 more)
-
 ### Community 332 - "12. Modals and Native Dialogs"
 Cohesion: 0.50
 Nodes (4): 12. Modals and Native Dialogs, Code Example: HTML & JavaScript: Native `<dialog>` with standard close events, Custom overlays, Native `<dialog>`
@@ -1820,13 +1839,13 @@ Nodes (4): Debugging Animations, Frame-by-frame inspection, Slow motion testing,
 Cohesion: 0.50
 Nodes (3): Estructura, Marca, Tovel · Software que enciende tu negocio
 
-### Community 364 - "UserActivityLog"
-Cohesion: 0.12
-Nodes (20): addRowTable(), Agregando(), alumnoNotifications(), Borrar_Fila(), Borrar_Todo(), confirmarMatricula(), confirmarRetiroCurso(), delRowTable() (+12 more)
+### Community 364 - "assert"
+Cohesion: 0.09
+Nodes (31): assert(), assignWasmExports(), callMain(), checkStackCookie(), consumedModuleProp(), createExportWrapper(), createNode(), createStandardStreams() (+23 more)
 
 ### Community 376 - "Bt"
-Cohesion: 0.08
-Nodes (58): _0(), af(), al(), ar(), bg(), bp(), cf(), co() (+50 more)
+Cohesion: 0.09
+Nodes (56): al(), ar(), bg(), bp(), Bt(), cf(), da(), dh() (+48 more)
 
 ### Community 377 - "vy"
 Cohesion: 0.17
@@ -1834,39 +1853,39 @@ Nodes (47): _a(), Af(), Ai(), ay(), bi(), cb(), Da(), dn() (+39 more)
 
 ### Community 378 - "we"
 Cohesion: 0.14
-Nodes (44): ah(), dc(), dg(), _e(), it(), Ja(), jc(), jh() (+36 more)
+Nodes (43): ag(), ah(), dc(), dg(), _e(), Ja(), jm(), jp() (+35 more)
 
-### Community 379 - "Bt"
+### Community 379 - "om"
+Cohesion: 0.11
+Nodes (43): ai(), ap(), b0(), be(), bm(), bn(), cp(), dp() (+35 more)
+
+### Community 380 - "fm"
 Cohesion: 0.12
-Nodes (30): be(), Bt(), dm(), ei(), G0(), Ht(), ir(), Jr() (+22 more)
-
-### Community 380 - "um"
-Cohesion: 0.27
-Nodes (12): br(), cl(), Cu(), Hu(), ku(), qh(), um(), Vn() (+4 more)
+Nodes (40): br(), ch(), cl(), Cu(), Do(), fm(), ge(), gh() (+32 more)
 
 ### Community 381 - "K"
 Cohesion: 0.09
 Nodes (38): bf(), cu(), dy(), Es(), f(), fu(), fy(), gb() (+30 more)
 
 ### Community 382 - "cm"
-Cohesion: 0.09
-Nodes (55): Ac(), am(), As(), bo(), Bs(), ca(), cc(), ch() (+47 more)
+Cohesion: 0.11
+Nodes (36): Ac(), am(), As(), bo(), Bs(), cc(), cm(), co() (+28 more)
 
 ### Community 383 - "Ky"
 Cohesion: 0.10
 Nodes (35): Ye(), ab(), Bv(), ce(), Ci(), db(), Df(), Di() (+27 more)
 
-### Community 384 - "o"
-Cohesion: 0.08
-Nodes (38): ad(), bc(), bh(), cd(), cr(), fg(), ge(), Gs() (+30 more)
+### Community 384 - "it"
+Cohesion: 0.12
+Nodes (26): bc(), bh(), Eh(), Ho(), it(), jc(), jh(), kl() (+18 more)
 
 ### Community 385 - "o"
-Cohesion: 0.23
-Nodes (20): Ao(), Eg(), fo(), gn(), hm(), Jl(), ke(), lm() (+12 more)
+Cohesion: 0.20
+Nodes (24): Ao(), ca(), Eg(), f0(), fo(), gn(), hm(), Jl() (+16 more)
 
 ### Community 386 - "dr"
-Cohesion: 0.17
-Nodes (26): ci(), Dd(), dr(), em(), eo(), fr(), Gl(), gp() (+18 more)
+Cohesion: 0.24
+Nodes (20): ci(), dr(), em(), fr(), Gl(), gp(), hc(), Hd() (+12 more)
 
 ### Community 387 - "l6"
 Cohesion: 0.14
@@ -1888,31 +1907,59 @@ Nodes (3): Cf(), Fp(), Jp()
 Cohesion: 0.40
 Nodes (5): de(), de(), de(), ce(), le()
 
-### Community 393 - "grabar_ficha_estadistica"
-Cohesion: 0.33
-Nodes (6): grabar_ficha_estadistica(), guardarFichaPostulante(), validarCampo(), validarCamposFichaEstadistica(), validarCamposFichaPostulante(), validarMail()
+### Community 393 - "constructor"
+Cohesion: 0.09
+Nodes (26): _addEndedListener(), clear(), connect(), connectPositionWorklet(), constructor(), getId(), getOutputNode(), getPitchScale() (+18 more)
 
-### Community 395 - "lv"
-Cohesion: 1.00
-Nodes (3): lv(), e(), l()
+### Community 395 - "abort"
+Cohesion: 0.10
+Nodes (19): abort(), absolutePath(), checkIncomingModuleAPI(), createFolder(), createLazyFile(), stream_ops, writeChunks(), createLink() (+11 more)
+
+### Community 397 - "createWasm"
+Cohesion: 0.20
+Nodes (11): createWasm(), receiveInstance(), receiveInstantiationResult(), findWasmBinary(), getBinarySync(), getWasmBinary(), getWasmImports(), instantiateArrayBuffer() (+3 more)
+
+### Community 398 - "Preloader"
+Cohesion: 0.24
+Nodes (6): Preloader(), getTrackedResponse(), onloadprogress(), loadFetch(), retry(), requestAnimationFrame()
+
+### Community 399 - "InternalConfig"
+Cohesion: 0.22
+Nodes (6): Engine(), init(), InternalConfig(), Config(), SafeEngine(), update()
+
+### Community 400 - "llamarAHAH"
+Cohesion: 0.40
+Nodes (5): llamarAHAH(), mostrarPlanCurricular(), proResponse(), requestPost2(), respuestaAHAH()
+
+### Community 404 - "getInputNode"
+Cohesion: 0.67
+Nodes (3): addSampleNode(), getInputNode(), _syncSampleNodes()
+
+### Community 405 - "solo"
+Cohesion: 0.67
+Nodes (3): _disableSolo(), _enableSolo(), solo()
+
+### Community 406 - "startPersist"
+Cohesion: 0.67
+Nodes (3): mount(), onPersistComplete(), startPersist()
 
 ## Knowledge Gaps
-- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `j2()` connect `J` to `index-Bkby_RM7.js`, `prueva.js`, `a`, `jm`, `UserActivityLog`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Why does `j2()` connect `J` to `index-Bkby_RM7.js`, `prueva.js`, `a`, `jm`, `RequestAjax2`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Are the 39 inferred relationships involving `Wp()` (e.g. with `ah()` and `ap()`) actually correct?**
   _`Wp()` has 39 INFERRED edges - model-reasoned connections that need verification._
 - **Should `index-Bkby_RM7.js` be split into smaller, more focused modules?**
   _Cohesion score 0.018624526324276386 - nodes in this community are weakly interconnected._
-- **Why does `Wp()` connect `Wp` to `o`, `o`, `dr`, `index-D0ZbCpDb.js`, `Jp`, `qr`, `lv`, `Bt`, `we`, `Bt`, `um`, `cm`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `Wp()` connect `Wp` to `it`, `o`, `dr`, `index-D0ZbCpDb.js`, `Jp`, `Bt`, `we`, `om`, `fm`, `cm`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `prueva.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.02072829131652661 - nodes in this community are weakly interconnected._
-- **Why does `Agregando()` connect `UserActivityLog` to `J`, `prueva.js`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _Cohesion score 0.02045793252946755 - nodes in this community are weakly interconnected._
+- **Why does `Agregando()` connect `RequestAjax2` to `J`, `prueva.js`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `a` be split into smaller, more focused modules?**
   _Cohesion score 0.08464912280701754 - nodes in this community are weakly interconnected._

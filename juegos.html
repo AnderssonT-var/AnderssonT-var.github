@@ -51,7 +51,7 @@
 <div class="hw">
   <section class="hero pg"><div class="hc">
       <div class="sc"><p class="eye" style="--n:0">Juegos de Tovel</p><h1 style="--n:1">Juega aquí mismo</h1><p class="t" style="--n:2">Juegos hechos por Tovel que se abren en el navegador, sin instalar nada, en celular o computadora.</p><div class="hcta" style="--n:3"><a class="btn w" href="juegos/sobrecarga/">Jugar Sobrecarga</a><a class="btn o" href="#componentes">Qué se aprende</a></div></div>
-      <div class="pan"><div class="pb"><i class="led"></i><span class="pu">Sobrecarga</span></div><div class="pv"><img class="sl on" src="img/juegos/sobrecarga.webp" width="1100" height="688" alt="Sobrecarga: el robot rodeado de fallas sobre la placa"></div></div>
+      <div class="pan"><div class="pb"><i class="led"></i><span class="pu">Sobrecarga</span></div><div class="pv"><img class="sl on" src="img/juegos/sobrecarga.webp" width="1100" height="680" alt="Sobrecarga: el robot con sus armas dentro de un componente"></div></div>
   </div></section>
   <section class="intro"><div class="wrap">
     <h2 class="rv">Primero el juego, <em>después la lección</em></h2>
@@ -62,25 +62,31 @@
 <section class="stack" id="catalogo" aria-label="Juegos"><div class="in">
   <article class="sk alto" style="--i:0">
     <div class="skh"><i class="key">So</i><span>Sobrecarga</span><small><span class="live">Disponible · hecho en Godot</span></small><a class="ar" href="juegos/sobrecarga/" aria-label="Sobrecarga: jugar"></a></div>
-    <div class="dm im"><img src="img/juegos/sobrecarga.webp" width="1100" height="688" loading="lazy" alt="Partida de Sobrecarga"></div>
-    <div class="skt"><h3>Sobrecarga</h3><p>Eres un robot de mantenimiento dentro de una placa. Resiste diez oleadas de fallas, recoge fichas y, al terminar cada oleada, elige un componente que te mejora.</p><ul><li>Se mueve arrastrando el dedo o con las flechas; dispara solo</li><li>Diez componentes reales, cada uno con lo que hace en un circuito de verdad</li><li>Guarda tu mejor marca en el equipo; sin cuenta y sin anuncios</li></ul><div class="acts"><a class="btn w sm" href="juegos/sobrecarga/">Jugar</a><a class="btn o sm" href="#componentes">Ver los componentes</a></div></div>
+    <div class="dm im"><img src="img/juegos/sobrecarga.webp" width="1100" height="680" loading="lazy" alt="Partida de Sobrecarga"></div>
+    <div class="skt"><h3>Sobrecarga</h3><p>Las fallas tomaron la placa. Desde la base entras a cada componente, resistes sus oleadas y vences al jefe que lo tiene tomado. Cada componente liberado te da un arma nueva y vuelve más fuertes a las fallas que quedan.</p><ul><li>Cinco componentes con su jefe; el Microcontrolador se abre al liberar los otros cuatro</li><li>Cinco armas que disparan solas, suben de nivel y evolucionan</li><li>Guarda tu avance en el equipo; sin cuenta y sin anuncios</li></ul><div class="acts"><a class="btn w sm" href="juegos/sobrecarga/">Jugar</a><a class="btn o sm" href="#componentes">Ver los componentes</a></div></div>
   </article>
 </div></section>
 
 <section class="jg" id="componentes"><div class="wrap">
   <h2 class="rv">Lo que aprendes mientras juegas</h2>
-  <p class="t rv">Las mejoras de Sobrecarga son componentes que existen. Esto hace cada uno en el juego y en un circuito real.</p>
+  <p class="t rv">Cada nivel es un componente que existe. Esto hace en un circuito real y esto ganas al liberarlo.</p>
   <ul class="cmp rv">
-    <li><b>Resistencia</b><span>Más vida máxima.</span><i>Limita la corriente para que nada se queme.</i></li>
-    <li><b>Condensador</b><span>Disparas más rápido.</span><i>Guarda carga y la suelta de golpe.</i></li>
+    <li><b>Resistencia</b><span>Limita la corriente para que nada se queme.</span><i>Arma: Calor, que quema a las fallas cercanas. Evoluciona a Fundición.</i></li>
+    <li><b>Condensador</b><span>Guarda carga y la suelta de golpe.</span><i>Arma: Arco, un rayo que salta de falla en falla. Evoluciona a Tormenta.</i></li>
+    <li><b>Diodo</b><span>Deja pasar la corriente en un solo sentido.</span><i>Arma: Láser, un haz que atraviesa todo en línea. Evoluciona a Haz doble.</i></li>
+    <li><b>Transistor</b><span>Con una señal pequeña controla una corriente grande.</span><i>Arma: Dron, dos drones que giran a tu alrededor. Evoluciona a Enjambre.</i></li>
+    <li><b>Microcontrolador</b><span>El cerebro de la placa: lee, decide y manda.</span><i>El último nivel. Se abre al liberar los otros cuatro.</i></li>
+  </ul>
+  <h2 class="rv" style="margin-top:clamp(36px,5vw,64px)">Mejoras entre oleadas</h2>
+  <p class="t rv">Al terminar cada oleada eliges una: subir un arma de nivel o sumar un componente.</p>
+  <ul class="cmp rv">
+    <li><b>Cristal</b><span>Todas las armas más rápidas.</span><i>Un cristal de cuarzo marca el ritmo del circuito.</i></li>
+    <li><b>Amplificador</b><span>Más daño en todas las armas.</span><i>Hace más grande una señal sin cambiar su forma.</i></li>
     <li><b>Bobina</b><span>Te mueves más rápido.</span><i>Se opone a los cambios bruscos de corriente.</i></li>
-    <li><b>Diodo</b><span>Los disparos atraviesan una falla más.</span><i>Deja pasar la corriente en un solo sentido.</i></li>
-    <li><b>Transistor</b><span>Más daño.</span><i>Con una señal pequeña controla una corriente grande.</i></li>
     <li><b>LED</b><span>Más alcance.</span><i>Convierte la corriente en luz.</i></li>
     <li><b>Fusible</b><span>Absorbe un golpe en cada oleada.</span><i>Se funde a propósito para proteger el circuito.</i></li>
     <li><b>Imán</b><span>Recoges fichas desde más lejos.</span><i>Un cable con corriente crea un campo magnético.</i></li>
     <li><b>Batería</b><span>Cura y recupera vida poco a poco.</span><i>Convierte energía química en eléctrica.</i></li>
-    <li><b>Relé</b><span>Un disparo más a la vez.</span><i>Un interruptor que se acciona con electricidad.</i></li>
   </ul>
   <div class="sig rv"><h3>Lo que sigue</h3><p>Están en preparación un juego de plataformas y uno de hackeo con acertijos. Si quieres armar estos circuitos de verdad, pasa al <a href="laboratorio/">Laboratorio de circuitos</a>.</p></div>
 </div></section>

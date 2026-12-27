@@ -9312,39 +9312,39 @@
     "semantic_hash": ""
   },
   "juegos/sobrecarga/index.audio.position.worklet.js": {
-    "mtime": 1798404236.4657483,
-    "seen": 1798404321.691368,
+    "mtime": 1798407041.1808383,
+    "seen": 1798407043.072954,
     "ast_hash": "8a7370a54ea5758d957875cbeb24416c",
     "semantic_hash": ""
   },
   "juegos/sobrecarga/index.audio.worklet.js": {
-    "mtime": 1798404236.4657345,
-    "seen": 1798404321.6913717,
+    "mtime": 1798407041.1805692,
+    "seen": 1798407043.0729558,
     "ast_hash": "c55ea38b7dbd5eb296a8353e7e360ae9",
     "semantic_hash": ""
   },
   "juegos/sobrecarga/index.js": {
-    "mtime": 1798404236.4567068,
-    "seen": 1798404321.6913729,
+    "mtime": 1798407041.1570385,
+    "seen": 1798407043.0729575,
     "ast_hash": "108d217fe8f41cace0f64d1d0ba537e5",
     "semantic_hash": ""
   },
   "juegos.html": {
-    "mtime": 1798404269.4011304,
-    "seen": 1798404321.691967,
-    "ast_hash": "00c50ccd5f7136015b7f07576bda0064",
+    "mtime": 1798407041.2989397,
+    "seen": 1798407043.0735133,
+    "ast_hash": "ce24b6908a3c71d823276827b0dee303",
     "semantic_hash": ""
   },
   "juegos/sobrecarga-fuente/shell.html": {
-    "mtime": 1798404236.4671812,
-    "seen": 1798404321.6919682,
+    "mtime": 1798407041.1836712,
+    "seen": 1798407043.0735142,
     "ast_hash": "72db92c1cbbe2cabe24862987e3d73ed",
     "semantic_hash": ""
   },
   "juegos/sobrecarga/index.html": {
-    "mtime": 1798404236.4566891,
-    "seen": 1798404321.691969,
-    "ast_hash": "94a0774608123bcfbd16710df682781a",
+    "mtime": 1798407041.156909,
+    "seen": 1798407043.0735154,
+    "ast_hash": "cd3ae52b6c2ff300371a26a7e695e3b7",
     "semantic_hash": ""
   },
   "img/apps/sobrecarga.webp": {
@@ -9354,9 +9354,15 @@
     "semantic_hash": ""
   },
   "img/juegos/sobrecarga.webp": {
-    "mtime": 1798404236.7001374,
-    "seen": 1798404321.6926048,
-    "ast_hash": "16e3b5d7436d5a5ca7222ecab901bbab",
+    "mtime": 1798407041.2739801,
+    "seen": 1798407043.0741422,
+    "ast_hash": "6294c386fa1168ddc9a80e7f714a8f56",
+    "semantic_hash": ""
+  },
+  "img/juegos/sobrecarga-base.webp": {
+    "mtime": 1798407041.2939801,
+    "seen": 1798407043.0741408,
+    "ast_hash": "3f3a52c65bf2326e31f66fa9e5757fee",
     "semantic_hash": ""
   }
 }

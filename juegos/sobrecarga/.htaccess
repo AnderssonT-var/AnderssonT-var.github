@@ -1,0 +1,2 @@
+# El juego carga más rápido si el servidor dice que este archivo es WebAssembly.
+AddType application/wasm .wasm

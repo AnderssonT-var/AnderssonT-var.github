@@ -21,16 +21,59 @@ const C_OK := Color("3FBF7F")
 
 ## Componentes de la placa: cada uno es un nivel y da un arma al liberarlo.
 const COMPS := [
-	{"id": "res", "n": "Resistencia", "pos": Vector2(290, 290), "bg": Color("3A2A16"), "arma": "calor",
+	{"id": "res", "n": "Resistencia", "pos": Vector2(270, 270), "sz": Vector2(88, 30), "h": 14.0, "ref": "R1", "bg": Color("3A2A16"), "arma": "calor",
 		"f": "Limita la corriente para que nada se queme.", "jefe": "Óxido"},
-	{"id": "cap", "n": "Condensador", "pos": Vector2(610, 290), "bg": Color("14233F"), "arma": "arco",
+	{"id": "cap", "n": "Condensador", "pos": Vector2(630, 270), "sz": Vector2(68, 68), "h": 26.0, "ref": "C1", "bg": Color("14233F"), "arma": "arco",
 		"f": "Guarda carga y la suelta de golpe.", "jefe": "Descarga"},
-	{"id": "dio", "n": "Diodo", "pos": Vector2(290, 610), "bg": Color("3B1422"), "arma": "laser",
+	{"id": "dio", "n": "Diodo", "pos": Vector2(270, 600), "sz": Vector2(80, 28), "h": 12.0, "ref": "D1", "bg": Color("3B1422"), "arma": "laser",
 		"f": "Deja pasar la corriente en un solo sentido.", "jefe": "Inversa"},
-	{"id": "tra", "n": "Transistor", "pos": Vector2(610, 610), "bg": Color("2C2466"), "arma": "dron",
+	{"id": "tra", "n": "Transistor", "pos": Vector2(630, 600), "sz": Vector2(56, 64), "h": 13.0, "ref": "Q1", "bg": Color("2C2466"), "arma": "dron",
 		"f": "Con una señal pequeña controla una corriente grande.", "jefe": "Saturación"},
-	{"id": "mcu", "n": "Microcontrolador", "pos": Vector2(450, 450), "bg": Color("16161C"), "arma": "",
+	{"id": "mcu", "n": "Microcontrolador", "pos": Vector2(450, 430), "sz": Vector2(112, 112), "h": 8.0, "ref": "U1", "bg": Color("16161C"), "arma": "",
 		"f": "El cerebro de la placa: lee, decide y manda.", "jefe": "Sobrecarga"},
+]
+
+## Pistas de la base: de cada pieza al microcontrolador. «c» dice qué componente les da corriente.
+const TRACES := [
+	{"c": "res", "p": [Vector2(336, 270), Vector2(390, 270), Vector2(420, 300), Vector2(420, 374)]},
+	{"c": "cap", "p": [Vector2(642, 300), Vector2(642, 340), Vector2(590, 392), Vector2(506, 392)]},
+	{"c": "dio", "p": [Vector2(330, 600), Vector2(384, 600), Vector2(420, 564), Vector2(420, 486)]},
+	{"c": "tra", "p": [Vector2(630, 560), Vector2(630, 520), Vector2(586, 476), Vector2(506, 476)]},
+	{"c": "", "p": [Vector2(450, 672), Vector2(450, 486)]},
+	{"c": "", "p": [Vector2(164, 410), Vector2(230, 410), Vector2(250, 430), Vector2(394, 430)]},
+	{"c": "", "p": [Vector2(730, 430), Vector2(506, 430)]},
+	{"c": "", "p": [Vector2(480, 486), Vector2(480, 560), Vector2(540, 620), Vector2(540, 872)]},
+	{"c": "", "p": [Vector2(450, 250), Vector2(450, 374)]},
+	{"c": "", "p": [Vector2(760, 598), Vector2(760, 520), Vector2(700, 460), Vector2(506, 460)]},
+]
+
+## Piezas pequeñas de adorno, soldadas a la placa.
+const DECOR := [
+	{"p": Vector2(360, 200), "r": "R3", "col": "101014"}, {"p": Vector2(540, 200), "r": "C4", "col": "B08A5A"},
+	{"p": Vector2(200, 350), "r": "R5", "col": "101014"}, {"p": Vector2(700, 350), "r": "C6", "col": "B08A5A"},
+	{"p": Vector2(340, 520), "r": "R8", "col": "101014"}, {"p": Vector2(560, 540), "r": "C2", "col": "B08A5A"},
+	{"p": Vector2(200, 700), "r": "R9", "col": "101014"}, {"p": Vector2(700, 720), "r": "R11", "col": "101014"},
+	{"p": Vector2(320, 780), "r": "C8", "col": "B08A5A"}, {"p": Vector2(600, 780), "r": "R12", "col": "101014"},
+]
+
+## Averías de la base: unas se sueldan y otras piden traer un repuesto.
+const SITES := [
+	{"t": "soldar", "pos": Vector2(140, 500), "n": "Flex agrietado", "f": "Un cable flex se agrieta de tanto doblarse; se repara puenteando la pista con estaño."},
+	{"t": "soldar", "pos": Vector2(738, 423), "n": "Soldadura fría", "f": "Una soldadura fría se ve opaca y hace mal contacto; se arregla recalentándola."},
+	{"t": "cambiar", "pos": Vector2(450, 250), "n": "Resistencia SMD quemada", "f": "Una resistencia SMD quemada no se repara: se desuelda y se pone otra del mismo valor."},
+	{"t": "cambiar", "pos": Vector2(760, 610), "n": "Condensador hinchado", "f": "Un condensador hinchado perdió su capacidad; se cambia respetando la polaridad."},
+]
+const SHOP := Rect2(402, 672, 96, 36)
+const TRAY := Rect2(374, 792, 152, 28)
+
+## Mejoras permanentes del taller: tres niveles cada una.
+const PERMS := [
+	{"id": "bli", "n": "Blindaje", "d": "+15 vida"},
+	{"id": "mot", "n": "Motores", "d": "+5 % velocidad"},
+	{"id": "nuc", "n": "Núcleo", "d": "+8 % daño"},
+	{"id": "rlj", "n": "Reloj", "d": "+6 % cadencia"},
+	{"id": "rec", "n": "Recolector", "d": "+25 % recogida"},
+	{"id": "aut", "n": "Autorreparación", "d": "recupera vida"},
 ]
 
 ## Armas: nombre, nombre al evolucionar (nivel 3) y qué hacen.
@@ -103,6 +146,21 @@ var sparks: Array = []
 var warns: Array = []
 var fx: Array = []
 
+var p_z := 0.0
+var tasks: Array = []
+var carrying := false
+var hint_s := -1
+var perm: Dictionary = {}
+var sound_on := true
+var sfx: Dictionary = {}
+var sfx_t: Dictionary = {}
+var sfx_i := 0
+var players: Array = []
+var music: AudioStreamPlayer
+var lbl_toast: Label
+var toast_box: PanelContainer
+var toast_t := 0.0
+
 var joy_id := -1
 var joy_o := Vector2.ZERO
 var joy_v := Vector2.ZERO
@@ -121,7 +179,9 @@ var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	rng.randomize()
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	font = ThemeDB.fallback_font
+	_make_sounds()
 	cam = Camera2D.new()
 	add_child(cam)
 	get_viewport().size_changed.connect(_fit)
@@ -141,6 +201,9 @@ func _ready() -> void:
 func _fit() -> void:
 	var s := get_viewport_rect().size
 	var z := clampf(minf(s.x, s.y) / 512.0, 0.78, 1.15)
+	if world == HUB_RECT:
+		# en la base se ve la placa casi entera a lo ancho
+		z = clampf(minf(z, s.x / 660.0), 0.58, 1.15)
 	cam.zoom = Vector2(z, z)
 
 
@@ -150,6 +213,7 @@ func _set_world(r: Rect2) -> void:
 	cam.limit_top = int(r.position.y) - 60
 	cam.limit_right = int(r.end.x) + 60
 	cam.limit_bottom = int(r.end.y) + 60
+	_fit()
 
 
 func _threat() -> int:
@@ -224,6 +288,24 @@ func _build_ui() -> void:
 	btn_pause.pressed.connect(_toggle_pause)
 	hud.add_child(btn_pause)
 
+	toast_box = PanelContainer.new()
+	toast_box.add_theme_stylebox_override("panel", _flat(Color(0.063, 0.063, 0.078, 0.9), 16, 12))
+	toast_box.anchor_left = 0.5
+	toast_box.anchor_right = 0.5
+	toast_box.anchor_top = 1.0
+	toast_box.anchor_bottom = 1.0
+	toast_box.offset_left = -176.0
+	toast_box.offset_right = 176.0
+	toast_box.offset_bottom = -58.0
+	toast_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast_box.visible = false
+	lbl_toast = _label("", 14)
+	lbl_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_toast.custom_minimum_size = Vector2(328, 0)
+	toast_box.add_child(lbl_toast)
+	hud.add_child(toast_box)
+
 	center = CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(center)
@@ -294,20 +376,25 @@ func _menu() -> void:
 	state = MENU
 	get_tree().paused = false
 	_set_world(HUB_RECT)
-	p_pos = Vector2(450, 780)
+	p_pos = Vector2(450, 748)
 	cam.position = Vector2(450, 450)
 	_set_hud(false, false)
 	var n := _threat()
-	var body := "Las fallas tomaron los componentes de la placa. Entra a cada uno, libéralo y gana un arma nueva.\n\nCada componente que liberas hace más fuertes a las fallas que quedan.\n\nMuévete arrastrando el dedo o con las flechas. Las armas disparan solas."
+	var body := "Las fallas tomaron los componentes de la placa. Súbete a cada uno, libéralo y gana un arma nueva.\n\nEn la base también hay averías que reparar y un taller para gastar tus fichas.\n\nMuévete arrastrando el dedo o con las flechas. Las armas disparan solas."
 	var buttons: Array = [_button("Entrar a la placa" if n == 0 else "Seguir: %d de %d liberados" % [n, COMPS.size()], true, _hub)]
-	if n > 0:
+	if n > 0 or total_chips > 0:
 		buttons.append(_button("Empezar de cero", false, _reset))
+	buttons.append(_sound_button())
+	toast_box.visible = false
 	_panel("Sobrecarga", body, buttons)
 	box.add_child(_text("Un juego de Tovel · Desarrollado por A.T.", 13, Color(1, 1, 1, 0.5)))
 
 
 func _reset() -> void:
 	freed.clear()
+	perm.clear()
+	tasks.clear()
+	carrying = false
 	total_chips = 0
 	comp = {}
 	_save()
@@ -328,6 +415,7 @@ func _toggle_pause() -> void:
 		_panel("Pausa", "%s · oleada %d de %d" % [comp["n"], wave, WAVES], [
 			_button("Seguir", true, _toggle_pause),
 			_button("Volver a la base", false, _hub),
+			_sound_button(),
 		])
 
 
@@ -338,10 +426,13 @@ func _hub() -> void:
 	state = HUB
 	_set_world(HUB_RECT)
 	if comp.is_empty():
-		p_pos = Vector2(450, 780)
+		p_pos = Vector2(450, 748)
 	else:
-		p_pos = comp["pos"] + Vector2(0, 92)
-		hub_gate = comp["id"]
+		p_pos = comp["pos"] + Vector2(0, float(comp["sz"].y) / 2.0 + 74.0)
+	p_z = 0.0
+	hint_s = -1
+	_spawn_tasks()
+	_music_sync()
 	enemies.clear()
 	bullets.clear()
 	ebul.clear()
@@ -392,6 +483,7 @@ func _leave_info(id: String) -> void:
 	hub_gate = id
 	state = HUB
 	center.visible = false
+	_save()
 
 
 # ───────────────────────── un componente ─────────────────────────
@@ -407,8 +499,15 @@ func _enter(c: Dictionary) -> void:
 	p_magnet = 85.0
 	p_regen = 0.0
 	p_fuses = 0
-	g_dmg = 1.0
-	g_rate = 1.0
+	g_dmg = 1.0 + 0.08 * int(perm.get("nuc", 0))
+	g_rate = 1.0 + 0.06 * int(perm.get("rlj", 0))
+	p_max += 15.0 * int(perm.get("bli", 0))
+	p_hp = p_max
+	p_speed *= 1.0 + 0.05 * int(perm.get("mot", 0))
+	p_magnet *= 1.0 + 0.25 * int(perm.get("rec", 0))
+	p_regen = 0.5 * int(perm.get("aut", 0))
+	toast_box.visible = false
+	_sfx("entra")
 	chips = 0
 	kills = 0
 	wave = 0
@@ -441,6 +540,7 @@ func _next_wave() -> void:
 	_set_hud(true, true)
 	if wave == WAVES:
 		warns.append({"pos": _spawn_point(), "t": 1.3, "k": 5})
+		_sfx("jefe")
 
 
 func _end_wave() -> void:
@@ -485,6 +585,7 @@ func _end_wave() -> void:
 
 
 func _pick(id: String) -> void:
+	_sfx("mejora")
 	if id.begins_with("w:"):
 		var w := id.substr(2)
 		wl[w] = int(wl[w]) + 1
@@ -515,6 +616,7 @@ func _finish(won: bool) -> void:
 	state = END
 	_set_hud(false, false)
 	total_chips += chips
+	_sfx("gana" if won else "pierde")
 	var id: String = comp["id"]
 	var title := ""
 	var body := ""
@@ -557,12 +659,230 @@ func _load() -> void:
 	for id in data.get("freed", []):
 		freed[String(id)] = true
 	total_chips = int(data.get("chips", 0))
+	sound_on = bool(data.get("sound", true))
+	var pm = data.get("perm", {})
+	if typeof(pm) == TYPE_DICTIONARY:
+		for k in pm.keys():
+			perm[String(k)] = int(pm[k])
 
 
 func _save() -> void:
 	var f := FileAccess.open(SAVE, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"freed": freed.keys(), "chips": total_chips}))
+		f.store_string(JSON.stringify({"freed": freed.keys(), "chips": total_chips, "perm": perm, "sound": sound_on}))
+
+
+# ───────────────────────── sonido ─────────────────────────
+
+## Cada sonido se calcula al abrir el juego: no hay archivos de audio.
+func _snd(dur: float, f0: float, f1: float, kind: int, vol: float) -> AudioStreamWAV:
+	var rate := 22050
+	var n := int(dur * rate)
+	var data := PackedByteArray()
+	data.resize(n * 2)
+	var ph := 0.0
+	for i in n:
+		var t := float(i) / n
+		ph += lerpf(f0, f1, t) / rate
+		var s := 0.0
+		match kind:
+			0:
+				s = sin(ph * TAU)
+			1:
+				s = 0.6 if fmod(ph, 1.0) < 0.5 else -0.6
+			2:
+				s = rng.randf_range(-1.0, 1.0)
+			_:
+				s = absf(fmod(ph, 1.0) * 4.0 - 2.0) - 1.0
+		var env := minf(1.0, t * 40.0) * pow(1.0 - t, 1.6)
+		data.encode_s16(i * 2, int(clampf(s * env * vol, -1.0, 1.0) * 30000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = rate
+	w.data = data
+	return w
+
+
+func _make_music() -> AudioStreamWAV:
+	var rate := 11025
+	var step := 0.25
+	var notes: Array = [110.0, 164.8, 220.0, 261.6, 329.6, 261.6, 220.0, 164.8, 98.0, 146.8, 196.0, 246.9, 293.7, 246.9, 196.0, 146.8]
+	var per := int(step * rate)
+	var n := per * notes.size() * 2
+	var data := PackedByteArray()
+	data.resize(n * 2)
+	var pa := 0.0
+	var pb := 0.0
+	for i in n:
+		var k := int(i / per) % notes.size()
+		var t := float(i % per) / per
+		var f: float = notes[k]
+		var bass: float = notes[int(k / 8) * 8] * 0.5
+		pa += f * 2.0 / rate
+		pb += bass / rate
+		var arp := (absf(fmod(pa, 1.0) * 4.0 - 2.0) - 1.0) * pow(1.0 - t, 2.2) * minf(1.0, t * 30.0)
+		var s := arp * 0.2 + sin(pb * TAU) * 0.24
+		data.encode_s16(i * 2, int(clampf(s, -1.0, 1.0) * 30000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = rate
+	w.data = data
+	w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	w.loop_end = n
+	return w
+
+
+func _make_sounds() -> void:
+	sfx = {
+		"tiro": _snd(0.08, 900.0, 420.0, 1, 0.16),
+		"arco": _snd(0.16, 1500.0, 300.0, 3, 0.26),
+		"laser": _snd(0.22, 260.0, 1300.0, 1, 0.2),
+		"baja": _snd(0.1, 320.0, 90.0, 3, 0.3),
+		"ficha": _snd(0.07, 1100.0, 1700.0, 0, 0.22),
+		"golpe": _snd(0.22, 200.0, 60.0, 2, 0.5),
+		"escudo": _snd(0.2, 700.0, 1400.0, 3, 0.3),
+		"mejora": _snd(0.32, 440.0, 1320.0, 0, 0.32),
+		"gana": _snd(0.7, 392.0, 1568.0, 3, 0.36),
+		"pierde": _snd(0.7, 330.0, 70.0, 3, 0.4),
+		"jefe": _snd(0.6, 90.0, 55.0, 1, 0.45),
+		"suelda": _snd(0.06, 2400.0, 1800.0, 2, 0.14),
+		"listo": _snd(0.34, 660.0, 1320.0, 0, 0.34),
+		"compra": _snd(0.24, 520.0, 1040.0, 3, 0.32),
+		"no": _snd(0.16, 180.0, 140.0, 1, 0.24),
+		"entra": _snd(0.3, 180.0, 720.0, 3, 0.3),
+		"toma": _snd(0.1, 500.0, 900.0, 0, 0.26),
+	}
+	for i in 8:
+		var pl := AudioStreamPlayer.new()
+		add_child(pl)
+		players.append(pl)
+	music = AudioStreamPlayer.new()
+	music.stream = _make_music()
+	music.volume_db = -9.0
+	add_child(music)
+
+
+func _sfx(key: String, gap := 0.05) -> void:
+	if not sound_on:
+		return
+	if clock - float(sfx_t.get(key, -1.0)) < gap:
+		return
+	sfx_t[key] = clock
+	var pl: AudioStreamPlayer = players[sfx_i]
+	sfx_i = (sfx_i + 1) % players.size()
+	pl.stream = sfx[key]
+	pl.play()
+
+
+func _music_sync() -> void:
+	if sound_on and not music.playing:
+		music.play()
+	elif not sound_on and music.playing:
+		music.stop()
+
+
+func _sound_button() -> Button:
+	return _button("Sonido: activado" if sound_on else "Sonido: apagado", false, _toggle_sound)
+
+
+func _toggle_sound() -> void:
+	sound_on = not sound_on
+	_save()
+	_music_sync()
+	if state == MENU:
+		_menu()
+	else:
+		get_tree().paused = false
+		_toggle_pause()
+
+
+# ───────────────────────── averías y taller ─────────────────────────
+
+func _toast(text: String) -> void:
+	lbl_toast.text = text
+	toast_t = 6.0
+	toast_box.visible = true
+
+
+func _spawn_tasks() -> void:
+	var free: Array = []
+	for i in SITES.size():
+		if _task_at(i).is_empty():
+			free.append(i)
+	free.shuffle()
+	while tasks.size() < 2 and not free.is_empty():
+		tasks.append({"s": free.pop_back(), "p": 0.0})
+
+
+func _repairs(dt: float, moving: bool) -> void:
+	var needs_part := false
+	for i in range(tasks.size() - 1, -1, -1):
+		var t: Dictionary = tasks[i]
+		var s: Dictionary = SITES[int(t["s"])]
+		var near := p_pos.distance_to(s["pos"]) < 40.0
+		var kind := String(s["t"])
+		if kind == "cambiar" and not carrying:
+			needs_part = true
+		var working := near and not moving and (kind == "soldar" or carrying)
+		if near and not working and float(t["p"]) <= 0.0 and hint_s != int(t["s"]):
+			hint_s = int(t["s"])
+			_toast("%s. %s" % [s["n"], "Quédate quieto para soldar." if kind == "soldar" else ("Quédate quieto para cambiarla." if carrying else "Trae un repuesto de la cinta de abajo.")])
+		if working:
+			t["p"] = float(t["p"]) + dt / (2.2 if kind == "soldar" else 1.4)
+			_sfx("suelda", 0.09)
+			if float(t["p"]) >= 1.0:
+				tasks.remove_at(i)
+				if kind == "cambiar":
+					carrying = false
+				total_chips += 12
+				_save()
+				_sfx("listo")
+				_burst(s["pos"], C_OK, 12)
+				_toast("Reparado: +12 fichas. %s" % s["f"])
+		else:
+			t["p"] = maxf(0.0, float(t["p"]) - dt * 0.8)
+	if needs_part and TRAY.grow(10.0).has_point(p_pos):
+		carrying = true
+		_sfx("toma")
+		_toast("Llevas un repuesto. Ponlo donde sale humo.")
+
+
+func _perm_cost(id: String) -> int:
+	var lvl := int(perm.get(id, 0))
+	return -1 if lvl >= 3 else int([50, 120, 260][lvl])
+
+
+func _shop() -> void:
+	state = INFO
+	joy_id = -1
+	joy_v = Vector2.ZERO
+	var buttons: Array = []
+	for u in PERMS:
+		var id: String = u["id"]
+		var cost := _perm_cost(id)
+		var lvl := int(perm.get(id, 0))
+		var txt := "%s %d/3 · %s · %s" % [u["n"], lvl, u["d"], ("completo" if cost < 0 else "%d fichas" % cost)]
+		var b := _button(txt, false, _buy.bind(id))
+		b.custom_minimum_size.y = 42
+		b.add_theme_font_size_override("font_size", 14)
+		b.disabled = cost < 0 or cost > total_chips
+		b.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.35))
+		b.add_theme_stylebox_override("disabled", _flat(Color(1, 1, 1, 0.04), 18, 12))
+		buttons.append(b)
+	buttons.append(_button("Salir del taller", true, _leave_info.bind("shop")))
+	_panel("Taller", "Mejoras que se quedan para siempre. Tienes %d fichas." % total_chips, buttons)
+
+
+func _buy(id: String) -> void:
+	var cost := _perm_cost(id)
+	if cost < 0 or cost > total_chips:
+		_sfx("no")
+		return
+	total_chips -= cost
+	perm[id] = int(perm.get(id, 0)) + 1
+	_save()
+	_sfx("compra")
+	_shop()
 
 
 # ───────────────────────── entrada ─────────────────────────
@@ -666,9 +986,11 @@ func _hurt(dmg: float) -> void:
 	shake = 0.25
 	if p_shield > 0:
 		p_shield -= 1
+		_sfx("escudo")
 		_burst(p_pos, C_AMBER, 14)
 		return
 	p_hp -= dmg * (1.0 + 0.06 * _threat())
+	_sfx("golpe")
 	_burst(p_pos, C_ORANGE, 8)
 	if p_hp <= 0.0:
 		p_hp = 0.0
@@ -706,6 +1028,7 @@ func _weapons(dt: float) -> void:
 				if t.is_empty():
 					continue
 				wt[w] = 1.0 / 2.2
+				_sfx("tiro")
 				var aim: Vector2 = (t["pos"] - p_pos).normalized()
 				p_face = aim
 				var n := 3 if lvl >= 3 else 1
@@ -717,6 +1040,7 @@ func _weapons(dt: float) -> void:
 				if t.is_empty():
 					continue
 				wt[w] = 1.5
+				_sfx("arco")
 				var jumps := 6 if lvl >= 3 else 3
 				var seen: Array = []
 				var pts: PackedVector2Array = [p_pos]
@@ -731,6 +1055,7 @@ func _weapons(dt: float) -> void:
 				if t.is_empty():
 					continue
 				wt[w] = 2.1
+				_sfx("laser")
 				var dir: Vector2 = (t["pos"] - p_pos).normalized()
 				var dirs: Array = [dir, -dir] if lvl >= 3 else [dir]
 				for dv in dirs:
@@ -817,19 +1142,47 @@ func _process(dt: float) -> void:
 	if get_tree().paused:
 		return
 	dt = minf(dt, 0.05)
+	if toast_t > 0.0:
+		toast_t -= dt
+		if toast_t <= 0.0:
+			toast_box.visible = false
 	if state == HUB:
+		var before := p_pos
 		_move(dt)
+		var moving := p_pos.distance_to(before) > 0.5
 		cam.position = p_pos
 		cam.offset = Vector2.ZERO
-		var near := ""
+		# subir y bajar de las piezas
+		var want := 0.0
+		var on_id := ""
 		for c in COMPS:
 			var cp: Vector2 = c["pos"]
-			if p_pos.distance_to(cp) < 58.0:
-				near = c["id"]
-				if hub_gate != near:
+			var sz: Vector2 = c["sz"]
+			if Rect2(cp - sz / 2.0, sz).grow(3.0).has_point(p_pos):
+				want = float(c["h"])
+				on_id = c["id"]
+				if hub_gate != on_id:
 					_info(c)
-		if near == "":
+		if SHOP.has_point(p_pos):
+			want = 10.0
+			on_id = "shop"
+			if hub_gate != on_id:
+				_shop()
+		elif TRAY.has_point(p_pos):
+			want = 3.0
+		if on_id == "":
 			hub_gate = ""
+		p_z = move_toward(p_z, want, dt * 90.0)
+		_repairs(dt, moving)
+		for i in range(sparks.size() - 1, -1, -1):
+			var s: Dictionary = sparks[i]
+			var sv: Vector2 = s["v"]
+			var sp: Vector2 = s["pos"]
+			s["t"] = float(s["t"]) - dt
+			s["pos"] = sp + sv * dt
+			s["v"] = sv * 0.9
+			if float(s["t"]) <= 0.0:
+				sparks.remove_at(i)
 		lbl_top.text = "La base · amenaza %d" % _threat()
 		lbl_chips.text = "%d de %d liberados · %d fichas" % [_threat(), COMPS.size(), total_chips]
 		hud.queue_redraw()
@@ -959,6 +1312,7 @@ func _process(dt: float) -> void:
 		var gap := dp.distance_to(p_pos)
 		if gap < 20.0:
 			chips += int(d["v"])
+			_sfx("ficha", 0.03)
 			drops.remove_at(i)
 		elif gap < p_magnet:
 			d["pos"] = dp.move_toward(p_pos, (260.0 + (p_magnet - gap) * 4.0) * dt)
@@ -1004,6 +1358,7 @@ func _kill(index: int) -> void:
 	var e: Dictionary = enemies[index]
 	var k: Dictionary = KINDS[int(e["k"])]
 	kills += 1
+	_sfx("baja", 0.04)
 	_burst(e["pos"], k["col"], 5 if int(e["k"]) != 5 else 30)
 	if drops.size() < 220:
 		drops.append({"pos": e["pos"], "v": int(k["val"])})
@@ -1021,6 +1376,10 @@ func _draw_board(bg: Color, outside: Color) -> void:
 	var trace := bg.lightened(0.12)
 	draw_rect(world.grow(400.0), outside)
 	draw_rect(world, bg)
+	if world == HUB_RECT:
+		# la base no lleva cuadrícula: sus pistas las dibuja _draw_hub
+		draw_rect(world, C_PAD, false, 4.0)
+		return
 	var x0 := maxf(world.position.x, floorf(view.position.x / 100.0) * 100.0)
 	var y0 := maxf(world.position.y, floorf(view.position.y / 100.0) * 100.0)
 	var x := x0
@@ -1047,6 +1406,11 @@ func _draw() -> void:
 	if world == HUB_RECT:
 		_draw_board(C_BOARD, C_EDGE)
 		_draw_hub()
+		for s in sparks:
+			var scol: Color = s["col"]
+			var spos: Vector2 = s["pos"]
+			scol.a = clampf(float(s["t"]) * 3.0, 0.0, 1.0)
+			draw_rect(Rect2(spos - Vector2(2, 2), Vector2(4, 4)), scol)
 		if state != MENU:
 			_draw_robot()
 		return
@@ -1107,57 +1471,243 @@ func _draw() -> void:
 	_draw_robot()
 
 
+## Una caja con volumen: sombra, cara lateral y cara de arriba (desplazada por su altura).
+func _box(c: Vector2, size: Vector2, h: float, top: Color, side: Color) -> Rect2:
+	draw_rect(Rect2(c - size / 2.0 + Vector2(5, 7), size), Color(0, 0, 0, 0.28))
+	draw_rect(Rect2(Vector2(c.x - size.x / 2.0, c.y + size.y / 2.0 - h), Vector2(size.x, h)), side)
+	var r := Rect2(c - size / 2.0 - Vector2(0, h), size)
+	draw_rect(r, top)
+	return r
+
+
+## Isla de cobre con su gota de estaño.
+func _pad(at: Vector2, r := 7.0, dull := false) -> void:
+	draw_circle(at, r + 2.5, C_PAD)
+	draw_circle(at, r - 0.5, Color("8C8F96") if dull else Color("C9CED6"))
+	if not dull:
+		draw_circle(at + Vector2(-1.5, -1.5), r * 0.32, Color.WHITE)
+
+
+## Componente de montaje superficial: dos extremos de estaño y el cuerpo en medio.
+func _smd(at: Vector2, body: Color, ref: String) -> void:
+	draw_rect(Rect2(at + Vector2(-9, -3), Vector2(22, 12)), Color(0, 0, 0, 0.25))
+	draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 12)), Color("C9CED6"))
+	draw_rect(Rect2(at + Vector2(-6, -6), Vector2(12, 12)), body)
+	if ref != "":
+		draw_string(font, at + Vector2(-11, -10), ref, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 1, 1, 0.55))
+
+
+func _along(pts: Array, t: float) -> Vector2:
+	var total := 0.0
+	for i in pts.size() - 1:
+		total += (pts[i + 1] - pts[i]).length()
+	var want := total * t
+	for i in pts.size() - 1:
+		var a: Vector2 = pts[i]
+		var b: Vector2 = pts[i + 1]
+		var l := (b - a).length()
+		if want <= l:
+			return a.lerp(b, want / maxf(l, 0.001))
+		want -= l
+	return pts[pts.size() - 1]
+
+
+func _silk(text: String, at: Vector2, size := 10, alpha := 0.6) -> void:
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(1, 1, 1, alpha))
+
+
+func _task_at(site: int) -> Dictionary:
+	for t in tasks:
+		if int(t["s"]) == site:
+			return t
+	return {}
+
+
 func _draw_hub() -> void:
-	# pistas gruesas del microcontrolador a cada componente
-	var mid: Vector2 = COMPS[4]["pos"]
-	for i in 4:
-		var c: Dictionary = COMPS[i]
-		var on := freed.has(c["id"])
-		var a: Vector2 = c["pos"]
-		draw_polyline(PackedVector2Array([a, Vector2(a.x, mid.y), mid]), C_OK if on else C_PAD.darkened(0.35), 6.0)
+	var mask := C_BOARD
+	# agujeros de montaje y contactos del borde
+	for q in [Vector2(46, 46), Vector2(854, 46), Vector2(46, 854), Vector2(854, 854)]:
+		draw_circle(q, 20.0, C_PAD)
+		draw_circle(q, 11.0, C_EDGE)
+	for i in 14:
+		draw_rect(Rect2(Vector2(300 + i * 22, 872), Vector2(14, 28)), C_PAD)
+	_silk("TOVEL · SOBRECARGA · REV 2", Vector2(86, 862), 11, 0.5)
+
+	# pistas: cobre bajo la máscara; las que ya tienen corriente brillan y llevan un pulso
+	for tr in TRACES:
+		var pts: Array = tr["p"]
+		var id := String(tr["c"])
+		var live := id == "" or freed.has(id)
+		var col := Color("2FA36F") if live else Color("1A5C45")
+		draw_polyline(PackedVector2Array(pts), col, 5.0)
+		for i in range(1, pts.size() - 1):
+			draw_circle(pts[i], 6.0, C_PAD)
+			draw_circle(pts[i], 2.5, C_EDGE)
+		if live:
+			draw_circle(_along(pts, fmod(clock * 0.45 + float(pts.size()) * 0.13, 1.0)), 3.5, Color("C8FFE0"))
+
+	# piezas pequeñas repartidas por la placa
+	for d in DECOR:
+		_smd(d["p"], Color(d["col"]), d["r"])
+
+	_draw_flex()
+	_draw_sites()
+
+	# cinta de repuestos
+	draw_rect(Rect2(TRAY.position + Vector2(4, 6), TRAY.size), Color(0, 0, 0, 0.25))
+	draw_rect(TRAY, Color("E8DDC0"))
+	for i in 9:
+		draw_circle(TRAY.position + Vector2(12 + i * 17, 5), 2.0, Color("8A7F66"))
+		if i < 6:
+			_smd(TRAY.position + Vector2(22 + i * 24, 19), C_INK, "")
+	_silk("REPUESTOS", TRAY.position + Vector2(0, -6), 10)
+
+	# taller: conector de programación
+	var sh := _box(SHOP.get_center(), SHOP.size, 10.0, Color("1B1B22"), Color("0C0C10"))
+	for i in 5:
+		for j in 2:
+			draw_rect(Rect2(sh.position + Vector2(9 + i * 18, 6 + j * 16), Vector2(8, 8)), C_PAD)
+	_silk("J1 · TALLER", SHOP.position + Vector2(0, -16), 10)
+
 	for c in COMPS:
-		var pos: Vector2 = c["pos"]
-		var id: String = c["id"]
-		var on := freed.has(id)
-		var locked := id == "mcu" and not _mcu_open()
-		draw_circle(pos, 58.0, Color(0.03, 0.12, 0.09))
-		draw_arc(pos, 58.0, 0.0, TAU, 44, C_OK if on else (Color(1, 1, 1, 0.25) if locked else C_AMBER), 3.0)
-		match id:
-			"res":
-				draw_line(pos + Vector2(-46, 0), pos + Vector2(46, 0), Color("B8B8C0"), 4.0)
-				draw_rect(Rect2(pos + Vector2(-28, -13), Vector2(56, 26)), Color("D9B98A"))
-				var bands: Array = [Color("8B4513"), C_INK, Color("D0342C"), C_PAD]
-				for j in 4:
-					var band: Color = bands[j]
-					draw_rect(Rect2(pos + Vector2(-22 + j * 12, -13), Vector2(5, 26)), band)
-			"cap":
-				draw_line(pos + Vector2(-9, 20), pos + Vector2(-9, 40), Color("B8B8C0"), 4.0)
-				draw_line(pos + Vector2(9, 20), pos + Vector2(9, 40), Color("B8B8C0"), 4.0)
-				draw_rect(Rect2(pos + Vector2(-20, -32), Vector2(40, 54)), Color("2456C8"))
-				draw_rect(Rect2(pos + Vector2(8, -32), Vector2(8, 54)), Color("B8C8F0"))
-			"dio":
-				draw_line(pos + Vector2(-46, 0), pos + Vector2(46, 0), Color("B8B8C0"), 4.0)
-				draw_rect(Rect2(pos + Vector2(-26, -12), Vector2(52, 24)), C_INK)
-				draw_rect(Rect2(pos + Vector2(12, -12), Vector2(7, 24)), Color("C8C8D0"))
-			"tra":
-				for j in 3:
-					draw_line(pos + Vector2(-14 + j * 14, 10), pos + Vector2(-14 + j * 14, 40), Color("B8B8C0"), 4.0)
-				draw_rect(Rect2(pos + Vector2(-24, -30), Vector2(48, 42)), C_INK)
-				draw_rect(Rect2(pos + Vector2(-24, -30), Vector2(48, 6)), Color("44444F"))
-			"mcu":
-				for j in 6:
-					draw_rect(Rect2(pos + Vector2(-44, -28 + j * 11), Vector2(88, 4)), Color("B8B8C0"))
-				draw_rect(Rect2(pos + Vector2(-32, -36), Vector2(64, 72)), C_INK)
-				draw_circle(pos + Vector2(-22, -26), 4.0, Color("44444F"))
-		var led := pos + Vector2(40, -40)
-		draw_circle(led, 8.0, C_INK)
-		draw_circle(led, 5.5, C_OK if on else (Color("55555F") if locked else Color(1, 0.3, 0.3, 0.6 + 0.4 * sin(clock * 5.0))))
-		var title := String(c["n"])
-		var sub := "Liberado" if on else ("Bloqueado" if locked else "Tomado")
-		var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-		draw_string(font, pos + Vector2(-w / 2.0, 82), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
-		var w2 := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-		draw_string(font, pos + Vector2(-w2 / 2.0, 98), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.6))
+		_draw_comp(c)
+
+
+func _draw_flex() -> void:
+	var broken := not _task_at(0).is_empty()
+	var rib := Rect2(123, 420, 34, 162)
+	draw_rect(Rect2(rib.position + Vector2(3, 4), rib.size), Color(0, 0, 0, 0.2))
+	draw_rect(rib, Color("D98A2B"))
+	for i in 5:
+		draw_line(Vector2(128 + i * 6, 420), Vector2(128 + i * 6, 582), Color("A8641A"), 2.0)
+	if broken:
+		draw_polyline(PackedVector2Array([Vector2(123, 497), Vector2(131, 504), Vector2(139, 496), Vector2(148, 505), Vector2(157, 498)]), C_EDGE, 3.0)
+	for y in [410.0, 592.0]:
+		var r := _box(Vector2(140, y), Vector2(48, 18), 6.0, Color("D8D2C0"), Color("A8A290"))
+		draw_rect(Rect2(r.position + Vector2(3, 3), Vector2(42, 5)), Color("3A3A44"))
+	_silk("FLEX1", Vector2(164, 424), 10)
+
+
+func _draw_sites() -> void:
+	# puntos de prueba con sus soldaduras
+	var cold := not _task_at(1).is_empty()
+	var hdr := _box(Vector2(760, 430), Vector2(18, 62), 10.0, Color("1B1B22"), Color("0C0C10"))
+	for i in 4:
+		draw_rect(Rect2(hdr.position + Vector2(5, 5 + i * 15), Vector2(8, 8)), C_PAD)
+		_pad(Vector2(738, 409 + i * 14), 5.0, cold and i == 1)
+	_silk("TP1", Vector2(774, 398), 10)
+	# resistencia SMD R7
+	var burnt := not _task_at(2).is_empty()
+	_smd(SITES[2]["pos"], Color("2A1710") if burnt else C_INK, "R7")
+	# condensador C9
+	var swollen := not _task_at(3).is_empty()
+	var cp: Vector2 = SITES[3]["pos"]
+	draw_circle(cp + Vector2(4, 6), 15.0, Color(0, 0, 0, 0.25))
+	draw_circle(cp, 15.0, Color("1D3F8F"))
+	draw_rect(Rect2(cp + Vector2(-15, -12), Vector2(30, 12)), Color("1D3F8F"))
+	draw_circle(cp + Vector2(0, -12), 15.0, Color("8A6B4A") if swollen else Color("C9CED6"))
+	draw_circle(cp + Vector2(0, -12 - (3.0 if swollen else 0.0)), 9.0 if swollen else 12.0, Color("A8845C") if swollen else Color("DCE0E6"))
+	_silk("C9", cp + Vector2(18, -18), 10)
+
+	for t in tasks:
+		var s: Dictionary = SITES[int(t["s"])]
+		var at: Vector2 = s["pos"]
+		# chispas o humo donde está la avería
+		if String(s["t"]) == "soldar":
+			if int(clock * 9.0) % 3 == 0:
+				draw_circle(at + Vector2(rng.randf_range(-8, 8), rng.randf_range(-8, 8)), 2.5, C_AMBER)
+		else:
+			for i in 3:
+				var k := fmod(clock * 0.6 + i * 0.33, 1.0)
+				draw_circle(at + Vector2(sin(clock * 2.0 + i) * 5.0, -8.0 - k * 26.0), 4.0 + k * 5.0, Color(0.8, 0.8, 0.8, 0.35 * (1.0 - k)))
+		# aviso y avance de la reparación
+		var up := at + Vector2(0, -38.0 + sin(clock * 4.0) * 3.0)
+		draw_colored_polygon(PackedVector2Array([up + Vector2(0, -10), up + Vector2(9, 0), up + Vector2(0, 10), up + Vector2(-9, 0)]), C_AMBER)
+		draw_rect(Rect2(up + Vector2(-1.5, -6), Vector2(3, 7)), C_INK)
+		draw_rect(Rect2(up + Vector2(-1.5, 3), Vector2(3, 3)), C_INK)
+		var pr := float(t["p"])
+		if pr > 0.0:
+			draw_arc(at, 24.0, -PI / 2.0, -PI / 2.0 + TAU * pr, 32, C_OK, 4.0)
+			draw_line(p_pos - Vector2(0, p_z), at, C_PAPER, 2.0)
+			draw_circle(at, 4.0 + 2.0 * sin(clock * 40.0), Color(1, 0.95, 0.7))
+
+
+func _draw_comp(c: Dictionary) -> void:
+	var pos: Vector2 = c["pos"]
+	var id: String = c["id"]
+	var sz: Vector2 = c["sz"]
+	var h: float = c["h"]
+	var on := freed.has(id)
+	var locked := id == "mcu" and not _mcu_open()
+	var top := Rect2()
+	draw_rect(Rect2(pos - sz / 2.0 - Vector2(9, 9), sz + Vector2(18, 18)), Color(1, 1, 1, 0.4), false, 1.5)
+	match id:
+		"res":
+			for sx in [-1.0, 1.0]:
+				_pad(pos + Vector2(66 * sx, 0))
+				draw_line(pos + Vector2(66 * sx, 0), pos + Vector2(44 * sx, -h * 0.6), Color("B8B8C0"), 4.0)
+			top = _box(pos, sz, h, Color("D9B98A"), Color("A98A5E"))
+			var bands: Array = [Color("8B4513"), C_INK, Color("D0342C"), C_PAD]
+			for j in 4:
+				var band: Color = bands[j]
+				draw_rect(Rect2(top.position + Vector2(12 + j * 17, 0), Vector2(7, sz.y + h)), band)
+		"cap":
+			_pad(pos + Vector2(-12, 30), 5.0)
+			_pad(pos + Vector2(12, 30), 5.0)
+			draw_circle(pos + Vector2(6, 8), 35.0, Color(0, 0, 0, 0.28))
+			draw_circle(pos, 34.0, Color("16306E"))
+			draw_rect(Rect2(pos + Vector2(-34, -h), Vector2(68, h)), Color("1D3F8F"))
+			draw_rect(Rect2(pos + Vector2(14, -h), Vector2(12, h)), Color("B8C8F0"))
+			draw_circle(pos - Vector2(0, h), 34.0, Color("C9CED6"))
+			draw_circle(pos - Vector2(0, h), 29.0, Color("DCE0E6"))
+			draw_line(pos + Vector2(-18, -h), pos + Vector2(18, -h), Color("A8ADB6"), 2.0)
+			draw_line(pos + Vector2(0, -h - 18), pos + Vector2(0, -h + 18), Color("A8ADB6"), 2.0)
+			top = Rect2(pos - Vector2(34, 34 + h), Vector2(68, 68))
+		"dio":
+			for sx in [-1.0, 1.0]:
+				_pad(pos + Vector2(60 * sx, 0))
+				draw_line(pos + Vector2(60 * sx, 0), pos + Vector2(38 * sx, -h * 0.6), Color("B8B8C0"), 4.0)
+			top = _box(pos, sz, h, Color("1B1B22"), Color("0C0C10"))
+			draw_rect(Rect2(top.position + Vector2(sz.x - 20, 0), Vector2(9, sz.y + h)), Color("C8C8D0"))
+		"tra":
+			for j in 3:
+				_pad(pos + Vector2(-16 + j * 16, 46), 5.0)
+				draw_line(pos + Vector2(-16 + j * 16, 46), pos + Vector2(-16 + j * 16, 24), Color("B8B8C0"), 4.0)
+			var tab := _box(pos + Vector2(0, -20), Vector2(56, 22), h - 3.0, Color("B8BCC4"), Color("8A8E96"))
+			draw_circle(tab.get_center(), 6.0, C_EDGE)
+			top = _box(pos + Vector2(0, 11), Vector2(56, 40), h, Color("1B1B22"), Color("0C0C10"))
+			_silk("TV220", top.position + Vector2(7, 24), 10, 0.45)
+		"mcu":
+			for j in 8:
+				var o := -45.5 + j * 13.0
+				draw_rect(Rect2(pos + Vector2(o - 3, -sz.y / 2.0 - 9), Vector2(6, 12)), Color("C9CED6"))
+				draw_rect(Rect2(pos + Vector2(o - 3, sz.y / 2.0 - 3), Vector2(6, 12)), Color("C9CED6"))
+				draw_rect(Rect2(pos + Vector2(-sz.x / 2.0 - 9, o - 3), Vector2(12, 6)), Color("C9CED6"))
+				draw_rect(Rect2(pos + Vector2(sz.x / 2.0 - 3, o - 3), Vector2(12, 6)), Color("C9CED6"))
+			top = _box(pos, sz, h, Color("1B1B22"), Color("0C0C10"))
+			draw_circle(top.position + Vector2(14, 14), 5.0, Color("3A3A44"))
+			_silk("TOVEL", top.position + Vector2(28, 52), 15, 0.5)
+			_silk("ATV-32", top.position + Vector2(30, 70), 11, 0.4)
+	# tomado: interferencia roja sobre la pieza
+	if not on and not locked:
+		for i in 3:
+			var yy := top.position.y + rng.randf() * top.size.y
+			draw_rect(Rect2(Vector2(top.position.x, yy), Vector2(top.size.x * rng.randf_range(0.3, 1.0), 2.0)), Color(1, 0.25, 0.25, 0.55))
+	# LED de estado soldado junto a la pieza
+	var led := pos + Vector2(sz.x / 2.0 + 24, -sz.y / 2.0 - 4)
+	var lc := C_OK if on else (Color("55555F") if locked else Color(1, 0.25, 0.25, 0.55 + 0.45 * sin(clock * 5.0)))
+	_smd(led, lc, "")
+	if on or not locked:
+		draw_circle(led, 13.0, Color(lc.r, lc.g, lc.b, 0.16))
+	var ref := String(c["ref"])
+	_silk(ref, pos + Vector2(-sz.x / 2.0 - 9, -sz.y / 2.0 - 14 - (h if id != "tra" else 0.0)), 11, 0.7)
+	var title := String(c["n"])
+	var sub := "Liberado" if on else ("Bloqueado" if locked else "Tomado")
+	var base_y := sz.y / 2.0 + (62.0 if id == "tra" else 26.0)
+	var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	draw_string(font, pos + Vector2(-w / 2.0, base_y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+	var w2 := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	draw_string(font, pos + Vector2(-w2 / 2.0, base_y + 15), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_OK if on else Color(1, 1, 1, 0.6))
 
 
 func _draw_bug(e: Dictionary) -> void:
@@ -1189,6 +1739,8 @@ func _draw_robot() -> void:
 	if state == PLAY and p_inv > 0.0 and int(clock * 20.0) % 2 == 0:
 		return
 	var pos := p_pos
+	if world == HUB_RECT:
+		pos.y -= p_z
 	draw_circle(pos + Vector2(0, 15), 13.0, Color(0, 0, 0, 0.25))
 	var bob := sin(clock * 6.0) * 1.5
 	var body := Rect2(pos + Vector2(-13, -13 + bob), Vector2(26, 26))
@@ -1203,6 +1755,8 @@ func _draw_robot() -> void:
 	draw_rect(Rect2(eye + Vector2(2, -2), Vector2(4, 4)), C_PAPER)
 	if state == PLAY and p_shield > 0:
 		draw_arc(pos, 24.0, 0.0, TAU, 28, Color(1, 0.71, 0.15, 0.9), 2.5)
+	if world == HUB_RECT and carrying:
+		_smd(pos + Vector2(0, -38.0 + bob), C_INK, "")
 
 
 func _draw_hud() -> void:

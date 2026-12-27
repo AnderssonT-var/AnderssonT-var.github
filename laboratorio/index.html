@@ -228,7 +228,7 @@ body:has(#hEj.on) #lec,body:has(#hEx.on) #lec,body:has(#hMas.on) #lec{display:no
 <button class="cerrar" data-x>Cerrar</button></div></div>
 <div class="hoja" id="hBom"><div><h2>Lista de piezas</h2><p>Lo que hace falta para armar este circuito de verdad.</p><div id="bom"></div><button class="cerrar" data-x>Cerrar</button></div></div>
 <div class="hoja" id="hCar"><div><h2>Cálculo de carga</h2><p>Cuánto le piden ahora mismo a cada breaker y a cada cable.</p><div id="car"></div><button class="cerrar" data-x>Cerrar</button></div></div>
-<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 10.1. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
+<div class="hoja" id="hMas"><div><h2>Laboratorio de circuitos</h2><p>Versión 10.2. Calcula el voltaje y la corriente de verdad en cada pieza, muchas veces por segundo.</p>
   <h3>Mis circuitos</h3><div class="mio"><input id="mNom" placeholder="Nombre de este circuito" maxlength="40" autocomplete="off" aria-label="Nombre de este circuito"><button id="mGuardar">Guardar</button></div><div class="ej" id="mios"></div><h3>Más</h3>
   <div class="ej"><button id="mCompartir"><b>Compartir este circuito</b><small>Copia un enlace que abre el mismo circuito</small></button><button id="mBorrar"><b>Mesa vacía</b><small>Quita todas las piezas</small></button>
   <button id="mPng"><b>Guardar como imagen</b><small>Una foto del circuito, en piezas o en esquema, según lo que estés viendo</small></button><button id="mPdf"><b>Guardar como PDF</b><small>Una hoja con el circuito, para imprimir o entregar</small></button><button id="mCar"><b>Cálculo de carga</b><small>Para circuitos de casa o de taller: carga de cada breaker y de cada cable</small></button>
@@ -921,6 +921,8 @@ function inspectorLect(){const c=sel&&sel.c&&byId(sel.c);if(!c)return;if(c.type=
 const svg=$('#svg'),pts=new Map();let drag=null;
 const mundo=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left-view.x)/view.k,(e.clientY-r.top-view.y)/view.k]};
 svg.addEventListener('pointerdown',e=>{
+  /* un dedo que el teléfono nunca avisó que se levantó no puede quedarse contado: el primer dedo siempre empieza de cero */
+  if(e.isPrimary||e.pointerType==='mouse'){pts.clear();drag=null}
   try{svg.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pts.size===2){const [a,b]=[...pts.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),k:view.k,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,vx:view.x,vy:view.y};return}
   const t=e.target,[mx,my]=mundo(e);
@@ -933,7 +935,7 @@ svg.addEventListener('pointerdown',e=>{
   if(t.dataset.act){const c=byId(+t.closest('[data-c]').dataset.c);if(t.dataset.act==='press'){c.on=true;drag={press:c}}else{if((c.type==='brk'||c.type==='brk3')&&c.tr){c.tr=false;c.on=true}else if(c.type==='term'){c.tr=false}else c.on=!c.on;drag={}}sel={c:c.id};pend=null;sucio=true;return}
   const g=t.closest('[data-c]');
   if(g){const c=byId(+g.dataset.c);sel={c:c.id};pend=null;drag={c,dx:mx-c.x,dy:my-c.y};sucio=true;return}
-  if(t.dataset.h!==undefined||t.dataset.hm!==undefined){const W=S.w.find(k=>k.id===sel.w);let i;if(t.dataset.hm!==undefined){i=+t.dataset.hm;W.pts.splice(i,0,[Math.round(mx/10)*10,Math.round(my/10)*10])}else i=+t.dataset.h;W.auto=false;drag={hp:[W,i]};sucio=true;return}
+  if((t.dataset.h!==undefined||t.dataset.hm!==undefined)&&sel&&S.w.find(k=>k.id===sel.w)){const W=S.w.find(k=>k.id===sel.w);let i;if(t.dataset.hm!==undefined){i=+t.dataset.hm;W.pts.splice(i,0,[Math.round(mx/10)*10,Math.round(my/10)*10])}else i=+t.dataset.h;W.auto=false;drag={hp:[W,i]};sucio=true;return}
   if(t.dataset.w){sel={w:+t.dataset.w};pend=null;drag={};sucio=true;return}
   sel=null;pend=null;drag={pan:[e.clientX,e.clientY,view.x,view.y]};sucio=true;
 });
@@ -946,14 +948,15 @@ svg.addEventListener('pointermove',e=>{
   else if(drag.pan){view.x=drag.pan[2]+e.clientX-drag.pan[0];view.y=drag.pan[3]+e.clientY-drag.pan[1];sucio=true}
   else if(drag.term)drag.moved=true;
 });
-const fin=e=>{pts.delete(e.pointerId);if(!drag)return;
+const fin=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(!drag)return;
   if(drag.press){drag.press.on=false;sucio=true}
   if(drag.tecla){const c=drag.tecla;setTimeout(()=>{c.kp=null;sucio=true},Math.max(0,260-(performance.now()-c.kt)))}
   if(drag.c&&drag.mv){const l=S.w.filter(w=>w.auto);if(l.length){l.forEach(w=>delete w.pts);ordenar(l);sucio=true}}
   if(drag.hp){const [W]=drag.hp,P=puntos(W);W.pts=W.pts.filter((p,i)=>{const a=P[i],b=P[i+2];return Math.hypot(p[0]-a[0],p[1]-a[1])>8&&Math.hypot(p[0]-b[0],p[1]-b[1])>8});sucio=true}
   if(drag.term&&drag.moved){const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.dataset&&el.dataset.t){const [id,i]=el.dataset.t.split(':').map(Number);if(id!==drag.term[0]||i!==drag.term[1]){wire(drag.term[0],drag.term[1],id,i);pend=null;sucio=true}}}
   if(pts.size<2)drag=null};
-svg.addEventListener('pointerup',fin);svg.addEventListener('pointercancel',fin);
+addEventListener('pointerup',fin,true);addEventListener('pointercancel',fin,true);svg.addEventListener('lostpointercapture',fin);
+addEventListener('blur',()=>{pts.clear();drag=null});document.addEventListener('visibilitychange',()=>{pts.clear();drag=null});
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
 function zoom(f,cx,cy){const r=svg.getBoundingClientRect();cx=cx===undefined?r.width/2:cx-r.left;cy=cy===undefined?r.height/2:cy-r.top;const k=Math.max(.4,Math.min(2.5,view.k*f));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;sucio=true}
 function centrar(){const r=svg.getBoundingClientRect();if(!S.c.length){view={x:r.width/2,y:r.height/2,k:1};sucio=true;return}

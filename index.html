@@ -20,201 +20,392 @@
 <meta property="og:locale" content="es_EC">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tovel","slogan":"Software que enciende tu negocio.","url":"https://tovelsoftware.com/","logo":"https://tovelsoftware.com/img/tovel/icon-512.png","telephone":"+593959133066","address":{"@type":"PostalAddress","addressLocality":"Quito","addressCountry":"EC"},"founder":{"@type":"Person","name":"Andersson Efraín Toapanta Vélez","url":"https://tovelsoftware.com/desarrollador/"}}</script>
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/sitio.css?v=20261225a">
+
+<style>
+:root{--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif}
+body{margin:0;background:#FFFFFF}
+a{color:#1D1D1F;text-decoration:none}a:hover{text-decoration:underline}
+.cv{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:2/3;padding:14px;border:1px solid #D2D2D7;box-sizing:border-box}
+.dots{background-image:radial-gradient(#1D1D1F 1.1px,transparent 1.3px);background-size:6px 6px}
+.rayas{background-image:repeating-linear-gradient(135deg,#1D1D1F 0 2px,transparent 2px 9px)}
+.m{display:inline-block;width:9px;height:9px;margin-right:6px;border:1.5px solid #1D1D1F;border-radius:50%;box-sizing:border-box}.m.l{background:#1D1D1F}.m.d{background:linear-gradient(90deg,#1D1D1F 50%,transparent 50%)}
+.barw{position:sticky;top:8px;z-index:60;margin-top:8px}
+.bar{display:flex;align-items:center;gap:4px;height:56px;padding:0 8px 0 6px;border:1px solid #00000014;border-radius:30px;background:#FFFFFFD9;-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+.bar .logo{padding:0 10px;font:700 26px/1 var(--f);letter-spacing:-.02em}
+.nl{display:none;gap:2px;margin-left:10px}.nl a{padding:10px 12px;border-radius:20px;font:600 15px/1 var(--f)}.nl a:hover{background:#0000000f;color:inherit;text-decoration:none}
+.mb,.gd{position:relative;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:#1D1D1F;cursor:pointer}
+.mb span,.mb span::before{position:absolute;left:13px;width:18px;height:2px;background:#1D1D1F;content:"";transition:transform .3s cubic-bezier(.2,.7,.2,1)}.mb span{top:18px}.mb span::before{left:0;top:7px}
+.mb[aria-expanded=true] span{transform:translateY(3.5px) rotate(45deg)}.mb[aria-expanded=true] span::before{transform:translateY(-7px) rotate(-90deg)}
+.gd i{display:block;width:16px;height:16px;margin:auto;background:radial-gradient(circle,#1D1D1F 1.6px,transparent 1.9px) 0 0/5.33px 5.33px}
+.cot{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:20px;background:#1D1D1F;color:#FFFFFF;font:700 14px/1 var(--f)}
+@media(min-width:960px){.nl{display:flex}.mb{display:none}.bar{padding-left:14px}}
+.velo{display:none;position:fixed;inset:0;border:0;background:transparent}.velo.open{display:block}
+.apps{position:absolute;top:66px;right:0;width:min(350px,100%);padding:16px;box-sizing:border-box;border:1px solid #D2D2D7;border-radius:20px;background:#F5F5F7;visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:100% 0;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.apps.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.apps h3{margin:2px 4px 10px;font:700 15px/1.2 var(--f)}.apps>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border-radius:14px;font:500 12.5px/1.2 var(--f);text-align:center}.apps a:hover{background:#E8E8ED;text-decoration:none}
+.ico{width:44px;height:44px;border-radius:12px;border:1.5px solid #1D1D1F;filter:grayscale(1) contrast(1.15);transition:transform .2s cubic-bezier(.2,.7,.2,1)}.apps a:hover .ico{transform:translateY(-2px)}
+.apps .all{grid-column:1/-1;flex-direction:row;justify-content:center;margin-top:6px;background:#1D1D1F;color:#FFFFFF;font-weight:700}.apps .all:hover{background:#1D1D1F}
+.menu{position:fixed;inset:0;z-index:55;box-sizing:border-box;padding:92px 24px 30px;overflow:auto;background:#FFFFFF;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.menu.open{visibility:visible;opacity:1;transition:opacity .3s}
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid #D2D2D7;font:700 30px/1.15 var(--f);letter-spacing:-.02em;opacity:0;transform:translateY(14px)}
+.menu a::after{content:"";width:9px;height:9px;border:solid #1D1D1F;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:6px}
+.menu.open a{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.menu.open a:nth-child(1){transition-delay:80ms}.menu.open a:nth-child(2){transition-delay:125ms}.menu.open a:nth-child(3){transition-delay:170ms}.menu.open a:nth-child(4){transition-delay:215ms}.menu.open a:nth-child(5){transition-delay:260ms}.menu.open a:nth-child(6){transition-delay:305ms}.menu.open a:nth-child(7){transition-delay:350ms}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes tinta{0%,40%{opacity:1;background:#1D1D1F}55%{opacity:1;background:#FFFFFF}100%{opacity:0;background:#FFFFFF}}
+.tinta{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;animation:tinta .6s both}
+.e0,.e1,.e2,.e3{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.e0{animation-delay:.45s}.e1{animation-delay:.54s}.e2{animation-delay:.63s}.e3{animation-delay:.72s}
+
+.cv{transition:transform .25s cubic-bezier(.2,.7,.2,1)}a:hover>.cv{transform:translateY(-5px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.m.l{background:#1E7F4B;border-color:#1E7F4B}.m.d{background:linear-gradient(90deg,#B86A00 50%,transparent 50%);border-color:#B86A00}
+.bar .logo::after{content:".";color:#F2542D}
+.cot{background:#F2542D;color:#1D1D1F}
+.ico{filter:saturate(.85)}
+.cv{border-radius:8px}
+.borr{border-style:dashed}
+.hero{position:relative;margin-top:14px;border-radius:28px;overflow:hidden;transition:background-color .6s,color .6s}
+.h0,.h1,.h2,.h3{background:#000;color:#F5F5F7}
+.sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.sl.on{opacity:1}
+.hk{position:relative;height:44px;padding:0 18px;border:1px solid currentColor;border-radius:22px;background:transparent;color:inherit;font:600 14px/1 var(--f);cursor:pointer;overflow:hidden}
+.hk.on{background:#F5F5F7;color:#1D1D1F;border-color:#F5F5F7}
+.hk i{position:absolute;left:0;bottom:0;height:4px;width:0;background:#F2542D}.hk i.run{width:100%;animation:llena 6s linear}.hk i.pau{animation-play-state:paused}
+@keyframes llena{from{width:0}}
+.pz{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid currentColor;border-radius:22px;background:transparent;color:inherit;cursor:pointer}
+.pila{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;aspect-ratio:4/3;margin:0;padding:14px;list-style:none;border-radius:18px;box-sizing:border-box}
+.pila li{max-width:100%;height:28px;padding:0 10px;border:1px solid #D2D2D7;border-radius:5px;box-sizing:border-box;font:700 12px/24px var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.osc .m{border-color:#FFFFFF}.osc .m.l{border-color:#3FBF7F;background:#3FBF7F}.osc .m.d{border-color:#F2A93B;background:linear-gradient(90deg,#F2A93B 50%,transparent 50%)}
+.ok li{position:relative;padding-left:26px}.ok li::before{content:"";position:absolute;left:2px;top:3px;width:11px;height:6px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.nd{min-height:44px;padding:0 16px;border:1px solid #D2D2D7;border-radius:22px;background:transparent;color:#1D1D1F;font:600 14px/1 var(--f);cursor:pointer}.nd.on{background:#1D1D1F;color:#FFFFFF}
+article,ol>li{transition:transform .25s cubic-bezier(.2,.7,.2,1)}a[href]:hover>.cv{transform:translateY(-4px)}
+.lin article{display:flex;flex-direction:column;min-height:250px;padding:26px;border:1px solid #D2D2D7;border-radius:22px;box-sizing:border-box}
+.hechos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.hechos li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border:1px solid #D2D2D7;border-radius:20px;box-sizing:border-box;background:#F5F5F7;font:700 13.5px/1.1 var(--f)}.hechos li.st{padding-left:14px}
+.hechos img{width:26px;height:26px;border-radius:7px}
+.pc{display:flex;flex-direction:column;padding:12px 12px 20px;border-radius:24px;background:#1D1D1F;color:#FFFFFF}.osc a:hover{text-decoration:none}
+.pc .cp{display:block;width:100%;height:auto;aspect-ratio:1100/688;object-fit:cover;object-position:top;border-radius:14px;background:#1D1D1F}
+.pt{display:flex;align-items:center;gap:12px;margin:16px 8px 0}.pt>img{width:44px;height:44px;border-radius:12px}
+.pt h3{margin:0;font:700 22px/1.1 var(--f);letter-spacing:-.02em}.pt p{margin:5px 0 0;font:600 13px/1.3 var(--f);color:#A1A1A6}
+.pd{margin:12px 8px 0;font-size:16px;line-height:1.45;color:#A1A1A6}
+html{scroll-behavior:smooth;scroll-padding-top:84px}img{max-width:100%}:focus-visible{outline:3px solid #F2542D;outline-offset:3px}
+.tinta{display:none}.ico{border:0;filter:none}.hechos img{border-radius:7px}
+.hk,.pz{border-color:#FFFFFF66}.nd{border-color:#1D1D1F}
+.apps{border-color:#00000014;box-shadow:0 24px 60px -20px #0006}
+.lin article,ol>li,article{border-color:transparent}
+body{-webkit-font-smoothing:antialiased;background:#FFFFFF}h1,h2,h3{text-wrap:balance}
+/* ───── opción más animada ───── */
+.js .rv{opacity:0;transform:translateY(38px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+.js .stg>*{opacity:0;transform:translateY(30px) scale(.96);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .25s;transition-delay:calc(var(--i,0)*80ms + 120ms)}
+.js .in .stg>*{opacity:1;transform:none}
+.js .stg.ya>*,.js .hechos.ya>*{transition-delay:0s!important}
+.js .hechos li{opacity:0;transform:translateY(-30px) rotate(-7deg);transition:opacity .25s,transform .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i,0)*90ms + 480ms)}
+.js .in .hechos li{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}.w>span{display:inline-block;animation:sube .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sube{from{transform:translateY(108%)}}
+#hero>div{position:relative;z-index:1}#gota{position:absolute;inset:0;z-index:0;pointer-events:none;clip-path:circle(0px at 50% 50%)}
+.hero{transition:color .5s}
+.sl{transform:scale(1.08);transition:opacity .7s,transform 1.4s cubic-bezier(.2,.7,.2,1)}.sl.on{transform:none;animation:deriva 7s ease-out both}
+@keyframes deriva{from{transform:scale(1.07)}}
+.flo{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:0 34px 70px -24px #000000cc;animation:flota 5.5s ease-in-out infinite}
+@keyframes flota{50%{translate:0 -9px}}
+.bar{position:relative;transition:box-shadow .3s,translate .3s}.bar.pg{box-shadow:0 10px 30px -14px #00000066}
+#prog{position:absolute;left:30px;right:30px;bottom:2px;height:3px;border-radius:2px;background:#F2542D;transform-origin:0 50%;transform:scaleX(0)}
+.cinta{overflow:hidden;margin:26px calc(50% - 50vw) 0;padding:13px 0;border-block:1px solid #D2D2D7;background:#F5F5F7}
+.cinta>div{display:flex;gap:34px;width:max-content;animation:corre 38s linear infinite}.cinta:hover>div{animation-play-state:paused}
+.cinta span{display:inline-flex;align-items:center;gap:10px;font:700 20px/1 var(--f);letter-spacing:-.02em;white-space:nowrap}
+.cinta img{width:26px;height:26px;border-radius:7px}
+@keyframes corre{to{transform:translateX(-50%)}}
+.crece{transform-origin:50% 0;will-change:transform}
+article,ol>li,.pila{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+@media (hover:hover){.in article:hover,.in ol>li:hover{transform:translate(-3px,-4px);box-shadow:0 22px 44px -22px #00000059}.hechos li{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.in article:hover .hechos li:nth-child(odd){transform:rotate(-2deg)}.in article:hover .hechos li:nth-child(even){transform:rotate(2deg)}
+.osc>a{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s}.osc>a:hover{transform:translateY(-4px);background:#2C2C2E;text-decoration:none}.pc .cp{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.osc>a:hover .cp{transform:scale(1.03)}.osc>a:hover .pt>img{transform:rotate(-8deg) scale(1.1)}.pt>img{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a[style*="border-radius: 26px"],a[style*="border-radius: 24px"],.cot{transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}a[style*="border-radius: 26px"]:hover,a[style*="border-radius: 24px"]:hover,.cot:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px #00000066;text-decoration:none}}
+a[style*="border-radius: 26px"]:active,.cot:active,.hk:active,.nd:active{transform:scale(.96)}
+.js ol.stg>li:last-child{background:linear-gradient(#F2542D,#F2542D) 0 0/0% 100% no-repeat #F5F5F7!important;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-size 1s cubic-bezier(.3,.6,.2,1) 1s;transition-delay:calc(var(--i,0)*80ms + 120ms),calc(var(--i,0)*80ms + 120ms),0s,1s}
+.js .in ol.stg>li:last-child{background-size:100% 100%!important}
+.js .rv img[alt^="Andersson"]{transform:rotate(-7deg) scale(.86);transition:transform 1s cubic-bezier(.3,1.4,.5,1) .25s}.js .rv.in img[alt^="Andersson"]{transform:none}
+h2 span[style*="#C2360F"]{background:linear-gradient(#F2542D,#F2542D) 0 100%/0% 5px no-repeat;transition:background-size .8s cubic-bezier(.2,.7,.2,1) .7s}.in h2 span[style*="#C2360F"]{background-size:100% 5px}
+.apps.open a{animation:brota .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes brota{from{opacity:0;transform:scale(.7) translateY(8px)}}
+.salta{animation:salta .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes salta{40%{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
-<div class="nav" id="nav">
-  <button class="ib mb" id="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
-  <a class="logo" href="#top" aria-label="Tovel, inicio"><svg viewBox="0 0 58 58" aria-hidden="true"><path d="M13 18h24M25 18v26a6 6 0 0 0 6 6h6" fill="none" stroke="#F2542D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="7" fill="#FFB627"/></svg>tovel</a>
-  <nav class="nl" aria-label="Principal"><a href="servicios.html">Servicios</a><a href="productos.html">Productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a><a href="desarrollador/">El desarrollador</a></nav>
-  <span class="sp"></span>
-  <button class="ib gd" id="gd" aria-expanded="false" aria-controls="apps" aria-label="Ver todos los productos"><i></i></button>
-  <a class="btn" href="#contacto">Cotizar</a>
-</div>
-<div class="menu" id="menu">
-  <a href="#top" style="--i:0">Inicio</a><a href="servicios.html" style="--i:1">Servicios</a><a href="productos.html" style="--i:2">Productos</a><a href="labs.html" style="--i:3">Labs</a><a href="oficina/" style="--i:4">Simulador</a><a href="desarrollador/" style="--i:5">El desarrollador</a><a href="#contacto" style="--i:6">Contacto</a>
-</div>
-<div class="apps" id="apps">
-  <h3>Productos de Tovel</h3>
-  <div>
-    <a href="https://facmit.com"><img class="ico" src="img/apps/facmit.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">Facmit</a><a href="https://vytra.fit"><img class="ico" src="img/apps/vytrafit.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">VYTRAFIT</a><a href="https://radicalapparel.club"><img class="ico" src="img/apps/radical.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">RADICAL</a>
-    <a href="https://clickshopse.com"><img class="ico" src="img/apps/clickse.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">Click S&amp;E</a><a href="demos/monitor/"><img class="ico" src="img/apps/monitor.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">Monitor de facturas</a><a href="demos/tovelmedical/"><img class="ico" src="img/apps/tovelmedical.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">TovelMedical</a>
-    <a href="demos/gestor/"><img class="ico" src="img/apps/gestor.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">Gestor Académico</a><a href="demos/ahorro/?v=20261216"><img class="ico" src="img/apps/ahorro.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">Ahorro</a><a href="tovel-pdf/"><img class="ico" src="img/apps/tovel-pdf.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">Tovel PDF</a><a href="tovel-pc-suite/"><img class="ico" src="img/apps/tovel-pc-suite.webp?v=20261218" width="44" height="44" alt="" loading="lazy">Tovel PC Suite</a><a href="demos/macos/"><img class="ico" src="img/apps/tovel-os.webp?v=20261216c" width="44" height="44" alt="" loading="lazy">Tovel OS</a>
-    <a href="laboratorio/"><img class="ico" src="img/apps/laboratorio.webp?v=20261226" width="44" height="44" alt="" loading="lazy">Laboratorio</a>
-    <a class="all" href="productos.html">Todos los productos</a>
-  </div>
-</div>
+<div style="font-family: var(--f); color: #1D1D1F; background: #FFFFFF; overflow-x: clip; ">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px)">
 
+<div class="barw">
+<div class="bar">
+<button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+<a class="logo" href="#top" aria-label="Tovel, inicio">tovel</a>
+<nav class="nl" aria-label="Principal"><a href="servicios.html">Servicios</a><a href="productos.html">Productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a><a href="desarrollador/">El desarrollador</a></nav>
+<span style="flex: 1"></span>
+<button type="button" class="gd" id="gd" aria-expanded="false" aria-controls="apps" aria-label="Ver todos los productos"><i></i></button>
+<a class="cot" href="#contacto">Cotizar</a>
+<i id="prog" aria-hidden="true"></i>
+</div>
+<button type="button" class="velo" id="velo" aria-label="Cerrar la lista de productos"></button>
+<div class="apps" id="apps"><h3>Productos de Tovel</h3><div><a href="https://facmit.com"><img class="ico" loading="lazy" src="img/apps/facmit.webp" width="44" height="44" alt="">Facmit</a><a href="https://vytra.fit"><img class="ico" loading="lazy" src="img/apps/vytrafit.webp" width="44" height="44" alt="">VYTRAFIT</a><a href="https://radicalapparel.club"><img class="ico" loading="lazy" src="img/apps/radical.webp" width="44" height="44" alt="">RADICAL</a><a href="https://clickshopse.com"><img class="ico" loading="lazy" src="img/apps/clickse.webp" width="44" height="44" alt="">Click S&amp;E</a><a href="demos/monitor/"><img class="ico" loading="lazy" src="img/apps/monitor.webp" width="44" height="44" alt="">Monitor de facturas</a><a href="demos/tovelmedical/"><img class="ico" loading="lazy" src="img/apps/tovelmedical.webp" width="44" height="44" alt="">TovelMedical</a><a href="demos/gestor/"><img class="ico" loading="lazy" src="img/apps/gestor.webp" width="44" height="44" alt="">Gestor Académico</a><a href="demos/ahorro/?v=20261216"><img class="ico" loading="lazy" src="img/apps/ahorro.webp" width="44" height="44" alt="">Ahorro</a><a href="tovel-pdf/"><img class="ico" loading="lazy" src="img/apps/tovel-pdf.webp" width="44" height="44" alt="">Tovel PDF</a><a href="tovel-pc-suite/"><img class="ico" loading="lazy" src="img/apps/tovel-pc-suite.webp" width="44" height="44" alt="">Tovel PC Suite</a><a href="demos/macos/"><img class="ico" loading="lazy" src="img/apps/tovel-os.webp" width="44" height="44" alt="">Tovel OS</a><a href="laboratorio/"><img class="ico" loading="lazy" src="img/apps/laboratorio.webp" width="44" height="44" alt="">Laboratorio</a><a class="all" href="productos.html">Todos los productos</a></div></div>
+</div>
+<div class="menu" id="menu"><a href="#top">Inicio</a><a href="servicios.html">Servicios</a><a href="productos.html">Productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a><a href="desarrollador/">El desarrollador</a><a href="#contacto">Contacto</a></div>
+<div aria-hidden="true" class="tinta"></div>
 <main>
-<div class="hw">
-  <section class="hero ini" id="produccion" aria-label="Tovel">
-    <div class="hc">
-      <div class="sc"><h1 style="--n:0">Software que enciende tu negocio</h1><p class="t" style="--n:1">Tovel es una empresa de software de Quito. Hacemos sistemas a medida, productos por licencia, apps y prototipos electrónicos.</p><div class="hcta" style="--n:2"><a class="btn w" href="#contacto">Cuéntanos tu idea</a><a class="btn o" href="#soluciones">Ver qué hacemos</a></div></div>
-      <div class="pan" id="pan">
-        <div class="pb"><i class="led"></i><span class="pu" id="purl">facmit.com</span><span class="est" id="est">Encendido</span><button class="pw" id="pw" type="button" role="switch" aria-checked="true" aria-label="Encender o apagar la pantalla"><i></i></button></div>
-        <div class="pv">
-          <span class="zz" aria-hidden="true">tovel<i>.</i></span>
-          <img class="sl on" src="img/inicio/facmit.webp" width="1100" height="688" alt="Facmit, facturación electrónica hecha por Tovel" fetchpriority="high">
-          <img class="sl" src="img/inicio/radical.webp" width="1100" height="688" alt="RADICAL, red social de un gimnasio hecha por Tovel" loading="lazy">
-          <img class="sl" src="img/inicio/clickshop.webp" width="1100" height="688" alt="Click S&amp;E, tienda en línea hecha por Tovel" loading="lazy">
-          <img class="sl" src="img/inicio/tovelmedical.webp" width="1000" height="624" alt="TovelMedical, sistema de citas médicas hecho por Tovel" loading="lazy">
-        </div>
-      </div>
-      <div class="hb">
-        <div class="hks" id="hks" role="tablist" aria-label="Ver ejemplos de lo que hacemos">
-          <button class="hk on" role="tab" data-u="facmit.com">Facturación<u></u></button>
-          <button class="hk" role="tab" data-u="radicalapparel.club">Gimnasios<u></u></button>
-          <button class="hk" role="tab" data-u="clickshopse.com">Tiendas<u></u></button>
-          <button class="hk" role="tab" data-u="Citas médicas · demo">A medida<u></u></button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="intro"><div class="wrap">
-    <h2 class="rv">Un solo equipo para todo tu software</h2>
-    <p class="t rv">Lo entendemos, lo diseñamos, lo programamos, lo publicamos y lo cuidamos. Software para vender, facturar, organizar a tu equipo y atender a tus clientes, siempre con código propio.</p>
-    <div class="nums rv">
-      <div><b><span class="cnt" data-to="10">10</span>+</b><span>sistemas construidos desde cero</span></div>
-      <div><b class="cnt" data-to="5">5</b><span>sistemas en producción</span></div>
-      <div><b class="cnt" data-to="5">5</b><span>líneas de trabajo</span></div>
-      <div><b class="cnt" data-to="6">6</b><span>años de oficio programando</span></div>
-    </div>
-  </div></section>
+
+<section class="hero h0" id="hero" aria-label="Tovel"><i id="gota" aria-hidden="true"></i>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; padding: clamp(26px, 4.5vw, 56px) clamp(18px, 4vw, 48px) 28px">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="e0" style="margin: 0; font: 600 14px/1 var(--f)">Empresa de software · Quito, Ecuador</p>
+<h1 class="e0" style="margin: 18px 0 0; font: 700 clamp(38px, 7.4vw, 68px)/1 var(--f); letter-spacing: -0.04em">Software que enciende tu negocio</h1>
+<p class="e1" style="margin: 22px 0 0; max-width: 30em; min-height: 4.5em; font-size: clamp(17px, 2vw, 20px); line-height: 1.5"><b id="sn">Facmit.</b> <span id="sd">Facturación electrónica SRI para Ecuador. Factura aunque se vaya el internet.</span></p>
+<div class="e2" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; font: 700 16px/1 var(--f)">
+<a href="#contacto" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 26px; background: #F2542D; color: #1D1D1F">Cuéntanos tu idea</a>
+<a href="#lineas" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 26px; border: 1px solid currentColor; color: inherit">Ver qué hacemos</a>
 </div>
-
-<section class="s" id="soluciones" style="padding-top:clamp(24px,3vw,44px)"><div class="wrap">
-  <div class="sh"><h2 class="rv">Hechos por Tovel, usados por negocios reales</h2><p class="t rv">Cuatro sistemas que hoy están en línea. Ábrelos y míralos funcionar.</p></div>
-  <div class="pds">
-    <article class="pd rv" style="--c:#0F1535;--a:#C5F82A">
-      <figure><img src="img/inicio/facmit.webp" width="1100" height="688" loading="lazy" alt="Página de inicio de Facmit"></figure>
-      <div class="tx"><div class="hd"><img src="img/apps/facmit.webp" width="46" height="46" alt="" loading="lazy"><div><b>Facmit</b><a class="lv" href="https://facmit.com">En línea en facmit.com</a></div></div>
-        <h3>Facturación electrónica SRI para Ecuador</h3>
-        <p>Programa para Windows, app para Android (en prueba cerrada en Google Play), portal web y nube. Factura aunque se vaya el internet.</p>
-        <ul><li>Inventario, punto de venta, compras, retenciones, cobros, contabilidad y ATS</li><li>Simulador en el navegador y guías paso a paso con capturas</li><li>Prueba gratis de 15 días, plan gratis y compra en línea</li></ul>
-        <div class="acts"><a class="btn w" href="https://facmit.com">Abrir facmit.com</a><a class="btn o" href="https://facmit.com/simulador/">Probar el simulador</a></div></div>
-    </article>
-    <article class="pd rv" style="--c:#0C1513;--a:#34D27B">
-      <figure><img src="img/inicio/fitcoach.webp" width="1100" height="688" loading="lazy" alt="Panel del entrenador en VYTRAFIT"></figure>
-      <div class="tx"><div class="hd"><img src="img/apps/vytrafit.webp" width="46" height="46" alt="" loading="lazy"><div><b>VYTRAFIT</b><a class="lv" href="https://vytra.fit">En línea en vytra.fit</a></div></div>
-        <h3>La plataforma para entrenadores y sus clientes</h3>
-        <p>Cada coach con su marca, su propio acceso, rutinas individuales y control de pagos.</p>
-        <ul><li>1.326 ejercicios con animación y mapa muscular de hombre o mujer</li><li>Planificación por semanas, insignias por tu progreso y «Tu música»</li><li>Web instalable, app Android con notificaciones y modo sin conexión</li></ul>
-        <div class="acts"><a class="btn w" href="https://vytra.fit">Abrir vytra.fit</a><a class="btn o" href="demos/fitcoach/">Probar demo</a></div></div>
-    </article>
-    <article class="pd rv" style="--c:#190E0F;--a:#FF6A2B">
-      <figure><img src="img/inicio/radical.webp" width="1100" height="688" loading="lazy" alt="Página de RADICAL CLUB"></figure>
-      <div class="tx"><div class="hd"><img src="img/apps/radical.webp" width="46" height="46" alt="" loading="lazy"><div><b>RADICAL</b><a class="lv" href="https://radicalapparel.club">En línea en radicalapparel.club</a></div></div>
-        <h3>Red social privada para gimnasios</h3>
-        <p>Retos con video, rankings, rachas, puntos y tienda de ropa integrada.</p>
-        <ul><li>Retos semanales, PRs y temporadas</li><li>Aprobación de miembros y panel de administración</li><li>Tienda RADICAL APPAREL por modelo y talla</li></ul>
-        <div class="acts"><a class="btn w" href="https://radicalapparel.club">Abrir RADICAL</a><a class="btn o" href="demos/radical/">Probar demo</a></div></div>
-    </article>
-    <article class="pd cl rv" style="--c:#EEF1FB;--a:#1877F2">
-      <figure><img src="img/inicio/clickshop.webp" width="1100" height="688" loading="lazy" alt="Tienda en línea Click S&amp;E"></figure>
-      <div class="tx"><div class="hd"><img src="img/apps/clickse.webp" width="46" height="46" alt="" loading="lazy"><div><b>Click S&amp;E</b><a class="lv" href="https://clickshopse.com">En línea en clickshopse.com</a></div></div>
-        <h3>Tienda de tecnología en línea</h3>
-        <p>Hecha con ClickShop: catálogo con ofertas, pedidos por WhatsApp y un panel para administrarlo todo sin tocar código.</p>
-        <ul><li>Catálogo con filtros, variantes y stock</li><li>Pedidos por WhatsApp y seguimiento del pedido</li><li>Panel de administración, banners y campañas</li></ul>
-        <div class="acts"><a class="btn w" href="https://clickshopse.com">Abrir la tienda</a><a class="btn o" href="demos/clickshop/">Probar demo</a></div></div>
-    </article>
-  </div>
-</div></section>
-
-<section class="s svw" id="integraciones"><div class="wrap">
-  <div class="sh"><h2 class="rv">Qué puede hacer Tovel por tu negocio</h2><p class="t rv">Cinco líneas de trabajo. En cada una, algo que ya construimos y puedes abrir.</p></div>
-  <div class="svs">
-    <article class="sv rv"><div><small>Tovel Web</small><h3>Sistemas web, sitios y tiendas</h3></div>
-      <div><p>Paneles, usuarios y roles, bases de datos, reportes y automatizaciones que tu equipo usa todos los días. Y si tu programa actual no hace algo, construimos la pieza que falta.</p><ul><li>Panel de administración con usuarios, roles y login seguro</li><li>Base de datos, reportes y automatizaciones con WhatsApp</li><li>Diseño a medida y adaptable al celular</li></ul></div>
-      <div class="ej"><span>Ya lo hicimos</span><a href="demos/monitor/"><img src="img/apps/monitor.webp" width="28" height="28" alt="" loading="lazy">Monitor de facturas</a><a href="demos/tovelmedical/"><img src="img/apps/tovelmedical.webp" width="28" height="28" alt="" loading="lazy">TovelMedical</a><a href="demos/gestor/"><img src="img/apps/gestor.webp" width="28" height="28" alt="" loading="lazy">Gestor Académico</a><a href="https://clickshopse.com"><img src="img/apps/clickse.webp" width="28" height="28" alt="" loading="lazy">Click S&amp;E</a></div></article>
-    <article class="sv rv"><div><small>Tovel SaaS</small><h3>Productos por licencia</h3></div>
-      <div><p>Software listo para usar, con licencias mensuales o anuales: facturación SRI, entrenadores y comunidades de gimnasio.</p></div>
-      <div class="ej"><span>Ya lo hicimos</span><a href="https://facmit.com"><img src="img/apps/facmit.webp" width="28" height="28" alt="" loading="lazy">Facmit</a><a href="https://vytra.fit"><img src="img/apps/vytrafit.webp" width="28" height="28" alt="" loading="lazy">VYTRAFIT</a><a href="https://radicalapparel.club"><img src="img/apps/radical.webp" width="28" height="28" alt="" loading="lazy">RADICAL</a></div></article>
-    <article class="sv rv"><div><small>Tovel Apps</small><h3>Apps para el celular</h3></div>
-      <div><p>Instalables en iPhone y Android desde el navegador, o nativas cuando hace falta.</p></div>
-      <div class="ej"><span>Ya lo hicimos</span><a href="demos/ahorro/?v=20261216"><img src="img/apps/ahorro.webp" width="28" height="28" alt="" loading="lazy">Ahorro</a><a href="https://vytra.fit"><img src="img/apps/vytrafit.webp" width="28" height="28" alt="" loading="lazy">VYTRAFIT</a></div></article>
-    <article class="sv rv"><div><small>Tovel Cloud</small><h3>Hosting y soporte</h3></div>
-      <div><p>Lo dejamos en línea y lo cuidamos. No te quedas solo con el código.</p><ul><li>Dominio y certificado SSL</li><li>Publicación y respaldos</li><li>Mantenimiento después de la entrega</li></ul></div>
-      <div class="ej"><span>Más detalle</span><a class="tx" href="servicios.html">Ver servicios</a></div></article>
-    <article class="sv rv"><div><small>Tovel Labs</small><h3>Robótica y electrónica</h3></div>
-      <div><p>Prototipos con microcontroladores, sensores y piezas impresas en 3D: casa inteligente, alarma con pantalla, una mini red neuronal y una prótesis de mano.</p></div>
-      <div class="ej"><span>Pruébalo</span><a class="tx" href="labs.html">Abrir Labs</a></div></article>
-  </div>
-</div></section>
-
-<section class="s" id="mas"><div class="wrap">
-  <div class="sh"><h2 class="rv">Más productos para abrir y probar</h2></div>
-  <div class="mps">
-    <a class="mp rv" href="demos/monitor/"><img class="th" src="img/inicio/monitor.webp" width="1100" height="688" loading="lazy" alt="Recorrido del Monitor de facturas"><div><b><img src="img/apps/monitor.webp" width="24" height="24" alt="" loading="lazy">Monitor de facturas</b><small>En producción</small><p>Cada factura nueva llega sola al WhatsApp del cliente, con un portal donde ve todo su historial.</p></div></a>
-    <a class="mp rv" href="demos/tovelmedical/"><img class="th" src="img/inicio/tovelmedical.webp" width="1000" height="624" loading="lazy" alt="Reserva de citas en TovelMedical"><div><b><img src="img/apps/tovelmedical.webp" width="24" height="24" alt="" loading="lazy">TovelMedical</b><small>Demo con recorrido</small><p>Reserva de citas médicas para clínicas y consultorios, con perfiles de administración, doctor y paciente.</p></div></a>
-    <a class="mp rv" href="demos/gestor/"><img class="th" src="img/inicio/gestor.webp" width="1000" height="625" loading="lazy" alt="Gestor Académico"><div><b><img src="img/apps/gestor.webp" width="24" height="24" alt="" loading="lazy">Gestor Académico</b><small>Con demo</small><p>Matrículas, pensiones, notas y asistencia para colegios.</p></div></a>
-    <a class="mp rv" href="demos/ahorro/?v=20261216"><img class="th" src="img/inicio/ahorro.webp?v=20261216c" width="1000" height="625" loading="lazy" alt="App Ahorro"><div><b><img src="img/apps/ahorro.webp" width="24" height="24" alt="" loading="lazy">Ahorro</b><small>Android y iPhone</small><p>Metas en casillas, rachas, logros, widget y metas compartidas. Todo queda en el teléfono.</p></div></a>
-    <a class="mp rv" href="tovel-pdf/"><img class="th" src="img/tovel-pdf/visor.webp" width="1280" height="800" loading="lazy" alt="Tovel PDF"><div><b><img src="img/apps/tovel-pdf.webp" width="24" height="24" alt="" loading="lazy">Tovel PDF</b><small>Versión de prueba para Windows y Mac</small><p>Leer, organizar, anotar, firmar, reducir y proteger PDF. Gratis, sin cuenta y sin internet.</p></div></a>
-    <a class="mp rv" href="tovel-pc-suite/"><img class="th" src="img/inicio/tovel-pc-suite.webp" width="1000" height="625" loading="lazy" alt="Tovel PC Suite"><div><b><img src="img/apps/tovel-pc-suite.webp" width="24" height="24" alt="" loading="lazy">Tovel PC Suite</b><small>En desarrollo, versión 2.3</small><p>Dice qué le pasa a la PC y la arregla: diagnóstico, reparaciones de Windows, limpieza y drivers.</p></div></a>
-  </div>
-  <div class="vt"><a class="btn" href="productos.html">Ver todos los productos</a></div>
-</div></section>
-
-<section class="s" id="demos" style="padding-top:clamp(20px,3vw,40px)">
-  <div class="wrap sh"><span id="catalogo"></span><h2 class="rv">Úsalo antes de hablar con nosotros</h2><p class="t rv">Nada de videos: aquí el software se toca.</p></div>
-  <div class="crs pocas" id="car">
-    <article class="cd act" id="simulador" style="--op:center top"><img src="img/inicio/simulador.webp" width="1100" height="578" loading="lazy" alt="La torre de Tovel en el simulador"><div class="in"><p class="eye">Simulador</p><h3>Recorre la ciudad de Tovel con tu personaje</h3><p>Trabaja en la torre, compra en el Mercadito y arma un robot en el taller.</p><a class="btn w" href="oficina/">Entrar al simulador</a></div></article>
-    <article class="cd" style="--op:center top"><img src="img/inicio/macos.webp" width="1100" height="688" loading="lazy" alt="Escritorio de Tovel OS"><div class="in"><p class="eye">Demo funcional</p><h3>Enciende un escritorio completo en esta página</h3><p>Tovel OS: ventanas, archivos que se guardan, terminal real y 16 aplicaciones.</p><button class="btn w" id="osb" type="button">Encender aquí</button></div></article>
-    <article class="cd"><img src="img/inicio/monitor.webp" width="1100" height="688" loading="lazy" alt="Recorrido guiado de un sistema de Tovel"><div class="in"><p class="eye">Recorridos y demos</p><h3>Mira cada sistema por dentro</h3><p>Facturas por WhatsApp, citas médicas, gestión académica y más, con datos de ejemplo.</p><a class="btn w" href="productos.html">Ver todos los productos</a></div></article>
-  </div>
-  <div class="cn" id="cn"><button type="button" id="cp" aria-label="Anterior"></button><button type="button" id="cx" aria-label="Siguiente"></button></div>
+</div>
+<div class="e3" style="flex: 1 1 460px; min-width: 0; border: 1px solid #FFFFFF33; border-radius: 16px; overflow: hidden; background: #F5F5F7; color: #1D1D1F">
+<div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-bottom: 1px solid #D2D2D7; font: 600 13px/1 var(--f)"><i aria-hidden="true" class="m l" style="margin: 0"></i><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap" id="su">facmit.com</span><span id="se">En línea</span></div>
+<div style="position: relative; aspect-ratio: 1100 / 688">
+<img class="sl on" src="img/inicio/facmit.webp" alt="Facmit en pantalla">
+<img class="sl" loading="lazy" src="img/inicio/fitcoach.webp" alt="VYTRAFIT en pantalla">
+<img class="sl" loading="lazy" src="img/inicio/clickshop.webp" alt="La tienda Click S&amp;E en pantalla">
+<img class="sl" loading="lazy" src="img/inicio/monitor.webp" alt="Monitor de facturas en pantalla">
+</div>
+</div>
+</div>
+<div role="group" aria-label="Qué mostrar en la portada" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 clamp(18px, 4vw, 48px) 26px">
+<button type="button" class="hk on" aria-pressed="true">Facturación<i class="run"></i></button>
+<button type="button" class="hk" aria-pressed="false">Gimnasios<i></i></button>
+<button type="button" class="hk" aria-pressed="false">Tiendas<i></i></button>
+<button type="button" class="hk" aria-pressed="false">A medida<i></i></button>
+<button type="button" class="pz" id="pz" aria-label="Pausar las imágenes"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path id="pzi" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button>
+</div>
 </section>
 
-<section class="pr" id="proceso"><div class="wrap">
-  <div class="sh" id="prh"><h2>Entregas pequeñas.<br>Cero sorpresas</h2><p class="t">Cuatro pasos. El último es el que nos importa: que quede encendido.</p></div>
-  <div class="steps">
-    <div class="st" ><b>01</b><h3>Entender</h3><p>Escuchamos qué necesitas y elegimos la mejor opción para tu presupuesto.</p></div>
-    <div class="st" ><b>02</b><h3>Diseñar</h3><p>Una interfaz simple e intuitiva, aprobada antes de escribir código.</p></div>
-    <div class="st" ><b>03</b><h3>Construir</h3><p>Avances frecuentes para ajustar a tiempo.</p></div>
-    <div class="st" ><b>04</b><h3>Encender</h3><p>Todo probado, en línea y con soporte después de la entrega.</p></div>
-  </div>
-</div></section>
+<div class="cinta" aria-hidden="true"><div><span><img src="img/apps/facmit.webp" alt="" width="26" height="26">Facmit</span><span><img src="img/apps/vytrafit.webp" alt="" width="26" height="26">VYTRAFIT</span><span><img src="img/apps/radical.webp" alt="" width="26" height="26">RADICAL</span><span><img src="img/apps/clickse.webp" alt="" width="26" height="26">Click S&amp;E</span><span><img src="img/apps/monitor.webp" alt="" width="26" height="26">Monitor de facturas</span><span><img src="img/apps/laboratorio.webp" alt="" width="26" height="26">Laboratorio</span><span><img src="img/apps/tovelmedical.webp" alt="" width="26" height="26">TovelMedical</span><span><img src="img/apps/gestor.webp" alt="" width="26" height="26">Gestor Académico</span><span><img src="img/apps/ahorro.webp" alt="" width="26" height="26">Ahorro</span><span><img src="img/apps/tovel-pdf.webp" alt="" width="26" height="26">Tovel PDF</span><span><img src="img/apps/tovel-os.webp" alt="" width="26" height="26">Tovel OS</span><span><img src="img/apps/tovel-pc-suite.webp" alt="" width="26" height="26">Tovel PC Suite</span><span><img src="img/apps/facmit.webp" alt="" width="26" height="26">Facmit</span><span><img src="img/apps/vytrafit.webp" alt="" width="26" height="26">VYTRAFIT</span><span><img src="img/apps/radical.webp" alt="" width="26" height="26">RADICAL</span><span><img src="img/apps/clickse.webp" alt="" width="26" height="26">Click S&amp;E</span><span><img src="img/apps/monitor.webp" alt="" width="26" height="26">Monitor de facturas</span><span><img src="img/apps/laboratorio.webp" alt="" width="26" height="26">Laboratorio</span><span><img src="img/apps/tovelmedical.webp" alt="" width="26" height="26">TovelMedical</span><span><img src="img/apps/gestor.webp" alt="" width="26" height="26">Gestor Académico</span><span><img src="img/apps/ahorro.webp" alt="" width="26" height="26">Ahorro</span><span><img src="img/apps/tovel-pdf.webp" alt="" width="26" height="26">Tovel PDF</span><span><img src="img/apps/tovel-os.webp" alt="" width="26" height="26">Tovel OS</span><span><img src="img/apps/tovel-pc-suite.webp" alt="" width="26" height="26">Tovel PC Suite</span></div></div>
 
-<section class="s" id="planes" style="z-index:3"><div class="wrap">
-  <div class="sh"><h2 class="rv">Elige por dónde empezar</h2><p class="t rv">Cada proyecto se cotiza según lo que necesitas.</p></div>
-  <div class="plans">
-    <article class="pn rv"><span class="tg">Para empezar</span><h3>Sitio web</h3><p>Negocios y profesionales que necesitan presencia en internet.</p><ul><li>Diseño a medida y adaptable al celular</li><li>Hasta 5 secciones</li><li>Botón de WhatsApp y formulario</li><li>Dominio, SSL y publicación</li></ul><a class="btn" href="#contacto" data-need="Sitio web">Cotizar</a></article>
-    <article class="pn hot rv"><span class="tg">El más completo</span><h3>Sistema a medida</h3><p>Empresas que quieren automatizar su trabajo diario.</p><ul><li>Panel de administración</li><li>Usuarios, roles y login seguro</li><li>Base de datos y reportes</li><li>Automatizaciones y WhatsApp</li><li>Hosting y soporte con Tovel Cloud</li></ul><a class="btn p" href="#contacto" data-need="Sistema a medida">Cotizar</a></article>
-    <article class="pn rv"><span class="tg">Tovel Labs</span><h3>Prototipo electrónico</h3><p>Ideas de robótica, IoT o domótica que quieres ver funcionando.</p><ul><li>Diseño del circuito</li><li>Programación del microcontrolador</li><li>Piezas impresas en 3D</li><li>Conexión con app o web</li></ul><a class="btn" href="#contacto" data-need="Prototipo electrónico">Cotizar</a></article>
-  </div>
-</div></section>
+<dl class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px 20px; margin: 0; padding: 40px 6px">
+<div><dt style="font: 700 clamp(34px, 5.6vw, 52px)/1.08 var(--f); letter-spacing: -0.03em"><span class="cnt" data-to="10">10</span>+</dt><dd style="margin: 6px 0 0; font: 500 15px/1.35 var(--f)">sistemas construidos desde cero</dd></div>
+<div><dt style="font: 700 clamp(34px, 5.6vw, 52px)/1.08 var(--f); letter-spacing: -0.03em"><span class="cnt" data-to="5">5</span></dt><dd style="margin: 6px 0 0; font: 500 15px/1.35 var(--f)">sistemas en producción</dd></div>
+<div><dt style="font: 700 clamp(34px, 5.6vw, 52px)/1.08 var(--f); letter-spacing: -0.03em"><span class="cnt" data-to="5">5</span></dt><dd style="margin: 6px 0 0; font: 500 15px/1.35 var(--f)">líneas de trabajo</dd></div>
+<div><dt style="font: 700 clamp(34px, 5.6vw, 52px)/1.08 var(--f); letter-spacing: -0.03em"><span class="cnt" data-to="6">6</span></dt><dd style="margin: 6px 0 0; font: 500 15px/1.35 var(--f)">años de oficio programando</dd></div>
+</dl>
 
-<section class="s" id="estudio" style="padding-top:0;z-index:3"><div class="wrap fo">
-  <figure class="rv"><img src="img/inicio/fundador.webp" width="560" height="560" loading="lazy" alt="Andersson Toapanta, fundador de Tovel"><figcaption>Fundador de Tovel</figcaption></figure>
-  <div class="rv"><p class="eye">Fundador de Tovel</p><h2><em>TO</em>apanta + <em>VEL</em>ez. Así nace Tovel</h2>
-    <p class="t">Andersson Toapanta es tecnólogo en Desarrollo de Software, certificado por Cisco en redes y Linux, e integrante de IEEE Robotics and Automation Society. Cada sistema lleva su firma: Desarrollado por A.T.</p>
-    <div class="tags"><span>IEEE RAS</span><span>Cisco CCNA</span><span>Linux</span><span>UDLA 3D</span><span>P4H</span></div>
-    <a class="btn" href="desarrollador/">Ver perfil completo</a>
-  </div>
-</div></section>
+<span id="soluciones"></span>
+<section id="lineas" class="rv" style="padding: 44px 0 64px; border-top: 1px solid #D2D2D7">
+<h2 style="margin: 0; max-width: 16em; font: 700 clamp(29px, 5vw, 44px)/1.08 var(--f); letter-spacing: -0.03em">Qué puede hacer Tovel por tu negocio</h2>
+<p style="margin: 14px 0 0; max-width: 36em; font-size: 19px; line-height: 1.55">Cinco líneas de trabajo. En cada una hay algo que ya construimos y puedes abrir.</p>
+<div class="lin" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px; margin-top: 34px">
+<article style="background: #F5F5F7"><h3 style="margin: 0; font: 700 clamp(26px, 3.4vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Tovel Web</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5">Sistemas web, sitios y tiendas, con paneles, usuarios, roles y reportes que tu equipo usa todos los días.</p><p style="margin: auto 0 0; padding-top: 22px; font: 700 13px/1 var(--f)">Ya lo hicimos</p><ul class="hechos"><li><img src="img/apps/monitor.webp" alt="" loading="lazy" width="26" height="26">Monitor de facturas</li><li><img src="img/apps/tovelmedical.webp" alt="" loading="lazy" width="26" height="26">TovelMedical</li><li><img src="img/apps/gestor.webp" alt="" loading="lazy" width="26" height="26">Gestor Académico</li><li><img src="img/apps/clickse.webp" alt="" loading="lazy" width="26" height="26">Click S&amp;E</li></ul></article>
+<article style="background: #F5F5F7"><h3 style="margin: 0; font: 700 clamp(26px, 3.4vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Tovel SaaS</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5">Productos por licencia, mensual o anual: listos para usar desde el primer día.</p><p style="margin: auto 0 0; padding-top: 22px; font: 700 13px/1 var(--f)">Ya lo hicimos</p><ul class="hechos"><li><img src="img/apps/facmit.webp" alt="" loading="lazy" width="26" height="26">Facmit</li><li><img src="img/apps/vytrafit.webp" alt="" loading="lazy" width="26" height="26">VYTRAFIT</li><li><img src="img/apps/radical.webp" alt="" loading="lazy" width="26" height="26">RADICAL</li></ul></article>
+<article style="background: #F5F5F7"><h3 style="margin: 0; font: 700 clamp(26px, 3.4vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Tovel Apps</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5">Apps para el celular: instalables desde el navegador en iPhone y Android, o nativas cuando hace falta.</p><p style="margin: auto 0 0; padding-top: 22px; font: 700 13px/1 var(--f)">Ya lo hicimos</p><ul class="hechos"><li><img src="img/apps/ahorro.webp" alt="" loading="lazy" width="26" height="26">Ahorro</li><li><img src="img/apps/vytrafit.webp" alt="" loading="lazy" width="26" height="26">VYTRAFIT</li></ul></article>
+<article style="background: #F5F5F7"><h3 style="margin: 0; font: 700 clamp(26px, 3.4vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Tovel Cloud</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5">Hosting y soporte: lo dejamos en línea y lo cuidamos. No te quedas solo con el código.</p><p style="margin: auto 0 0; padding-top: 22px; font: 700 13px/1 var(--f)">Incluye</p><ul class="hechos"><li class="st">Dominio y SSL</li><li class="st">Publicación y respaldos</li><li class="st">Mantenimiento</li></ul></article>
+<article style="background: #F5F5F7"><h3 style="margin: 0; font: 700 clamp(26px, 3.4vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Tovel Labs</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5">Robótica y electrónica: prototipos con microcontroladores, sensores y piezas impresas en 3D.</p><p style="margin: auto 0 0; padding-top: 22px; font: 700 13px/1 var(--f)">Ya lo hicimos</p><ul class="hechos"><li class="st">Casa inteligente</li><li class="st">Alarma con pantalla</li><li class="st">Mini red neuronal</li><li class="st">Prótesis de mano</li></ul></article>
+</div>
+</section>
+
+<span id="demos"></span><span id="simulador"></span>
+<section id="probar" class="rv" style="padding: 56px 0 64px; border-top: 1px solid #D2D2D7">
+<h2 style="margin: 0; font: 700 clamp(29px, 5vw, 44px)/1.08 var(--f); letter-spacing: -0.03em">Úsalo antes de hablar con nosotros</h2>
+<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.55">Nada de videos: aquí el software se toca.</p>
+<div style="display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; gap: 28px 56px; margin-top: 44px">
+<div style="flex: 1 1 440px; min-width: 0; border: 1px solid #D2D2D7; border-radius: 20px; overflow: hidden; background: #F5F5F7"><img loading="lazy" src="img/inicio/simulador.webp" alt="El simulador de la ciudad de Tovel" style="display: block; width: 100%; height: auto"></div>
+<div style="flex: 1 1 320px; min-width: 0"><p style="margin: 0; font: 700 13px/1 var(--f)"><span style="display: inline-block; padding: 5px 8px; border-radius: 6px; background: #F5F5F7">Simulador</span></p><h3 style="margin: 14px 0 0; font: 700 clamp(24px, 3.6vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Recorre la ciudad de Tovel con tu personaje</h3><p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55">Trabaja en la torre, compra en el Mercadito y arma un robot en el taller.</p><a href="oficina/" style="display: inline-flex; align-items: center; height: 48px; margin-top: 20px; padding: 0 22px; border: 1px solid #1D1D1F; border-radius: 24px; font: 700 15px/1 var(--f)">Entrar al simulador</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: 28px 56px; margin-top: 44px">
+<div style="flex: 1 1 440px; min-width: 0; border: 1px solid #D2D2D7; border-radius: 20px; overflow: hidden; background: #F5F5F7"><img loading="lazy" src="img/inicio/macos.webp" alt="Tovel OS, un escritorio dentro de la página" style="display: block; width: 100%; height: auto"></div>
+<div style="flex: 1 1 320px; min-width: 0"><p style="margin: 0; font: 700 13px/1 var(--f)"><span style="display: inline-block; padding: 5px 8px; border-radius: 6px; background: #F5F5F7">Tovel OS</span></p><h3 style="margin: 14px 0 0; font: 700 clamp(24px, 3.6vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Enciende un escritorio completo en esta página</h3><p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55">Ventanas, archivos que se guardan, terminal real y 16 aplicaciones.</p><a href="demos/macos/" style="display: inline-flex; align-items: center; height: 48px; margin-top: 20px; padding: 0 22px; border: 1px solid #1D1D1F; border-radius: 24px; font: 700 15px/1 var(--f)">Encender aquí</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; gap: 28px 56px; margin-top: 44px">
+<div style="flex: 1 1 440px; min-width: 0; border: 1px solid #D2D2D7; border-radius: 20px; overflow: hidden; background: #F5F5F7"><img loading="lazy" src="img/inicio/tovelmedical.webp" alt="El recorrido de TovelMedical" style="display: block; width: 100%; height: auto"></div>
+<div style="flex: 1 1 320px; min-width: 0"><p style="margin: 0; font: 700 13px/1 var(--f)"><span style="display: inline-block; padding: 5px 8px; border-radius: 6px; background: #F5F5F7">Recorridos y demos</span></p><h3 style="margin: 14px 0 0; font: 700 clamp(24px, 3.6vw, 32px)/1.08 var(--f); letter-spacing: -0.03em">Mira cada sistema por dentro</h3><p style="margin: 12px 0 0; font-size: 18px; line-height: 1.55">Facturas por WhatsApp, citas médicas, gestión académica y más, con datos de ejemplo.</p><a href="productos.html" style="display: inline-flex; align-items: center; height: 48px; margin-top: 20px; padding: 0 22px; border: 1px solid #1D1D1F; border-radius: 24px; font: 700 15px/1 var(--f)">Ver todos los productos</a></div>
+</div>
+</section>
+
+<span id="produccion"></span><span id="catalogo"></span>
+<section class="rv" id="prods" style="margin: 0 calc(50% - 50vw + 8px); padding: clamp(40px, 6vw, 64px) 0 clamp(44px, 6vw, 72px); border-radius: 32px; background: #000000; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 32px">
+<div><h2 style="margin: 0; font: 700 clamp(29px, 5vw, 44px)/1.08 var(--f); letter-spacing: -0.03em">Hechos por Tovel, usados por negocios reales</h2><p style="margin: 14px 0 0; font-size: 19px; line-height: 1.55; color: #A1A1A6">La biblioteca de Tovel. Ábrelos y míralos funcionar.</p></div>
+<a href="productos.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 24px; background: #FFFFFF; color: #1D1D1F; font: 700 15px/1 var(--f)">Ver los 12 productos</a>
+</div>
+<div class="osc" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 16px; margin-top: 34px">
+<a class="pc" href="https://facmit.com"><img class="cp" src="img/inicio/facmit.webp" alt="Facmit en pantalla" loading="lazy" width="1100" height="688"><div class="pt"><img src="img/apps/facmit.webp" alt="" loading="lazy" width="44" height="44"><div><h3>Facmit</h3><p><i aria-hidden="true" class="m l"></i>En línea · facmit.com</p></div></div><p class="pd">Facturación electrónica SRI para Ecuador. Factura aunque se vaya el internet.</p></a>
+<a class="pc" href="https://vytra.fit"><img class="cp" src="img/inicio/fitcoach.webp" alt="VYTRAFIT en pantalla" loading="lazy" width="1100" height="688"><div class="pt"><img src="img/apps/vytrafit.webp" alt="" loading="lazy" width="44" height="44"><div><h3>VYTRAFIT</h3><p><i aria-hidden="true" class="m l"></i>En línea · vytra.fit</p></div></div><p class="pd">La plataforma para entrenadores y sus clientes, cada coach con su marca.</p></a>
+<a class="pc" href="https://radicalapparel.club"><img class="cp" src="img/inicio/radical.webp" alt="RADICAL en pantalla" loading="lazy" width="1100" height="688"><div class="pt"><img src="img/apps/radical.webp" alt="" loading="lazy" width="44" height="44"><div><h3>RADICAL</h3><p><i aria-hidden="true" class="m l"></i>En línea · radicalapparel.club</p></div></div><p class="pd">Red social privada para gimnasios: retos con video, rankings y tienda.</p></a>
+<a class="pc" href="https://clickshopse.com"><img class="cp" src="img/inicio/clickshop.webp" alt="Click S&amp;E en pantalla" loading="lazy" width="1100" height="688"><div class="pt"><img src="img/apps/clickse.webp" alt="" loading="lazy" width="44" height="44"><div><h3>Click S&amp;E</h3><p><i aria-hidden="true" class="m l"></i>En línea · clickshopse.com</p></div></div><p class="pd">Tienda de tecnología en línea, con pedidos por WhatsApp y panel propio.</p></a>
+<a class="pc" href="tovel-pdf/"><img class="cp" src="img/tovel-pdf/visor.webp" alt="Tovel PDF en pantalla" loading="lazy" width="1100" height="688"><div class="pt"><img src="img/apps/tovel-pdf.webp" alt="" loading="lazy" width="44" height="44"><div><h3>Tovel PDF</h3><p><i aria-hidden="true" class="m d"></i>Versión de prueba para Windows y Mac</p></div></div><p class="pd">Leer, organizar, anotar, firmar y proteger PDF. Gratis, sin cuenta y sin internet.</p></a>
+<a class="pc" href="tovel-pc-suite/"><img class="cp" src="img/inicio/tovel-pc-suite.webp" alt="Tovel PC Suite en pantalla" loading="lazy" width="1100" height="688"><div class="pt"><img src="img/apps/tovel-pc-suite.webp" alt="" loading="lazy" width="44" height="44"><div><h3>Tovel PC Suite</h3><p><i aria-hidden="true" class="m"></i>En desarrollo, versión 2.3</p></div></div><p class="pd">Dice qué le pasa a la PC y la arregla: diagnóstico, reparaciones y limpieza.</p></a>
+</div>
+</div>
+</section>
+
+<section class="rv" id="proceso" style="padding: 72px 0 64px">
+<h2 style="margin: 0; font: 700 clamp(29px, 5vw, 44px)/1.08 var(--f); letter-spacing: -0.03em">Entregas pequeñas. Cero sorpresas</h2>
+<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.55">Cuatro pasos. El último es el que nos importa: que quede encendido.</p>
+<ol style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none">
+<li style="display: flex; flex-direction: column; min-height: 170px; padding: 22px; border: 1px solid #D2D2D7; border-radius: 18px; box-sizing: border-box; background: #F5F5F7"><span style="font: 600 13px/1 var(--f)">Paso 1 de 4</span><h3 style="margin: auto 0 0; padding-top: 28px; font: 700 clamp(24px, 3.4vw, 30px)/1.08 var(--f); letter-spacing: -0.03em">Entender</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.45">Escuchamos qué necesitas y elegimos la mejor opción para tu presupuesto.</p></li>
+<li style="display: flex; flex-direction: column; min-height: 170px; padding: 22px; border: 1px solid #D2D2D7; border-radius: 18px; box-sizing: border-box; background: #F5F5F7"><span style="font: 600 13px/1 var(--f)">Paso 2 de 4</span><h3 style="margin: auto 0 0; padding-top: 28px; font: 700 clamp(24px, 3.4vw, 30px)/1.08 var(--f); letter-spacing: -0.03em">Diseñar</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.45">Una interfaz simple e intuitiva, aprobada antes de escribir código.</p></li>
+<li style="display: flex; flex-direction: column; min-height: 170px; padding: 22px; border: 1px solid #D2D2D7; border-radius: 18px; box-sizing: border-box; background: #F5F5F7"><span style="font: 600 13px/1 var(--f)">Paso 3 de 4</span><h3 style="margin: auto 0 0; padding-top: 28px; font: 700 clamp(24px, 3.4vw, 30px)/1.08 var(--f); letter-spacing: -0.03em">Construir</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.45">Avances frecuentes para ajustar a tiempo.</p></li>
+<li style="display: flex; flex-direction: column; min-height: 170px; padding: 22px; border: 1px solid #D2D2D7; border-radius: 18px; box-sizing: border-box; background: #F2542D"><span style="font: 600 13px/1 var(--f)">Paso 4 de 4</span><h3 style="margin: auto 0 0; padding-top: 28px; font: 700 clamp(24px, 3.4vw, 30px)/1.08 var(--f); letter-spacing: -0.03em">Encender</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.45">Todo probado, en línea y con soporte después de la entrega.</p></li>
+</ol>
+</section>
+
+<section class="rv" id="planes" style="padding: 56px 0 64px; border-top: 1px solid #D2D2D7">
+<h2 style="margin: 0; font: 700 clamp(29px, 5vw, 44px)/1.08 var(--f); letter-spacing: -0.03em">Elige por dónde empezar</h2>
+<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.55">Cada proyecto se cotiza según lo que necesitas.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px; margin-top: 32px">
+<article style="display: flex; flex-direction: column; padding: 28px; border: 1px solid #D2D2D7; border-radius: 22px; box-sizing: border-box; background: #F5F5F7; color: #1D1D1F"><p style="margin: 0; font: 700 13px/1 var(--f)"><span style="display: inline-block; padding: 5px 8px; border-radius: 6px; background: #E8E8ED; color: #1D1D1F">Para empezar</span></p><h3 style="margin: 16px 0 0; font: 700 clamp(24px, 3.4vw, 30px)/1.08 var(--f); letter-spacing: -0.03em">Sitio web</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: #6E6E73">Negocios y profesionales que necesitan presencia en internet.</p><ul class="ok" style="margin: 18px 0 24px; padding: 0; list-style: none; display: grid; gap: 9px; font: 500 15px/1.35 var(--f)"><li>Diseño a medida y adaptable al celular</li><li>Hasta 5 secciones</li><li>Botón de WhatsApp y formulario</li><li>Dominio, SSL y publicación</li></ul><a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; margin-top: auto; border-radius: 24px; background: transparent; border: 1px solid #1D1D1F; color: #1D1D1F; font: 700 15px/1 var(--f)">Cotizar</a></article>
+<article style="display: flex; flex-direction: column; padding: 28px; border: 1px solid #D2D2D7; border-radius: 22px; box-sizing: border-box; background: #000000; color: #FFFFFF"><p style="margin: 0; font: 700 13px/1 var(--f)"><span style="display: inline-block; padding: 5px 8px; border-radius: 6px; background: #F2542D; color: #1D1D1F">El más completo</span></p><h3 style="margin: 16px 0 0; font: 700 clamp(24px, 3.4vw, 30px)/1.08 var(--f); letter-spacing: -0.03em">Sistema a medida</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: #A1A1A6">Empresas que quieren automatizar su trabajo diario.</p><ul class="ok" style="margin: 18px 0 24px; padding: 0; list-style: none; display: grid; gap: 9px; font: 500 15px/1.35 var(--f)"><li>Panel de administración</li><li>Usuarios, roles y login seguro</li><li>Base de datos y reportes</li><li>Automatizaciones y WhatsApp</li><li>Hosting y soporte con Tovel Cloud</li></ul><a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; margin-top: auto; border-radius: 24px; background: #F2542D; border: 2px solid #F2542D; color: #1D1D1F; font: 700 15px/1 var(--f)">Cotizar</a></article>
+<article style="display: flex; flex-direction: column; padding: 28px; border: 1px solid #D2D2D7; border-radius: 22px; box-sizing: border-box; background: #F5F5F7; color: #1D1D1F"><p style="margin: 0; font: 700 13px/1 var(--f)"><span style="display: inline-block; padding: 5px 8px; border-radius: 6px; background: #E8E8ED; color: #1D1D1F">Tovel Labs</span></p><h3 style="margin: 16px 0 0; font: 700 clamp(24px, 3.4vw, 30px)/1.08 var(--f); letter-spacing: -0.03em">Prototipo electrónico</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: #6E6E73">Ideas de robótica, IoT o domótica que quieres ver funcionando.</p><ul class="ok" style="margin: 18px 0 24px; padding: 0; list-style: none; display: grid; gap: 9px; font: 500 15px/1.35 var(--f)"><li>Diseño del circuito</li><li>Programación del microcontrolador</li><li>Piezas impresas en 3D</li><li>Conexión con app o web</li></ul><a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; margin-top: auto; border-radius: 24px; background: transparent; border: 1px solid #1D1D1F; color: #1D1D1F; font: 700 15px/1 var(--f)">Cotizar</a></article>
+</div>
+</section>
+
+<section class="rv" id="estudio" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; padding: 56px 0 64px; border-top: 1px solid #D2D2D7">
+<img loading="lazy" src="img/inicio/fundador.webp" alt="Andersson Toapanta, fundador de Tovel" style="flex: 0 0 180px; width: 180px; height: 220px; object-fit: cover; border: 1px solid #D2D2D7; border-radius: 20px">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0; font: 600 14px/1 var(--f); color: #6E6E73">Fundador de Tovel</p>
+<h2 style="margin: 12px 0 0; font: 700 clamp(29px, 5vw, 44px)/1.08 var(--f); letter-spacing: -0.03em"><span style="color: #C2360F">TO</span>apanta + <span style="color: #C2360F">VEL</span>ez. Así nace Tovel</h2>
+<p style="margin: 14px 0 0; max-width: 38em; font-size: 18px; line-height: 1.55">Andersson Toapanta es tecnólogo en Desarrollo de Software, certificado por Cisco en redes y Linux, e integrante de IEEE Robotics and Automation Society. Cada sistema lleva su firma: Desarrollado por A.T.</p>
+<ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; font: 600 13px/1 var(--f)"><li style="padding: 9px 12px; border: 1px solid #D2D2D7; border-radius: 18px">IEEE RAS</li><li style="padding: 9px 12px; border: 1px solid #D2D2D7; border-radius: 18px">Cisco CCNA</li><li style="padding: 9px 12px; border: 1px solid #D2D2D7; border-radius: 18px">Linux</li><li style="padding: 9px 12px; border: 1px solid #D2D2D7; border-radius: 18px">UDLA 3D</li><li style="padding: 9px 12px; border: 1px solid #D2D2D7; border-radius: 18px">P4H</li></ul>
+<a href="desarrollador/" style="display: inline-flex; align-items: center; height: 48px; margin-top: 20px; padding: 0 22px; border: 1px solid #1D1D1F; border-radius: 24px; font: 700 15px/1 var(--f)">Ver perfil completo</a>
+</div>
+</section>
+
+<section id="contacto" class="rv" style="padding: clamp(30px, 5vw, 56px) clamp(18px, 4vw, 48px); border-radius: 28px; background: #F5F5F7; color: #1D1D1F">
+<h2 style="margin: 0; max-width: 14em; font: 700 clamp(34px, 5.6vw, 52px)/1.08 var(--f); letter-spacing: -0.03em">Todo empieza con una conversación</h2>
+<p style="margin: 14px 0 0; max-width: 34em; font-size: 19px; line-height: 1.55">Elige qué necesitas y te abrimos WhatsApp con el mensaje listo. Te respondemos el mismo día.</p>
+<div role="group" aria-label="Qué necesitas" id="need" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px">
+
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; font: 700 16px/1 var(--f)">
+<a href="https://wa.me/593959133066?text=Hola%20Tovel." id="wa" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 8px 26px; border-radius: 26px; box-sizing: border-box; background: #F2542D; color: #1D1D1F">Escribir por WhatsApp</a>
+<a href="contacto.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 26px; border: 1px solid #1D1D1F">Formulario y correo</a>
+</div>
+<p style="margin: 22px 0 0; font: 600 14px/1.4 var(--f)">WhatsApp +593 959 133 066 · Quito, Ecuador</p>
+</section>
+
 </main>
+<footer id="pie" style="padding: 56px 0 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px 32px">
+<div><p style="margin: 0; font: 700 34px/1 var(--f); letter-spacing: -0.02em">tovel<span style="color: #C2360F">.</span></p><p style="margin: 12px 0 0; max-width: 18em; font-size: 16px; line-height: 1.5">Software que enciende tu negocio. Quito, Ecuador.</p></div>
+<nav aria-label="Tovel" style="display: grid; gap: 12px; align-content: start; font: 500 15px/1.2 var(--f)"><b style="font-weight: 700">Tovel</b><a href="#top">Inicio</a><a href="servicios.html">Servicios</a><a href="productos.html">Todos los productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a></nav>
+<nav aria-label="En producción" style="display: grid; gap: 12px; align-content: start; font: 500 15px/1.2 var(--f)"><b style="font-weight: 700">En producción</b><a href="https://facmit.com">Facmit</a><a href="https://vytra.fit">VYTRAFIT</a><a href="https://radicalapparel.club">RADICAL</a><a href="https://clickshopse.com">Click S&amp;E</a></nav>
+<nav aria-label="El desarrollador" style="display: grid; gap: 12px; align-content: start; font: 500 15px/1.2 var(--f)"><b style="font-weight: 700">El desarrollador</b><a href="desarrollador/">Perfil</a><a href="https://github.com/AnderssonT-var">GitHub</a><a href="#contacto">Contacto</a></nav>
+</div>
+<p style="margin: 40px 0 0; padding-top: 18px; border-top: 1px solid #D2D2D7; font: 600 14px/1.4 var(--f)">© 2026 Tovel · Quito, Ecuador · Desarrollado por A.T.</p>
+</footer>
 
-<section class="ct" id="contacto" style="z-index:3"><div class="ctc">
-  <h2 class="rv">Todo empieza con una conversación</h2>
-  <p class="rv">Elige qué necesitas y te abrimos WhatsApp con el mensaje listo. Te respondemos el mismo día.</p>
-  <div class="need" id="need" role="group" aria-label="Qué necesitas"></div>
-  <div class="cta"><a class="btn k" id="wa" href="https://wa.me/593959133066" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn" href="contacto.html">Formulario y correo</a></div>
-  <small>WhatsApp +593 959 133 066 · Quito, Ecuador</small>
-</div></section>
+</div>
+</div>
+<script>
+/* Tovel — comportamiento del inicio nuevo. Cada bloque actúa solo si su pieza existe. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<footer style="z-index:3"><div class="wrap">
-  <div class="fas">
-    <details class="fa"><summary>Tovel</summary><div><a href="#top">Inicio</a><a href="servicios.html">Servicios</a><a href="productos.html">Todos los productos</a><a href="labs.html">Labs</a><a href="oficina/">Simulador</a></div></details>
-    <details class="fa"><summary>En producción</summary><div><a href="https://facmit.com">Facmit</a><a href="https://vytra.fit">VYTRAFIT</a><a href="https://radicalapparel.club">RADICAL</a><a href="https://clickshopse.com">Click S&amp;E</a></div></details>
-    <details class="fa"><summary>El desarrollador</summary><div><a href="desarrollador/">Perfil</a><a href="https://github.com/AnderssonT-var">GitHub</a><a href="contacto.html">Contacto</a></div></details>
-  </div>
-  <div class="fb"><span>© 2026 Tovel · Quito, Ecuador</span><span>Desarrollado por <a href="desarrollador/" style="text-decoration:none"><b>A.T.</b></a></span></div>
-</div><span class="gw" id="gw" aria-hidden="true">tovel<i>.</i></span></footer>
+/* menú del celular y rejilla de productos */
+const mb=$('mb'),menu=$('menu'),gd=$('gd'),apps=$('apps'),velo=$('velo');
+const setApps=o=>{apps.classList.toggle('open',o);velo.classList.toggle('open',o);gd.setAttribute('aria-expanded',o)};
+const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.body.style.overflow=o?'hidden':'';if(o)setApps(false)};
+mb.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+gd.addEventListener('click',()=>setApps(!apps.classList.contains('open')));
+velo.addEventListener('click',()=>setApps(false));
+apps.addEventListener('keydown',e=>{if(e.key==='Escape'){setApps(false);gd.focus()}});
+menu.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);mb.focus()}});
+addEventListener('resize',()=>{if(innerWidth>=960)setMenu(false)});
 
-<dialog class="os" id="osd" aria-label="Tovel OS"><button type="button" id="osc">Cerrar</button></dialog>
+/* portada: cambia sola entre lo que hace Tovel */
+const hero=$('hero'),tabs=$$('#hero .hk'),sls=$$('#hero .sl'),pz=$('pz');
+const S=[['Facmit','Facturación electrónica SRI para Ecuador. Factura aunque se vaya el internet.','facmit.com','En línea'],
+ ['VYTRAFIT','La plataforma para entrenadores y sus clientes: cada coach con su marca, sus rutinas y su control de pagos.','vytra.fit','En línea'],
+ ['Click S&E','Tienda de tecnología en línea, con catálogo, pedidos por WhatsApp y un panel para administrarlo todo.','clickshopse.com','En línea'],
+ ['Monitor de facturas','Hecho para un cliente: cada factura nueva llega sola al WhatsApp, con un portal donde ve todo su historial.','Monitor de facturas','En producción']];
+let cur=0,pau=quieto;
+function pinta(){
+  hero.className='hero h'+cur;
+  tabs.forEach((b,k)=>{const on=k===cur,i=b.querySelector('i');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);i.className='';if(on){void i.offsetWidth;i.className='run'+(pau?' pau':'')}});
+  sls.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  $('sn').textContent=S[cur][0]+'.';$('sd').textContent=S[cur][1];$('su').textContent=S[cur][2];$('se').textContent=S[cur][3];
+  $('pzi').setAttribute('d',pau?'M3 1l9 6-9 6z':'M2 1h3.5v12H2zM8.5 1H12v12H8.5z');pz.setAttribute('aria-label',pau?'Reanudar las imágenes':'Pausar las imágenes');
+}
+tabs.forEach((b,k)=>{b.addEventListener('click',()=>{cur=k;pinta()});b.querySelector('i').addEventListener('animationend',()=>{cur=(cur+1)%S.length;pinta()})});
+pz.addEventListener('click',()=>{pau=!pau;pinta()});
+pinta();
 
-<script src="assets/sitio.js?v=20261225a"></script>
+/* números que suben al verse */
+const cnts=$$('.cnt');
+if(!quieto&&cnts.length&&'IntersectionObserver' in window){
+  cnts.forEach(c=>c.textContent='0');
+  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+    cnts.forEach(c=>{const to=+c.dataset.to,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1200);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.4});
+  io.observe(cnts[0]);
+}
+
+/* contacto: mensaje listo para WhatsApp */
+const need=$('need'),wa=$('wa');
+if(need&&wa){
+  const N=['Sistema a medida','Automatización o integración','Sitio web','Facmit SRI','VYTRAFIT','RADICAL','Hosting y mantenimiento','Prototipo electrónico','Otro proyecto'];
+  N.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='nd';b.textContent=n;b.setAttribute('aria-pressed','false');need.appendChild(b)});
+  need.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...need.children].forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    wa.href='https://wa.me/593959133066?text='+encodeURIComponent('Hola Tovel, me interesa: '+b.textContent+'.');wa.textContent='Escribir por WhatsApp: '+b.textContent});
+  /* un enlace con ?plan=… llega con esa opción ya elegida */
+  const q=new URLSearchParams(location.search).get('plan'),bq=q&&[...need.children].find(x=>x.textContent===q);if(bq)bq.click();
+}
+})();
+
+</script>
+<script>
+/* Tovel — opción más animada. Todo esto se apaga solo si la persona pidió menos movimiento. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,fino=matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* el titular entra palabra por palabra */
+const h1=document.querySelector('#hero h1');
+if(h1){const ws=h1.textContent.trim().split(/\s+/);h1.classList.remove('e0');h1.setAttribute('aria-label',ws.join(' '));
+  h1.innerHTML=ws.map((w,i)=>`<span class="w" aria-hidden="true"><span style="animation-delay:${.5+i*.09}s">${w}</span></span>`).join(' ')}
+
+/* aparición por tandas: cada rejilla entra pieza por pieza */
+$$('section.rv [style*="display: grid"], section.rv ol').forEach(g=>{g.classList.add('stg');[...g.children].forEach((c,i)=>c.style.setProperty('--i',i))});
+$$('.hechos').forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--i',i))});
+$$('#apps a').forEach((a,i)=>a.style.setProperty('--i',i));
+const osc=$('prods');if(osc){osc.classList.remove('rv');osc.classList.add('in','crece');setTimeout(()=>osc.querySelectorAll('.stg').forEach(g=>g.classList.add('ya')),1500)}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>el.querySelectorAll('.stg,.hechos').forEach(g=>g.classList.add('ya')),2800)}}),{rootMargin:'0px 0px -12% 0px'});$$('.rv').forEach(el=>io.observe(el))}
+else $$('.rv').forEach(el=>el.classList.add('in'));
+
+/* portada: el color nuevo se riega como tinta desde la pestaña que tocas */
+const hero=$('hero'),gota=$('gota'),COL=['#1F3A5F','#BFE3CF','#F2C14E','#BFE0E8'];
+if(hero&&gota&&!quieto&&gota.animate){let ant=0,anim=null;
+  new MutationObserver(()=>{const m=/h(\d)/.exec(hero.className),k=m?+m[1]:0;if(k===ant)return;
+    const b=hero.querySelectorAll('.hk')[k].getBoundingClientRect(),r=hero.getBoundingClientRect(),x=b.left+b.width/2-r.left,y=b.top+b.height/2-r.top,R=Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+20;
+    if(anim)anim.cancel();hero.style.backgroundColor=COL[ant];gota.style.background=COL[k];ant=k;
+    anim=gota.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:750,easing:'cubic-bezier(.3,.6,.2,1)',fill:'forwards'});
+    anim.onfinish=()=>{hero.style.backgroundColor='';anim.cancel();anim=null}}).observe(hero,{attributes:true,attributeFilter:['class']})}
+
+/* la captura flota y sigue al cursor */
+const cap=document.querySelector('#hero .e3');
+if(cap&&!quieto){cap.addEventListener('animationend',e=>{if(e.target!==cap)return;cap.classList.remove('e3');cap.classList.add('flo')},{once:true});
+  if(fino){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cap.style.setProperty('--rx',(-y*7).toFixed(2)+'deg');cap.style.setProperty('--ry',(x*9).toFixed(2)+'deg')});
+    hero.addEventListener('pointerleave',()=>{cap.style.setProperty('--rx','0deg');cap.style.setProperty('--ry','0deg')})}}
+
+/* barra: avance de lectura y sombra al bajar; bloque oscuro que crece al entrar */
+const bar=document.querySelector('.bar'),prog=$('prog');let pend=false;
+function alBajar(){pend=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  if(bar)bar.classList.toggle('pg',y>12);if(prog)prog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+  if(osc&&!quieto){const r=osc.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.75)));osc.style.transform='scale('+(.9+.1*p).toFixed(4)+')';osc.style.opacity=(.35+.65*p).toFixed(3)}}
+addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(alBajar)}},{passive:true});addEventListener('resize',alBajar);alBajar();
+
+/* contacto: la opción elegida salta y el botón responde */
+const need=$('need'),wa=$('wa');
+if(need&&wa&&!quieto)need.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[b,wa].forEach(el=>{el.classList.remove('salta');void el.offsetWidth;el.classList.add('salta')})});
+})();
+</script>
 </body>
 </html>

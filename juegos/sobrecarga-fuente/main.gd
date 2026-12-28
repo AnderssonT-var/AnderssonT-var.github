@@ -111,7 +111,20 @@ const ARMAS := {
 	"arco": {"n": "Arco", "evo": "Tormenta", "d": "Un rayo que salta de falla en falla", "e": "salta entre seis fallas"},
 	"laser": {"n": "Láser", "evo": "Haz doble", "d": "Un haz que atraviesa todo en línea", "e": "dispara también hacia atrás"},
 	"dron": {"n": "Dron", "evo": "Enjambre", "d": "Dos drones que giran a tu alrededor", "e": "cuatro drones"},
+	"mina": {"n": "Mina", "evo": "Racimo", "d": "Deja minas que estallan al tocarlas una falla", "e": "al estallar lanza seis esquirlas"},
+	"disco": {"n": "Disco", "evo": "Doble disco", "d": "Una sierra que va y vuelve a ti", "e": "lanza dos discos"},
+	"misil": {"n": "Misil", "evo": "Salva", "d": "Un misil que persigue y estalla", "e": "tres misiles a la vez"},
 }
+
+## Armas que no se ganan liberando: aparecen como «arma nueva» entre oleadas.
+const EXTRA_ARMS := ["mina", "disco", "misil"]
+
+## Habilidades que activas tú. «need» es la amenaza mínima para tenerla.
+const ABS := [
+	{"id": "dash", "n": "Impulso", "cd": 3.0, "need": 0},
+	{"id": "emp", "n": "Pulso", "cd": 12.0, "need": 1},
+	{"id": "tor", "n": "Torreta", "cd": 20.0, "need": 3},
+]
 
 ## Mejoras de estadísticas: componentes reales con lo que hacen en un circuito.
 const UPS := [
@@ -196,6 +209,14 @@ var boss_out := false
 var code_node := -1
 var code_left := 0
 var code_pool: Array = []
+var ab_cd: Dictionary = {}
+var dash_t := 0.0
+var dash_dir := Vector2.RIGHT
+var mines: Array = []
+var discs: Array = []
+var missiles: Array = []
+var turrets: Array = []
+var nums: Array = []
 
 var joy_id := -1
 var joy_o := Vector2.ZERO
@@ -416,7 +437,7 @@ func _menu() -> void:
 	cam.position = Vector2(450, 450)
 	_set_hud(false, false)
 	var n := _threat()
-	var body := "Las fallas tomaron los componentes de la placa. Súbete a cada uno, libéralo y gana un arma nueva.\n\nEn la base también hay averías que reparar y un taller para gastar tus fichas.\n\nMuévete arrastrando el dedo o con las flechas. Las armas disparan solas."
+	var body := "Las fallas tomaron los componentes de la placa. Súbete a cada uno, libéralo y gana un arma nueva.\n\nEn la base también hay averías que reparar y un taller para gastar tus fichas.\n\nMuévete arrastrando el dedo o con las flechas. Las armas disparan solas; las habilidades están abajo a la derecha (Espacio, E y Q en el teclado)."
 	var buttons: Array = [_button("Entrar a la placa" if n == 0 else "Seguir: %d de %d liberados" % [n, COMPS.size()], true, _hub)]
 	if n > 0 or total_chips > 0:
 		buttons.append(_button("Empezar de cero", false, _reset))
@@ -562,6 +583,13 @@ func _enter(c: Dictionary) -> void:
 	sparks.clear()
 	warns.clear()
 	fx.clear()
+	mines.clear()
+	discs.clear()
+	missiles.clear()
+	turrets.clear()
+	nums.clear()
+	ab_cd.clear()
+	dash_t = 0.0
 	node_clean.clear()
 	for n in NODES:
 		node_clean.append(false)
@@ -616,6 +644,15 @@ func _offer(title: String, text: String) -> void:
 	arms.shuffle()
 	var pool := UPS.duplicate()
 	pool.shuffle()
+	var news: Array = []
+	for w in EXTRA_ARMS:
+		if not wl.has(w):
+			news.append(w)
+	news.shuffle()
+	if not news.is_empty() and (wl.size() <= 2 or rng.randf() < 0.55):
+		var nw: String = news[0]
+		var na: Dictionary = ARMAS[nw]
+		options.append(_button("Arma nueva: %s\n%s." % [na["n"], na["d"]], true, _pick.bind("n:" + nw), true))
 	var n_arms := mini(arms.size(), 2 if arms.size() > 1 and rng.randf() < 0.5 else 1)
 	for i in n_arms:
 		var w: String = arms[i]
@@ -637,7 +674,10 @@ func _offer(title: String, text: String) -> void:
 
 func _pick(id: String) -> void:
 	_sfx("mejora")
-	if id.begins_with("w:"):
+	if id.begins_with("n:"):
+		wl[id.substr(2)] = 1
+		wt[id.substr(2)] = 0.3
+	elif id.begins_with("w:"):
 		var w := id.substr(2)
 		wl[w] = int(wl[w]) + 1
 	else:
@@ -807,6 +847,8 @@ func _make_sounds() -> void:
 		"no": _snd(0.16, 180.0, 140.0, 1, 0.24),
 		"entra": _snd(0.3, 180.0, 720.0, 3, 0.3),
 		"toma": _snd(0.1, 500.0, 900.0, 0, 0.26),
+		"dash": _snd(0.12, 300.0, 1200.0, 3, 0.24),
+		"bum": _snd(0.32, 150.0, 40.0, 2, 0.5),
 	}
 	for i in 8:
 		var pl := AudioStreamPlayer.new()
@@ -1112,12 +1154,278 @@ func _draw_nodes() -> void:
 		draw_string(font, np + Vector2(-w2 / 2.0, 81), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_OK if live else Color(1, 0.45, 0.45))
 
 
+# ───────────────────────── habilidades y armas nuevas ─────────────────────────
+
+func _abilities() -> Array:
+	var out: Array = []
+	for a in ABS:
+		if _threat() >= int(a["need"]):
+			out.append(a)
+	return out
+
+
+func _ab_pos(i: int) -> Vector2:
+	return Vector2(hud.size.x - 46.0, hud.size.y - 150.0 - i * 82.0)
+
+
+func _ab_touch(at: Vector2) -> bool:
+	var list := _abilities()
+	for i in list.size():
+		if at.distance_to(_ab_pos(i)) < 34.0:
+			_use(String(list[i]["id"]))
+			return true
+	return false
+
+
+func _use(id: String) -> void:
+	if state != PLAY or float(ab_cd.get(id, 0.0)) > 0.0:
+		return
+	match id:
+		"dash":
+			ab_cd[id] = 3.0
+			dash_t = 0.18
+			dash_dir = p_face
+			p_inv = maxf(p_inv, 0.4)
+			_sfx("dash")
+		"emp":
+			ab_cd[id] = 12.0
+			for e in enemies:
+				var ep: Vector2 = e["pos"]
+				var d := ep.distance_to(p_pos)
+				if d < 200.0:
+					_damage(e, 30.0)
+					if int(e["k"]) != 5:
+						e["pos"] = ep + (ep - p_pos).normalized() * 70.0
+						e["slow"] = 1.2
+			for i in range(ebul.size() - 1, -1, -1):
+				var bp: Vector2 = ebul[i]["pos"]
+				if bp.distance_to(p_pos) < 200.0:
+					ebul.remove_at(i)
+			fx.append({"k": "anillo", "a": p_pos, "t": 0.4, "T": 0.4, "r": 200.0, "col": Color(0.6, 0.85, 1)})
+			shake = 0.2
+			_sfx("bum")
+		"tor":
+			ab_cd[id] = 20.0
+			turrets.append({"pos": p_pos, "t": 9.0, "cd": 0.0})
+			_sfx("toma")
+
+
+func _boom(at: Vector2, radius: float, dmg: float, col: Color) -> void:
+	for e in enemies:
+		var ep: Vector2 = e["pos"]
+		if ep.distance_to(at) < radius + float(e["r"]):
+			_damage(e, dmg)
+	fx.append({"k": "anillo", "a": at, "t": 0.3, "T": 0.3, "r": radius, "col": col})
+	_burst(at, col, 8)
+	_sfx("bum", 0.08)
+
+
+func _extras(dt: float) -> void:
+	for k in ab_cd.keys():
+		ab_cd[k] = maxf(0.0, float(ab_cd[k]) - dt)
+	var power_m := 1.0 + 0.3 * (int(wl.get("mina", 1)) - 1)
+	for i in range(mines.size() - 1, -1, -1):
+		var m: Dictionary = mines[i]
+		var mp: Vector2 = m["pos"]
+		m["t"] = float(m["t"]) - dt
+		m["arm"] = float(m["arm"]) - dt
+		var hit := false
+		if float(m["arm"]) <= 0.0:
+			for e in enemies:
+				var ep: Vector2 = e["pos"]
+				if ep.distance_to(mp) < float(e["r"]) + 14.0:
+					hit = true
+					break
+		if hit:
+			_boom(mp, 85.0, 30.0 * power_m, C_AMBER)
+			if int(wl.get("mina", 0)) >= 3:
+				for j in 6:
+					bullets.append({"pos": mp, "v": Vector2.from_angle(TAU * j / 6.0) * 420.0, "t": 0.5, "d": 10.0 * power_m})
+		if hit or float(m["t"]) <= 0.0:
+			mines.remove_at(i)
+
+	var power_d := 1.0 + 0.3 * (int(wl.get("disco", 1)) - 1)
+	for i in range(discs.size() - 1, -1, -1):
+		var d: Dictionary = discs[i]
+		var dp: Vector2 = d["pos"]
+		var dv: Vector2 = d["v"]
+		d["t"] = float(d["t"]) + dt
+		if float(d["t"]) > 0.55:
+			dv = dv.lerp((p_pos - dp).normalized() * 460.0, minf(1.0, dt * 7.0))
+			d["v"] = dv
+		dp += dv * dt
+		d["pos"] = dp
+		for e in enemies:
+			var ep: Vector2 = e["pos"]
+			if float(e.get("dcd", 0.0)) <= 0.0 and ep.distance_to(dp) < float(e["r"]) + 13.0:
+				_damage(e, 16.0 * power_d)
+				e["dcd"] = 0.25
+		if (float(d["t"]) > 0.55 and dp.distance_to(p_pos) < 22.0) or float(d["t"]) > 4.0:
+			discs.remove_at(i)
+	for e in enemies:
+		if e.has("dcd"):
+			e["dcd"] = float(e["dcd"]) - dt
+
+	var power_x := 1.0 + 0.3 * (int(wl.get("misil", 1)) - 1)
+	for i in range(missiles.size() - 1, -1, -1):
+		var m: Dictionary = missiles[i]
+		var mp: Vector2 = m["pos"]
+		var mv: Vector2 = m["v"]
+		m["t"] = float(m["t"]) - dt
+		var tgt := _nearest(mp, 420.0)
+		if not tgt.is_empty():
+			var tp: Vector2 = tgt["pos"]
+			mv = mv.lerp((tp - mp).normalized() * 330.0, minf(1.0, dt * 5.0))
+		mp += mv * dt
+		m["pos"] = mp
+		m["v"] = mv
+		var hit := false
+		for e in enemies:
+			var ep: Vector2 = e["pos"]
+			if ep.distance_to(mp) < float(e["r"]) + 6.0:
+				hit = true
+				break
+		if hit:
+			_boom(mp, 58.0, 20.0 * power_x, Color(1, 0.55, 0.3))
+		if hit or float(m["t"]) <= 0.0:
+			missiles.remove_at(i)
+
+	for i in range(turrets.size() - 1, -1, -1):
+		var t: Dictionary = turrets[i]
+		var tp: Vector2 = t["pos"]
+		t["t"] = float(t["t"]) - dt
+		t["cd"] = float(t["cd"]) - dt
+		if float(t["cd"]) <= 0.0:
+			var tgt := _nearest(tp, 270.0)
+			if not tgt.is_empty():
+				t["cd"] = 0.3
+				var ep: Vector2 = tgt["pos"]
+				t["aim"] = (ep - tp).normalized()
+				bullets.append({"pos": tp, "v": (ep - tp).normalized() * 520.0, "t": 0.6, "d": 8.0})
+				_sfx("tiro", 0.07)
+		if float(t["t"]) <= 0.0:
+			turrets.remove_at(i)
+
+	for i in range(nums.size() - 1, -1, -1):
+		var n: Dictionary = nums[i]
+		var np: Vector2 = n["pos"]
+		n["t"] = float(n["t"]) - dt
+		n["pos"] = np + Vector2(0, -42.0) * dt
+		if float(n["t"]) <= 0.0:
+			nums.remove_at(i)
+
+
+## El suelo de cada componente recuerda cómo es la pieza por dentro.
+func _draw_theme() -> void:
+	var c := world.get_center()
+	match String(comp["id"]):
+		"res":
+			var bands: Array = [Color("8B4513"), C_INK, Color("D0342C"), C_PAD]
+			for j in 4:
+				var band: Color = bands[j]
+				band.a = 0.2
+				draw_rect(Rect2(Vector2(190 + j * 250, world.position.y), Vector2(110, world.size.y)), band)
+			draw_string(font, c + Vector2(-150, 40), "10 kΩ", HORIZONTAL_ALIGNMENT_LEFT, -1, 110, Color(1, 1, 1, 0.07))
+		"cap":
+			for j in 6:
+				draw_arc(c, 110.0 + j * 105.0, 0.0, TAU, 72, Color(0.7, 0.8, 1, 0.14), 26.0)
+			draw_string(font, c + Vector2(-330, 40), "+", HORIZONTAL_ALIGNMENT_LEFT, -1, 150, Color(1, 1, 1, 0.08))
+			draw_string(font, c + Vector2(250, 30), "−", HORIZONTAL_ALIGNMENT_LEFT, -1, 150, Color(1, 1, 1, 0.08))
+		"dio":
+			for row in 6:
+				for col in 5:
+					var p := Vector2(150 + col * 250 + fmod(clock * 30.0, 250.0), 140 + row * 210)
+					if p.x < world.end.x - 60.0:
+						draw_polyline(PackedVector2Array([p + Vector2(-34, -44), p + Vector2(20, 0), p + Vector2(-34, 44)]), Color(1, 0.6, 0.7, 0.13), 14.0)
+			draw_rect(Rect2(Vector2(1090, world.position.y), Vector2(70, world.size.y)), Color(0.85, 0.85, 0.9, 0.14))
+		"tra":
+			var names: Array = ["E", "B", "C"]
+			for j in 3:
+				var x := world.position.x + j * world.size.x / 3.0
+				draw_rect(Rect2(Vector2(x, world.position.y), Vector2(world.size.x / 3.0, world.size.y)), Color(1, 1, 1, 0.05 if j == 1 else 0.0))
+				if j > 0:
+					draw_dashed_line(Vector2(x, world.position.y), Vector2(x, world.end.y), Color(1, 1, 1, 0.2), 3.0, 18.0)
+				draw_string(font, Vector2(x + world.size.x / 6.0 - 60.0, c.y + 70.0), String(names[j]), HORIZONTAL_ALIGNMENT_LEFT, -1, 200, Color(1, 1, 1, 0.07))
+
+
+func _draw_extras() -> void:
+	for m in mines:
+		var mp: Vector2 = m["pos"]
+		var armed := float(m["arm"]) <= 0.0
+		draw_circle(mp, 9.0, C_INK)
+		draw_arc(mp, 9.0, 0.0, TAU, 16, C_AMBER, 2.0)
+		draw_circle(mp, 3.5, Color(1, 0.3, 0.3) if (armed and int(clock * 6.0) % 2 == 0) else Color("55555F"))
+	for d in discs:
+		var dp: Vector2 = d["pos"]
+		for j in 8:
+			var a := TAU * j / 8.0 + clock * 18.0
+			draw_colored_polygon(PackedVector2Array([dp + Vector2.from_angle(a) * 15.0, dp + Vector2.from_angle(a + 0.5) * 9.0, dp + Vector2.from_angle(a - 0.3) * 9.0]), Color("DCE0E6"))
+		draw_circle(dp, 10.0, Color("B8BCC4"))
+		draw_circle(dp, 3.5, C_INK)
+	for m in missiles:
+		var mp: Vector2 = m["pos"]
+		var mv: Vector2 = m["v"]
+		var dir := mv.normalized()
+		draw_line(mp - dir * 22.0, mp - dir * 8.0, Color(1, 0.6, 0.2, 0.6), 5.0)
+		draw_line(mp - dir * 8.0, mp + dir * 7.0, C_PAPER, 6.0)
+		draw_circle(mp + dir * 7.0, 3.5, Color(1, 0.3, 0.3))
+	for t in turrets:
+		var tp: Vector2 = t["pos"]
+		var aim: Vector2 = t.get("aim", Vector2.RIGHT)
+		for a in [0.5, 2.6, 4.7]:
+			draw_line(tp, tp + Vector2.from_angle(a) * 16.0, Color("8A8E96"), 3.0)
+		draw_circle(tp, 10.0, Color("3A3A44"))
+		draw_line(tp, tp + aim * 18.0, C_PAPER, 5.0)
+		draw_circle(tp, 5.0, C_ORANGE)
+		draw_arc(tp, 16.0, -PI / 2.0, -PI / 2.0 + TAU * float(t["t"]) / 9.0, 24, Color(1, 1, 1, 0.5), 2.0)
+	for n in nums:
+		var np: Vector2 = n["pos"]
+		var a := clampf(float(n["t"]) * 3.0, 0.0, 1.0)
+		draw_string(font, np, str(int(n["v"])), HORIZONTAL_ALIGNMENT_LEFT, -1, 13 if int(n["v"]) < 25 else 17, Color(1, 0.95, 0.7, a))
+
+
+func _draw_abilities() -> void:
+	var list := _abilities()
+	for i in list.size():
+		var a: Dictionary = list[i]
+		var at := _ab_pos(i)
+		var cd := float(ab_cd.get(a["id"], 0.0))
+		var ready := cd <= 0.0
+		hud.draw_circle(at, 28.0, Color(0.04, 0.04, 0.06, 0.72))
+		hud.draw_arc(at, 28.0, 0.0, TAU, 32, C_AMBER if ready else Color(1, 1, 1, 0.25), 2.5)
+		if not ready:
+			hud.draw_arc(at, 28.0, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - cd / float(a["cd"])), 32, C_PAPER, 2.5)
+		var ink := Color.WHITE if ready else Color(1, 1, 1, 0.4)
+		match String(a["id"]):
+			"dash":
+				for j in 3:
+					hud.draw_polyline(PackedVector2Array([at + Vector2(-12 + j * 8, -9), at + Vector2(-3 + j * 8, 0), at + Vector2(-12 + j * 8, 9)]), ink, 3.0)
+			"emp":
+				hud.draw_arc(at, 7.0, 0.0, TAU, 16, ink, 2.5)
+				hud.draw_arc(at, 15.0, 0.0, TAU, 20, ink, 2.0)
+			"tor":
+				hud.draw_circle(at + Vector2(0, 4), 7.0, ink)
+				hud.draw_line(at + Vector2(0, 4), at + Vector2(10, -10), ink, 4.0)
+		var w := font.get_string_size(String(a["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		hud.draw_string(font, at + Vector2(-w / 2.0, 43), String(a["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 1, 1, 0.8))
+	# vida del jefe
+	for e in enemies:
+		if int(e["k"]) == 5:
+			var bw := minf(240.0, hud.size.x - 150.0)
+			var o := Vector2((hud.size.x - bw) / 2.0, 34.0)
+			hud.draw_rect(Rect2(o, Vector2(bw, 8)), Color(0, 0, 0, 0.55))
+			hud.draw_rect(Rect2(o, Vector2(bw * clampf(float(e["hp"]) / float(e["max"]), 0.0, 1.0), 8)), Color(1, 0.35, 0.3))
+			break
+
+
 # ───────────────────────── entrada ─────────────────────────
 
 func _unhandled_input(e: InputEvent) -> void:
 	if (state != PLAY and state != HUB) or get_tree().paused:
 		return
 	if e is InputEventScreenTouch:
+		if e.pressed and state == PLAY and _ab_touch(e.position):
+			return
 		if e.pressed and joy_id == -1:
 			joy_id = e.index
 			joy_o = e.position
@@ -1127,6 +1435,11 @@ func _unhandled_input(e: InputEvent) -> void:
 			joy_v = Vector2.ZERO
 	elif e is InputEventScreenDrag and e.index == joy_id:
 		joy_v = ((e.position - joy_o) / 56.0).limit_length(1.0)
+	elif e is InputEventKey and e.pressed and not e.echo and state == PLAY and (e.physical_keycode == KEY_SPACE or e.physical_keycode == KEY_E or e.physical_keycode == KEY_Q):
+		var want := "dash" if e.physical_keycode == KEY_SPACE else ("emp" if e.physical_keycode == KEY_E else "tor")
+		for a in _abilities():
+			if String(a["id"]) == want:
+				_use(want)
 	elif e is InputEventKey and e.pressed and not e.echo and (e.physical_keycode == KEY_ESCAPE or e.physical_keycode == KEY_P):
 		_toggle_pause()
 
@@ -1146,6 +1459,12 @@ func _keys() -> Vector2:
 
 func _move(dt: float) -> void:
 	var mv := joy_v if joy_id != -1 else _keys()
+	if dash_t > 0.0:
+		dash_t -= dt
+		p_pos += dash_dir * 880.0 * dt
+		p_pos.x = clampf(p_pos.x, world.position.x + 18.0, world.end.x - 18.0)
+		p_pos.y = clampf(p_pos.y, world.position.y + 18.0, world.end.y - 18.0)
+		return
 	if mv.length() > 0.05:
 		p_face = mv.normalized()
 		p_pos += mv * p_speed * dt
@@ -1196,6 +1515,13 @@ func _add_enemy(k: int, at: Vector2) -> void:
 		"r": r, "hit": 0.0, "cd": 0.0, "ph": rng.randf() * TAU, "t": 1.5, "dash": 0.0, "slow": 0.0,
 		"dv": Vector2.ZERO,
 	})
+	# de vez en cuando llega una falla de élite: más grande, más dura y suelta una cura
+	if k < 3 and (wave >= 3 or th >= 1.0) and rng.randf() < 0.07:
+		var el: Dictionary = enemies[enemies.size() - 1]
+		el["el"] = true
+		el["hp"] = hp * 3.0
+		el["max"] = hp * 3.0
+		el["r"] = r * 1.35
 
 
 func _burst(at: Vector2, col: Color, n: int) -> void:
@@ -1227,6 +1553,9 @@ func _hurt(dmg: float) -> void:
 func _damage(e: Dictionary, dmg: float) -> void:
 	e["hp"] = float(e["hp"]) - dmg * g_dmg
 	e["hit"] = 0.1
+	if dmg >= 8.0 and nums.size() < 40:
+		var ep: Vector2 = e["pos"]
+		nums.append({"pos": ep + Vector2(rng.randf_range(-8, 8), -float(e["r"]) - 4.0), "v": dmg * g_dmg, "t": 0.6})
 
 
 func _nearest(from: Vector2, max_d: float, skip: Array = []) -> Dictionary:
@@ -1308,6 +1637,30 @@ func _weapons(dt: float) -> void:
 					for e in enemies:
 						if qp.distance_to(e["pos"]) < float(e["r"]) + 9.0:
 							_damage(e, 9.0 * power)
+			"mina":
+				wt[w] = 2.3
+				if mines.size() < 8:
+					mines.append({"pos": p_pos, "t": 14.0, "arm": 0.5})
+			"disco":
+				var t := _nearest(p_pos, p_range)
+				if t.is_empty():
+					continue
+				wt[w] = 2.6
+				var dd: Vector2 = (t["pos"] - p_pos).normalized()
+				discs.append({"pos": p_pos, "v": dd * 430.0, "t": 0.0})
+				if lvl >= 3:
+					discs.append({"pos": p_pos, "v": -dd * 430.0, "t": 0.0})
+				_sfx("dash", 0.1)
+			"misil":
+				var t := _nearest(p_pos, p_range * 1.3)
+				if t.is_empty():
+					continue
+				wt[w] = 1.9
+				var md: Vector2 = (t["pos"] - p_pos).normalized()
+				var n := 3 if lvl >= 3 else 1
+				for s in n:
+					missiles.append({"pos": p_pos, "v": md.rotated((float(s) - float(n - 1) / 2.0) * 0.7) * 260.0, "t": 3.0})
+				_sfx("laser", 0.1)
 
 
 func _heat_radius() -> float:
@@ -1496,6 +1849,7 @@ func _process(dt: float) -> void:
 				return
 
 	_weapons(dt)
+	_extras(dt)
 
 	# disparos del robot
 	for i in range(bullets.size() - 1, -1, -1):
@@ -1544,8 +1898,12 @@ func _process(dt: float) -> void:
 		var dp: Vector2 = d["pos"]
 		var gap := dp.distance_to(p_pos)
 		if gap < 20.0:
-			chips += int(d["v"])
-			_sfx("ficha", 0.03)
+			if d.has("h"):
+				p_hp = minf(p_max, p_hp + 15.0)
+				_sfx("listo")
+			else:
+				chips += int(d["v"])
+				_sfx("ficha", 0.03)
 			drops.remove_at(i)
 		elif gap < p_magnet:
 			d["pos"] = dp.move_toward(p_pos, (260.0 + (p_magnet - gap) * 4.0) * dt)
@@ -1595,6 +1953,9 @@ func _kill(index: int) -> void:
 	kills += 1
 	_sfx("baja", 0.04)
 	_burst(e["pos"], k["col"], 5 if int(e["k"]) != 5 else 30)
+	fx.append({"k": "anillo", "a": e["pos"], "t": 0.22, "T": 0.22, "r": float(e["r"]) * 2.4, "col": k["col"]})
+	if bool(e.get("el", false)):
+		drops.append({"pos": e["pos"] + Vector2(14, 0), "v": 0, "h": true})
 	if drops.size() < 220:
 		drops.append({"pos": e["pos"], "v": int(k["val"])})
 	else:
@@ -1652,6 +2013,7 @@ func _draw() -> void:
 
 	var bg: Color = comp["bg"]
 	_draw_board(bg, bg.darkened(0.45))
+	_draw_theme()
 	if comp["id"] == "mcu":
 		_draw_nodes()
 	var hr := _heat_radius()
@@ -1665,6 +2027,11 @@ func _draw() -> void:
 
 	for d in drops:
 		var dp: Vector2 = d["pos"]
+		if d.has("h"):
+			draw_circle(dp, 9.0 + sin(clock * 6.0), Color(0.25, 0.75, 0.5, 0.35))
+			draw_rect(Rect2(dp - Vector2(6, 2), Vector2(12, 4)), C_OK)
+			draw_rect(Rect2(dp - Vector2(2, 6), Vector2(4, 12)), C_OK)
+			continue
 		draw_rect(Rect2(dp - Vector2(7, 2), Vector2(14, 4)), C_PAD)
 		draw_rect(Rect2(dp - Vector2(5, 5), Vector2(10, 10)), C_INK)
 
@@ -1678,6 +2045,7 @@ func _draw() -> void:
 	for b in bullets:
 		var bp: Vector2 = b["pos"]
 		var bv: Vector2 = b["v"]
+		draw_circle(bp, 9.0, Color(1, 0.71, 0.15, 0.16))
 		draw_line(bp - bv.normalized() * 12.0, bp, Color(1, 0.71, 0.15, 0.55), 4.0)
 		draw_circle(bp, 4.0, C_AMBER)
 
@@ -1694,6 +2062,11 @@ func _draw() -> void:
 				draw_line(f["a"], f["b"], Color(1, 0.9, 0.9, a), 4.0)
 			"aviso":
 				draw_line(f["a"], f["b"], Color(1, 0.3, 0.3, 0.35), 30.0)
+			"anillo":
+				var k := 1.0 - float(f["t"]) / float(f["T"])
+				var rc: Color = f["col"]
+				rc.a = 1.0 - k
+				draw_arc(f["a"], float(f["r"]) * k, 0.0, TAU, 40, rc, 4.0)
 
 	for s in sparks:
 		var col: Color = s["col"]
@@ -1705,6 +2078,7 @@ func _draw() -> void:
 		draw_circle(q, 8.0, C_PAPER)
 		draw_circle(q, 4.0, Color("6C5CE7"))
 
+	_draw_extras()
 	_draw_robot()
 
 
@@ -1955,6 +2329,15 @@ func _draw_bug(e: Dictionary) -> void:
 	if float(e["hit"]) > 0.0:
 		col = Color.WHITE
 	var step := sin(clock * 14.0 + float(e["ph"])) * 0.35
+	if k == 5:
+		# el jefe: aura que late y corona de púas
+		draw_circle(pos, r + 14.0 + 4.0 * sin(clock * 5.0), Color(col.r, col.g, col.b, 0.18))
+		for i in 12:
+			var ca := TAU * i / 12.0 - clock * 0.6
+			draw_colored_polygon(PackedVector2Array([pos + Vector2.from_angle(ca) * (r + 16.0), pos + Vector2.from_angle(ca + 0.16) * (r - 2.0), pos + Vector2.from_angle(ca - 0.16) * (r - 2.0)]), col.lightened(0.25))
+	elif bool(e.get("el", false)):
+		draw_arc(pos, r + 5.0, 0.0, TAU, 24, C_AMBER, 3.0)
+		draw_circle(pos, r + 9.0, Color(1, 0.71, 0.15, 0.14))
 	if comp["id"] == "mcu":
 		# dentro del microcontrolador las fallas son virus: púas con bolita
 		for i in 8:
@@ -1988,6 +2371,15 @@ func _draw_robot() -> void:
 		pos.y -= p_z
 	draw_circle(pos + Vector2(0, 15), 13.0, Color(0, 0, 0, 0.25))
 	var bob := sin(clock * 6.0) * 1.5
+	if dash_t > 0.0 and state == PLAY:
+		for g in 3:
+			draw_rect(Rect2(pos - dash_dir * (16.0 + g * 14.0) + Vector2(-13, -13), Vector2(26, 26)), Color(1, 0.33, 0.18, 0.3 - g * 0.08))
+	# orugas que se mueven al andar
+	var tread := fmod(clock * 10.0, 2.0) if (joy_id != -1 or _keys() != Vector2.ZERO) else 0.0
+	draw_rect(Rect2(pos + Vector2(-15, 10 + bob), Vector2(8, 6)), C_INK)
+	draw_rect(Rect2(pos + Vector2(7, 10 + bob), Vector2(8, 6)), C_INK)
+	draw_rect(Rect2(pos + Vector2(-15 + tread * 2.0, 12 + bob), Vector2(3, 2)), Color("55555F"))
+	draw_rect(Rect2(pos + Vector2(7 + tread * 2.0, 12 + bob), Vector2(3, 2)), Color("55555F"))
 	var body := Rect2(pos + Vector2(-13, -13 + bob), Vector2(26, 26))
 	draw_line(pos + Vector2(0, -13 + bob), pos + Vector2(0, -23 + bob), C_PAPER, 2.5)
 	draw_circle(pos + Vector2(0, -24 + bob), 4.0, C_AMBER)
@@ -2107,6 +2499,8 @@ func _draw_nav() -> void:
 func _draw_hud() -> void:
 	if state == PLAY or state == HUB or state == CODE:
 		_draw_nav()
+	if state == PLAY:
+		_draw_abilities()
 	if state == PLAY:
 		# armas que llevas, con su nivel
 		var y := 96.0

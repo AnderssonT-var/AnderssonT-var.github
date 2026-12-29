@@ -120,6 +120,15 @@ const ARMAS := {
 const EXTRA_ARMS := ["mina", "disco", "misil"]
 const MAX_ARMS := 6
 
+## Puntos calientes de la Resistencia y aviso del peligro de cada componente.
+const HOT := [Vector2(330, 330), Vector2(970, 330), Vector2(650, 520), Vector2(330, 960), Vector2(970, 960), Vector2(650, 1090)]
+const HZ_TXT := {
+	"res": "Ojo con las zonas calientes: se encienden y queman a quien esté encima, también a las fallas.",
+	"cap": "Cada cierto tiempo el condensador se descarga: una onda sale del centro. Esquívala con el Impulso.",
+	"dio": "La corriente empuja todo hacia un solo lado, a ti y a las fallas.",
+	"tra": "En la zona central (la base) todo va más rápido: tú y las fallas.",
+}
+
 ## Lo que muestra la tarjeta de cada arma en la tienda.
 const WSTATS := {
 	"chispa": ["Daño 10 por disparo", "Dispara a la falla más cercana, dos veces por segundo."],
@@ -159,6 +168,7 @@ const KINDS := [
 	{"n": "Enjambre", "r": 7.0, "hp": 8.0, "sp": 132.0, "dmg": 4.0, "col": Color("5AE0C8"), "val": 1},
 	{"n": "Tirador", "r": 13.0, "hp": 30.0, "sp": 58.0, "dmg": 8.0, "col": Color("FF8AD1"), "val": 3},
 	{"n": "Jefe", "r": 44.0, "hp": 500.0, "sp": 52.0, "dmg": 22.0, "col": Color("FF8A3D"), "val": 40},
+	{"n": "Chispazo", "r": 10.0, "hp": 14.0, "sp": 150.0, "dmg": 0.0, "col": Color("FFF06A"), "val": 2},
 ]
 
 var state := MENU
@@ -224,6 +234,12 @@ var code_left := 0
 var code_pool: Array = []
 var ab_cd: Dictionary = {}
 var offers: Array = []
+var level_t := 0.0
+var banner := ""
+var banner_t := 0.0
+var hurt_t := 0.0
+var flash := 0.0
+var slow_t := 0.0
 var shop_title := ""
 var reroll_n := 0
 var dash_t := 0.0
@@ -514,6 +530,11 @@ func _hub() -> void:
 		p_pos = comp["pos"] + Vector2(0, float(comp["sz"].y) / 2.0 + 74.0)
 	p_z = 0.0
 	hint_s = -1
+	music.pitch_scale = 1.0
+	banner_t = 0.0
+	if slow_t > 0.0:
+		slow_t = 0.0
+		Engine.time_scale = 1.0
 	_spawn_tasks()
 	_music_sync()
 	enemies.clear()
@@ -553,6 +574,8 @@ func _info(c: Dictionary) -> void:
 			body += "Ya está liberado. Puedes volver a entrar para reunir fichas."
 		else:
 			body += "Tomado por las fallas. Dentro te espera %s." % c["jefe"]
+			if HZ_TXT.has(id):
+				body += "\n\n" + String(HZ_TXT[id])
 			if String(c["arma"]) != "":
 				var a: Dictionary = ARMAS[c["arma"]]
 				body += "\n\nAl liberarlo ganas el arma %s: %s." % [a["n"], String(a["d"]).to_lower()]
@@ -623,8 +646,11 @@ func _enter(c: Dictionary) -> void:
 	stand_t = 0.0
 	boss_out = false
 	_next_wave()
+	level_t = 0.0
 	if comp["id"] == "mcu":
 		p_pos = Vector2(650, 830)
+		banner = "Limpia los cinco núcleos"
+		banner_t = 2.6
 
 
 func _next_wave() -> void:
@@ -639,9 +665,15 @@ func _next_wave() -> void:
 	get_tree().paused = false
 	center.visible = false
 	_set_hud(true, true)
+	banner = "Oleada %d" % wave
+	banner_t = 1.8
+	music.pitch_scale = 1.0
 	if wave == WAVES:
 		warns.append({"pos": _spawn_point(), "t": 1.3, "k": 5})
 		_sfx("jefe")
+		banner = String(comp["jefe"])
+		banner_t = 2.4
+		music.pitch_scale = 1.12
 
 
 func _end_wave() -> void:
@@ -736,7 +768,7 @@ func _run_shop() -> void:
 		b.add_child(art)
 		grid.add_child(b)
 	var arms := Control.new()
-	arms.custom_minimum_size = Vector2(46.0 * MAX_ARMS, 64)
+	arms.custom_minimum_size = Vector2(46.0 * MAX_ARMS, 102)
 	arms.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	arms.draw.connect(_draw_arms.bind(arms))
 	var row := HBoxContainer.new()
@@ -1072,21 +1104,31 @@ func _shop() -> void:
 	state = INFO
 	joy_id = -1
 	joy_v = Vector2.ZERO
-	var buttons: Array = []
-	for u in PERMS:
-		var id: String = u["id"]
+	var wide := get_viewport_rect().size.x >= 800.0
+	var grid := GridContainer.new()
+	grid.columns = 3 if wide else 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	for i in PERMS.size():
+		var id: String = PERMS[i]["id"]
 		var cost := _perm_cost(id)
-		var lvl := int(perm.get(id, 0))
-		var txt := "%s %d/3 · %s · %s" % [u["n"], lvl, u["d"], ("completo" if cost < 0 else "%d fichas" % cost)]
-		var b := _button(txt, false, _buy.bind(id))
-		b.custom_minimum_size.y = 42
-		b.add_theme_font_size_override("font_size", 14)
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(168.0 if wide else 151.0, 132)
 		b.disabled = cost < 0 or cost > total_chips
-		b.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.35))
-		b.add_theme_stylebox_override("disabled", _flat(Color(1, 1, 1, 0.04), 18, 12))
-		buttons.append(b)
-	buttons.append(_button("Salir del taller", true, _leave_info.bind("shop")))
-	_panel("Taller", "Mejoras que se quedan para siempre. Tienes %d fichas." % total_chips, buttons)
+		var base := Color(0.02, 0.02, 0.03) if cost >= 0 else Color(0.03, 0.1, 0.07)
+		b.add_theme_stylebox_override("normal", _flat(base, 14, 0))
+		b.add_theme_stylebox_override("hover", _flat(base.lightened(0.06), 14, 0))
+		b.add_theme_stylebox_override("pressed", _flat(Color(0.2, 0.14, 0.03), 14, 0))
+		b.add_theme_stylebox_override("disabled", _flat(base, 14, 0))
+		b.pressed.connect(_buy.bind(id))
+		var art := Control.new()
+		art.set_anchors_preset(Control.PRESET_FULL_RECT)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.draw.connect(_draw_perm.bind(art, i))
+		b.add_child(art)
+		grid.add_child(b)
+	_panel("Taller", "Mejoras para siempre · tienes %d fichas" % total_chips, [grid, _button("Salir del taller", true, _leave_info.bind("shop"))])
 
 
 func _buy(id: String) -> void:
@@ -1110,6 +1152,9 @@ func _mcu_tick(dt: float, moving: bool) -> bool:
 	if clean >= NODES.size():
 		if not boss_out:
 			boss_out = true
+			banner = "Sobrecarga"
+			banner_t = 2.4
+			music.pitch_scale = 1.12
 			warns.append({"pos": _spawn_point(), "t": 1.3, "k": 5})
 			_sfx("jefe")
 		elif not _boss_alive():
@@ -1321,6 +1366,7 @@ func _use(id: String) -> void:
 					ebul.remove_at(i)
 			fx.append({"k": "anillo", "a": p_pos, "t": 0.4, "T": 0.4, "r": 200.0, "col": Color(0.6, 0.85, 1)})
 			shake = 0.2
+			flash = 0.25
 			_sfx("bum")
 		"tor":
 			ab_cd[id] = 20.0
@@ -1397,6 +1443,8 @@ func _extras(dt: float) -> void:
 		mp += mv * dt
 		m["pos"] = mp
 		m["v"] = mv
+		if sparks.size() < 160 and rng.randf() < 0.6:
+			sparks.append({"pos": mp - mv.normalized() * 10.0, "v": Vector2.ZERO, "t": 0.35, "col": Color(0.85, 0.85, 0.9)})
 		var hit := false
 		for e in enemies:
 			var ep: Vector2 = e["pos"]
@@ -1536,6 +1584,123 @@ func _draw_abilities() -> void:
 			break
 
 
+# ───────────────────────── peligros de cada componente ─────────────────────────
+
+func _hot_on(i: int) -> float:
+	# 0 apagado · entre 0 y 1 avisando · 1 encendido
+	var t := fmod(level_t + i * 0.9, 5.2)
+	if t < 2.0:
+		return 1.0
+	if t > 4.4:
+		return (t - 4.4) / 0.8 * 0.99
+	return 0.0
+
+
+func _hazards(dt: float, delta: Vector2) -> void:
+	var c := world.get_center()
+	match String(comp["id"]):
+		"res":
+			for i in HOT.size():
+				if _hot_on(i) < 1.0:
+					continue
+				var hp: Vector2 = HOT[i]
+				if p_pos.distance_to(hp) < 70.0:
+					_hurt(5.0)
+					if state != PLAY:
+						return
+				for e in enemies:
+					var ep: Vector2 = e["pos"]
+					if ep.distance_to(hp) < 70.0:
+						e["hp"] = float(e["hp"]) - 12.0 * dt
+		"cap":
+			var t := fmod(level_t, 9.0)
+			if t > 1.5 and t < 4.6:
+				var rad := (t - 1.5) * 380.0
+				if absf(p_pos.distance_to(c) - rad) < 16.0:
+					_hurt(12.0)
+					if state != PLAY:
+						return
+				for e in enemies:
+					var ep: Vector2 = e["pos"]
+					if absf(ep.distance_to(c) - rad) < 16.0:
+						e["slow"] = 1.0
+			if t < dt:
+				_sfx("jefe")
+		"dio":
+			p_pos.x = minf(world.end.x - 18.0, p_pos.x + 42.0 * dt)
+			for e in enemies:
+				if int(e["k"]) != 5:
+					var ep: Vector2 = e["pos"]
+					e["pos"] = Vector2(minf(world.end.x - 8.0, ep.x + 30.0 * dt), ep.y)
+		"tra":
+			var x0 := world.position.x + world.size.x / 3.0
+			var x1 := world.position.x + world.size.x * 2.0 / 3.0
+			if p_pos.x > x0 and p_pos.x < x1:
+				p_pos += delta * 0.35
+				p_pos.x = clampf(p_pos.x, world.position.x + 18.0, world.end.x - 18.0)
+				p_pos.y = clampf(p_pos.y, world.position.y + 18.0, world.end.y - 18.0)
+			for e in enemies:
+				var ep: Vector2 = e["pos"]
+				if ep.x > x0 and ep.x < x1 and int(e["k"]) != 5:
+					e["pos"] = ep + (p_pos - ep).normalized() * float(e["sp"]) * 0.3 * dt
+
+
+func _draw_hazards() -> void:
+	var c := world.get_center()
+	match String(comp["id"]):
+		"res":
+			for i in HOT.size():
+				var hp: Vector2 = HOT[i]
+				var on := _hot_on(i)
+				draw_circle(hp, 70.0, Color(1, 0.35, 0.1, 0.08))
+				if on >= 1.0:
+					draw_circle(hp, 70.0, Color(1, 0.3, 0.1, 0.32 + 0.08 * sin(clock * 20.0)))
+					draw_arc(hp, 70.0, 0.0, TAU, 40, Color(1, 0.75, 0.3), 3.0)
+				elif on > 0.0:
+					draw_arc(hp, 70.0, 0.0, TAU, 40, Color(1, 0.6, 0.2, 0.4 + 0.5 * absf(sin(clock * 14.0))), 3.0)
+					draw_circle(hp, 70.0 * on, Color(1, 0.4, 0.1, 0.14))
+				else:
+					draw_arc(hp, 70.0, 0.0, TAU, 40, Color(1, 0.6, 0.2, 0.18), 2.0)
+		"cap":
+			var t := fmod(level_t, 9.0)
+			if t < 1.5:
+				draw_circle(c, 30.0 + 50.0 * t, Color(0.6, 0.8, 1, 0.12 + 0.2 * absf(sin(clock * 16.0))))
+				draw_arc(c, 90.0, 0.0, TAU, 40, Color(0.7, 0.85, 1, 0.7), 3.0)
+			elif t < 4.6:
+				var rad := (t - 1.5) * 380.0
+				draw_arc(c, rad, 0.0, TAU, 96, Color(0.6, 0.85, 1, 0.3), 30.0)
+				draw_arc(c, rad, 0.0, TAU, 96, Color(0.9, 0.97, 1), 5.0)
+		"tra":
+			var x0 := world.position.x + world.size.x / 3.0
+			var x1 := world.position.x + world.size.x * 2.0 / 3.0
+			for j in 7:
+				var y := world.position.y + fmod(clock * 90.0 + j * 190.0, world.size.y)
+				draw_line(Vector2(x0 + 30, y), Vector2(x1 - 30, y), Color(1, 1, 1, 0.07), 3.0)
+
+
+func _draw_perm(ci: Control, i: int) -> void:
+	var u: Dictionary = PERMS[i]
+	var id: String = u["id"]
+	var lvl := int(perm.get(id, 0))
+	var cost := _perm_cost(id)
+	var poor := cost > total_chips
+	ci.draw_rect(Rect2(Vector2(8, 8), Vector2(46, 46)), Color("2A2A36"))
+	ci.draw_rect(Rect2(Vector2(8, 8), Vector2(46, 46)), Color(1, 1, 1, 0.25), false, 1.5)
+	_icon(ci, id, Vector2(31, 31), 1.05)
+	ci.draw_string(font, Vector2(62, 25), "Permanente", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.75, 0.85, 1))
+	for k in 3:
+		ci.draw_rect(Rect2(Vector2(62 + k * 11, 34), Vector2(8, 6)), C_OK if k < lvl else Color(1, 1, 1, 0.18))
+	ci.draw_string(font, Vector2(9, 74), String(u["n"]), HORIZONTAL_ALIGNMENT_LEFT, ci.size.x - 14.0, 15, Color.WHITE)
+	ci.draw_string(font, Vector2(9, 92), String(u["d"]), HORIZONTAL_ALIGNMENT_LEFT, ci.size.x - 14.0, 12, Color(0.55, 0.95, 0.65))
+	if cost < 0:
+		ci.draw_string(font, Vector2(9, ci.size.y - 10.0), "Completo", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, C_OK)
+	else:
+		_chip_icon(ci, Vector2(18, ci.size.y - 15.0))
+		ci.draw_string(font, Vector2(32, ci.size.y - 9.0), str(cost), HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(1, 0.45, 0.45) if poor else Color.WHITE)
+		if poor:
+			ci.draw_rect(Rect2(Vector2.ZERO, ci.size), Color(0.06, 0.06, 0.08, 0.45))
+
+
 # ───────────────────────── iconos de la tienda ─────────────────────────
 
 ## Dibuja el icono de un arma o de un componente. Todos son propios de Tovel.
@@ -1632,6 +1797,30 @@ func _icon(ci: CanvasItem, id: String, c: Vector2, s: float) -> void:
 			ci.draw_rect(Rect2(c + Vector2(-9, -12) * s, Vector2(18, 9) * s), C_PAD)
 			ci.draw_rect(Rect2(c + Vector2(-5, 2) * s, Vector2(10, 3) * s), C_OK)
 			ci.draw_rect(Rect2(c + Vector2(-1.5, -1.5) * s, Vector2(3, 10) * s), C_OK)
+		"bli":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -16) * s, c + Vector2(13, -10) * s, c + Vector2(12, 4) * s, c + Vector2(0, 16) * s, c + Vector2(-12, 4) * s, c + Vector2(-13, -10) * s]), silver)
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -11) * s, c + Vector2(8, -7) * s, c + Vector2(8, 2) * s, c + Vector2(0, 10) * s]), Color("8A8E96"))
+		"mot":
+			for i in 8:
+				ci.draw_line(c, c + Vector2.from_angle(TAU * i / 8.0) * 16.0 * s, silver, 5.0 * s)
+			ci.draw_circle(c, 11.0 * s, silver)
+			ci.draw_circle(c, 5.0 * s, Color("2A2A36"))
+		"nuc":
+			ci.draw_arc(c, 14.0 * s, 0.0, TAU, 24, Color(0.6, 0.85, 1), 2.0 * s)
+			ci.draw_arc(c, 9.0 * s, 0.0, TAU, 20, Color(0.6, 0.85, 1, 0.6), 2.0 * s)
+			ci.draw_circle(c, 5.0 * s, C_ORANGE)
+			ci.draw_circle(c + Vector2(14, 0) * s, 3.0 * s, C_AMBER)
+		"rlj":
+			ci.draw_circle(c, 15.0 * s, C_PAPER)
+			ci.draw_arc(c, 15.0 * s, 0.0, TAU, 24, Color("8A8E96"), 2.5 * s)
+			ci.draw_line(c, c + Vector2(0, -10) * s, C_INK, 2.5 * s)
+			ci.draw_line(c, c + Vector2(7, 3) * s, C_INK, 2.5 * s)
+		"rec":
+			_icon(ci, "ima", c, s)
+		"aut":
+			ci.draw_circle(c, 15.0 * s, Color(0.25, 0.75, 0.5, 0.25))
+			ci.draw_rect(Rect2(c + Vector2(-11, -4) * s, Vector2(22, 8) * s), C_OK)
+			ci.draw_rect(Rect2(c + Vector2(-4, -11) * s, Vector2(8, 22) * s), C_OK)
 		_:
 			ci.draw_circle(c, 10.0 * s, silver)
 
@@ -1696,6 +1885,10 @@ func _draw_arms(ci: Control) -> void:
 		else:
 			ci.draw_rect(r, Color(1, 1, 1, 0.12), false, 1.5)
 		x += 46.0
+	var s1 := "Vida %d de %d · Velocidad %d · Alcance %d" % [int(p_hp), int(p_max), int(p_speed), int(p_range)]
+	var s2 := "Daño ×%.2f · Cadencia ×%.2f · Escudos %d" % [g_dmg, g_rate, p_fuses]
+	ci.draw_string(font, Vector2(0, 82), s1, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.7))
+	ci.draw_string(font, Vector2(0, 98), s2, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.7))
 
 
 # ───────────────────────── entrada ─────────────────────────
@@ -1766,7 +1959,9 @@ func _spawn_point() -> Vector2:
 func _spawn_kind() -> int:
 	var th := _threat()
 	var r := rng.randf()
-	if th >= 2 and r < 0.14:
+	if th >= 3 and r < 0.09:
+		return 6
+	if th >= 2 and r < 0.2:
 		return 4
 	if th >= 1 and r < 0.3:
 		return 3
@@ -1793,8 +1988,9 @@ func _add_enemy(k: int, at: Vector2) -> void:
 		"k": k, "pos": at, "hp": hp, "max": hp,
 		"sp": float(d["sp"]) * (1.0 + 0.05 * th) * rng.randf_range(0.9, 1.1),
 		"r": r, "hit": 0.0, "cd": 0.0, "ph": rng.randf() * TAU, "t": 1.5, "dash": 0.0, "slow": 0.0,
-		"dv": Vector2.ZERO,
+		"dv": Vector2.ZERO, "fuse": 0.0,
 	})
+	fx.append({"k": "anillo", "a": at, "t": 0.25, "T": 0.25, "r": r * 2.6, "col": Color(1, 0.35, 0.35)})
 	# de vez en cuando llega una falla de élite: más grande, más dura y suelta una cura
 	if k < 3 and (wave >= 3 or th >= 1.0) and rng.randf() < 0.07:
 		var el: Dictionary = enemies[enemies.size() - 1]
@@ -1823,6 +2019,7 @@ func _hurt(dmg: float) -> void:
 		_burst(p_pos, C_AMBER, 14)
 		return
 	p_hp -= dmg * (1.0 + 0.06 * _threat())
+	hurt_t = 0.35
 	_sfx("golpe")
 	_burst(p_pos, C_ORANGE, 8)
 	if p_hp <= 0.0:
@@ -1866,6 +2063,7 @@ func _weapons(dt: float) -> void:
 				wt[w] = 1.0 / 2.2
 				_sfx("tiro")
 				var aim: Vector2 = (t["pos"] - p_pos).normalized()
+				fx.append({"k": "fogonazo", "a": p_pos + aim * 16.0, "t": 0.08, "T": 0.08})
 				p_face = aim
 				var n := 3 if lvl >= 3 else 1
 				for s in n:
@@ -1999,6 +2197,14 @@ func _boss(e: Dictionary, dt: float, dir: Vector2) -> Vector2:
 
 func _process(dt: float) -> void:
 	clock += dt
+	banner_t = maxf(0.0, banner_t - dt)
+	flash = maxf(0.0, flash - dt * 1.6)
+	if slow_t > 0.0:
+		# cámara lenta al caer un jefe (se mide en tiempo real)
+		slow_t -= dt / maxf(Engine.time_scale, 0.01)
+		if slow_t <= 0.0:
+			Engine.time_scale = 1.0
+	hurt_t = maxf(0.0, hurt_t - dt)
 	if get_tree().paused:
 		return
 	dt = minf(dt, 0.05)
@@ -2056,6 +2262,7 @@ func _process(dt: float) -> void:
 	var was := p_pos
 	_move(dt)
 	var moved := p_pos.distance_to(was) > 0.5
+	level_t += dt
 	p_inv = maxf(0.0, p_inv - dt)
 	shake = maxf(0.0, shake - dt)
 	if p_regen > 0.0:
@@ -2102,6 +2309,22 @@ func _process(dt: float) -> void:
 		var vel := Vector2.ZERO
 		if k == 5:
 			vel = _boss(e, dt, dir)
+		elif k == 6:
+			# el Chispazo corre hacia ti, se detiene, avisa y estalla
+			if float(e["fuse"]) > 0.0:
+				e["fuse"] = float(e["fuse"]) - dt
+				if float(e["fuse"]) <= 0.0:
+					fx.append({"k": "anillo", "a": pos, "t": 0.3, "T": 0.3, "r": 85.0, "col": Color(1, 0.94, 0.4)})
+					_sfx("bum", 0.08)
+					e["hp"] = 0.0
+					if dist < 85.0:
+						_hurt(14.0)
+						if state != PLAY:
+							return
+			else:
+				vel = dir * float(e["sp"])
+				if dist < 62.0:
+					e["fuse"] = 0.65
 		elif k == 4:
 			# el Tirador guarda distancia y dispara
 			var want := 1.0 if dist > 240.0 else (-1.0 if dist < 170.0 else 0.0)
@@ -2122,7 +2345,7 @@ func _process(dt: float) -> void:
 		e["pos"] = pos
 		e["hit"] = maxf(0.0, float(e["hit"]) - dt)
 		e["cd"] = maxf(0.0, float(e["cd"]) - dt)
-		if dist < float(e["r"]) + 13.0 and float(e["cd"]) <= 0.0:
+		if k != 6 and dist < float(e["r"]) + 13.0 and float(e["cd"]) <= 0.0:
 			e["cd"] = 0.5
 			_hurt(float(KINDS[k]["dmg"]))
 			if state != PLAY:
@@ -2130,6 +2353,9 @@ func _process(dt: float) -> void:
 
 	_weapons(dt)
 	_extras(dt)
+	_hazards(dt, p_pos - was)
+	if state != PLAY:
+		return
 
 	# disparos del robot
 	for i in range(bullets.size() - 1, -1, -1):
@@ -2146,6 +2372,7 @@ func _process(dt: float) -> void:
 				var ep: Vector2 = e["pos"]
 				if bp.distance_squared_to(ep) < rr * rr:
 					_damage(e, float(b["d"]))
+					_burst(bp, C_AMBER, 3)
 					dead = true
 					break
 		if dead:
@@ -2232,6 +2459,14 @@ func _kill(index: int) -> void:
 	var k: Dictionary = KINDS[int(e["k"])]
 	kills += 1
 	_sfx("baja", 0.04)
+	if int(e["k"]) == 5:
+		flash = 0.7
+		shake = 0.5
+		for j in 5:
+			fx.append({"k": "anillo", "a": e["pos"], "t": 0.3 + j * 0.12, "T": 0.3 + j * 0.12, "r": 90.0 + j * 60.0, "col": k["col"]})
+		if is_equal_approx(Engine.time_scale, 1.0):
+			Engine.time_scale = 0.35
+			slow_t = 0.8
 	_burst(e["pos"], k["col"], 5 if int(e["k"]) != 5 else 30)
 	fx.append({"k": "anillo", "a": e["pos"], "t": 0.22, "T": 0.22, "r": float(e["r"]) * 2.4, "col": k["col"]})
 	if bool(e.get("el", false)):
@@ -2276,6 +2511,13 @@ func _draw_board(bg: Color, outside: Color) -> void:
 			y += 100.0
 		x += 100.0
 	draw_rect(world, C_PAD, false, 4.0)
+	for j in 14:
+		var along := fmod(clock * (70.0 + j * 9.0) + j * 211.0, world.size.x)
+		var line := world.position.x + 100.0 * float((j * 5) % 12 + 1)
+		var q := Vector2(line, world.position.y + along) if j % 2 == 0 else Vector2(world.position.x + along, world.position.y + line - world.position.x)
+		if view.has_point(q):
+			draw_circle(q, 6.0, Color(trace.r, trace.g, trace.b, 0.5))
+			draw_circle(q, 2.5, Color(1, 1, 1, 0.75))
 
 
 func _draw() -> void:
@@ -2294,12 +2536,17 @@ func _draw() -> void:
 	var bg: Color = comp["bg"]
 	_draw_board(bg, bg.darkened(0.45))
 	_draw_theme()
+	_draw_hazards()
 	if comp["id"] == "mcu":
 		_draw_nodes()
 	var hr := _heat_radius()
 	if hr > 0.0:
 		draw_circle(p_pos, hr, Color(1, 0.45, 0.15, 0.1 + 0.03 * sin(clock * 8.0)))
-		draw_arc(p_pos, hr, 0.0, TAU, 40, Color(1, 0.5, 0.2, 0.45), 2.0)
+		draw_arc(p_pos, hr, 0.0, TAU, 40, Color(1, 0.5, 0.2, 0.3), 2.0)
+		for j in 10:
+			var ha := TAU * j / 10.0 + clock * 1.6
+			draw_arc(p_pos, hr, ha, ha + 0.28, 6, Color(1, 0.7, 0.3, 0.9), 3.5)
+			draw_arc(p_pos, hr * 0.62, -ha, -ha + 0.2, 5, Color(1, 0.6, 0.2, 0.35), 2.5)
 
 	for w in warns:
 		var rr := 9.0 + 5.0 * sin(clock * 18.0)
@@ -2312,8 +2559,12 @@ func _draw() -> void:
 			draw_rect(Rect2(dp - Vector2(6, 2), Vector2(12, 4)), C_OK)
 			draw_rect(Rect2(dp - Vector2(2, 6), Vector2(4, 12)), C_OK)
 			continue
+		dp.y += sin(clock * 5.0 + dp.x * 0.05) * 2.0
 		draw_rect(Rect2(dp - Vector2(7, 2), Vector2(14, 4)), C_PAD)
 		draw_rect(Rect2(dp - Vector2(5, 5), Vector2(10, 10)), C_INK)
+		if int(clock * 3.0 + dp.x * 0.13) % 4 == 0:
+			draw_line(dp + Vector2(-9, -8), dp + Vector2(-3, -8), Color(1, 1, 1, 0.8), 1.5)
+			draw_line(dp + Vector2(-6, -11), dp + Vector2(-6, -5), Color(1, 1, 1, 0.8), 1.5)
 
 	for e in enemies:
 		_draw_bug(e)
@@ -2342,9 +2593,13 @@ func _draw() -> void:
 				draw_line(f["a"], f["b"], Color(1, 0.9, 0.9, a), 4.0)
 			"aviso":
 				draw_line(f["a"], f["b"], Color(1, 0.3, 0.3, 0.35), 30.0)
+			"fogonazo":
+				var fk := float(f["t"]) / float(f["T"])
+				draw_circle(f["a"], 5.0 + 9.0 * fk, Color(1, 0.92, 0.55, 0.85 * fk))
 			"anillo":
 				var k := 1.0 - float(f["t"]) / float(f["T"])
 				var rc: Color = f["col"]
+				draw_circle(f["a"], float(f["r"]) * k, Color(rc.r, rc.g, rc.b, 0.22 * (1.0 - k)))
 				rc.a = 1.0 - k
 				draw_arc(f["a"], float(f["r"]) * k, 0.0, TAU, 40, rc, 4.0)
 
@@ -2634,6 +2889,10 @@ func _draw_bug(e: Dictionary) -> void:
 	draw_circle(pos, r * 0.62, col.darkened(0.22))
 	if k == 4:
 		draw_arc(pos, r + 4.0, 0.0, TAU, 16, col, 2.0)
+	if k == 6 and float(e["fuse"]) > 0.0:
+		draw_circle(pos, 85.0, Color(1, 0.94, 0.4, 0.1))
+		draw_arc(pos, 85.0, 0.0, TAU, 32, Color(1, 0.94, 0.4, 0.5 + 0.5 * sin(clock * 30.0)), 2.5)
+		draw_circle(pos, r + 3.0, Color.WHITE if int(clock * 18.0) % 2 == 0 else col)
 	var look := (p_pos - pos).normalized() * r * 0.35
 	draw_circle(pos + look + Vector2(-r * 0.28, 0), r * 0.2, C_INK)
 	draw_circle(pos + look + Vector2(r * 0.28, 0), r * 0.2, C_INK)
@@ -2662,6 +2921,7 @@ func _draw_robot() -> void:
 	draw_rect(Rect2(pos + Vector2(7 + tread * 2.0, 12 + bob), Vector2(3, 2)), Color("55555F"))
 	var body := Rect2(pos + Vector2(-13, -13 + bob), Vector2(26, 26))
 	draw_line(pos + Vector2(0, -13 + bob), pos + Vector2(0, -23 + bob), C_PAPER, 2.5)
+	draw_circle(pos + Vector2(0, -24 + bob), 8.0 + 2.0 * sin(clock * 7.0), Color(1, 0.71, 0.15, 0.22))
 	draw_circle(pos + Vector2(0, -24 + bob), 4.0, C_AMBER)
 	draw_rect(body, C_ORANGE)
 	draw_rect(Rect2(body.position + Vector2(-3, 7), Vector2(3, 12)), C_ORANGE.darkened(0.25))
@@ -2777,6 +3037,20 @@ func _draw_nav() -> void:
 
 
 func _draw_hud() -> void:
+	if flash > 0.0:
+		hud.draw_rect(Rect2(Vector2.ZERO, hud.size), Color(1, 1, 1, minf(flash, 0.6)))
+	if state == PLAY:
+		# borde rojo al recibir daño o con poca vida
+		var low := p_hp < p_max * 0.3
+		var a := maxf(hurt_t / 0.35 * 0.55, (0.18 + 0.14 * sin(clock * 6.0)) if low else 0.0)
+		if a > 0.0:
+			for k in 4:
+				hud.draw_rect(Rect2(Vector2(k * 7, k * 7), hud.size - Vector2(k * 14, k * 14)), Color(1, 0.15, 0.15, a * (1.0 - k * 0.24)), false, 7.0)
+		if banner_t > 0.0:
+			var ba := clampf(banner_t, 0.0, 1.0)
+			var bw := font.get_string_size(banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x
+			hud.draw_string(font, Vector2((hud.size.x - bw) / 2.0 + 2.0, hud.size.y * 0.3 + 2.0), banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(0, 0, 0, 0.5 * ba))
+			hud.draw_string(font, Vector2((hud.size.x - bw) / 2.0, hud.size.y * 0.3), banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(1, 1, 1, ba))
 	if state == PLAY or state == HUB or state == CODE:
 		_draw_nav()
 	if state == PLAY:

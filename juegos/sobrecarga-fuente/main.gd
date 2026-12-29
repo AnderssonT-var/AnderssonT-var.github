@@ -118,6 +118,7 @@ const ARMAS := {
 
 ## Armas que no se ganan liberando: aparecen como «arma nueva» entre oleadas.
 const EXTRA_ARMS := ["mina", "disco", "misil"]
+const MAX_ARMS := 6
 
 ## Habilidades que activas tú. «need» es la amenaza mínima para tenerla.
 const ABS := [
@@ -210,6 +211,9 @@ var code_node := -1
 var code_left := 0
 var code_pool: Array = []
 var ab_cd: Dictionary = {}
+var offers: Array = []
+var shop_title := ""
+var reroll_n := 0
 var dash_t := 0.0
 var dash_dir := Vector2.RIGHT
 var mines: Array = []
@@ -252,6 +256,16 @@ func _ready() -> void:
 	_build_ui()
 	_set_world(HUB_RECT)
 	_menu()
+	# solo en compilaciones de prueba: ?nivel=tra entra directo y ?tienda=90 abre la tienda con esas fichas
+	if OS.is_debug_build() and OS.has_feature("web"):
+		var lvl := String(JavaScriptBridge.eval("new URLSearchParams(location.search).get('nivel')||''"))
+		for c in COMPS:
+			if c["id"] == lvl:
+				_enter(c)
+				var money := int(JavaScriptBridge.eval("new URLSearchParams(location.search).get('tienda')||0"))
+				if money > 0:
+					chips = money
+					_offer("Oleada 1 superada", "")
 
 
 ## En vertical se ve más lejos (pantalla angosta); en horizontal, más cerca.
@@ -437,7 +451,7 @@ func _menu() -> void:
 	cam.position = Vector2(450, 450)
 	_set_hud(false, false)
 	var n := _threat()
-	var body := "Las fallas tomaron los componentes de la placa. Súbete a cada uno, libéralo y gana un arma nueva.\n\nEn la base también hay averías que reparar y un taller para gastar tus fichas.\n\nMuévete arrastrando el dedo o con las flechas. Las armas disparan solas; las habilidades están abajo a la derecha (Espacio, E y Q en el teclado)."
+	var body := "Las fallas tomaron los componentes de la placa. Súbete a cada uno, libéralo y gana un arma nueva.\n\nEntre oleadas hay una tienda: con las fichas compras armas (hasta seis) y componentes. Las que no gastes sirven en el taller de la base.\n\nMuévete arrastrando el dedo o con las flechas. Las armas disparan solas; las habilidades están abajo a la derecha (Espacio, E y Q en el teclado)."
 	var buttons: Array = [_button("Entrar a la placa" if n == 0 else "Seguir: %d de %d liberados" % [n, COMPS.size()], true, _hub)]
 	if n > 0 or total_chips > 0:
 		buttons.append(_button("Empezar de cero", false, _reset))
@@ -633,47 +647,128 @@ func _end_wave() -> void:
 	_offer("Oleada %d superada" % wave, "Elige una mejora. Llevas %d fichas." % chips)
 
 
-func _offer(title: String, text: String) -> void:
+## Tienda entre oleadas: las fichas de la partida compran armas y componentes.
+## Hasta seis armas a la vez; comprar una que ya llevas la sube de nivel.
+func _offer(title: String, _text: String) -> void:
 	state = PICK
 	_set_hud(false, false)
-	var options: Array = []
+	shop_title = title
+	reroll_n = 0
+	_roll()
+	_run_shop()
+
+
+func _price(base: float, per_wave: float) -> int:
+	var w := wave if comp["id"] != "mcu" else 1 + _clean_count()
+	return int(round((base + per_wave * w) * (1.0 + 0.2 * _threat())))
+
+
+func _roll() -> void:
+	offers.clear()
 	var arms: Array = []
 	for w in wl.keys():
-		if int(wl[w]) < 3:
-			arms.append(w)
+		var lvl := int(wl[w])
+		var a: Dictionary = ARMAS[w]
+		if lvl == 1:
+			arms.append({"id": "w:" + w, "n": "%s a nivel 2" % a["n"], "d": "Arma: más daño.", "p": _price(20.0, 4.0)})
+		elif lvl == 2:
+			arms.append({"id": "w:" + w, "n": "%s → %s" % [a["n"], a["evo"]], "d": "Evolución: más daño y %s." % a["e"], "p": _price(36.0, 5.0)})
+	if wl.size() < MAX_ARMS:
+		for w in EXTRA_ARMS:
+			if not wl.has(w):
+				var a: Dictionary = ARMAS[w]
+				arms.append({"id": "n:" + w, "n": String(a["n"]), "d": "Arma nueva: %s." % String(a["d"]).to_lower(), "p": _price(16.0, 4.0)})
 	arms.shuffle()
+	for i in mini(2, arms.size()):
+		offers.append(arms[i])
 	var pool := UPS.duplicate()
 	pool.shuffle()
-	var news: Array = []
-	for w in EXTRA_ARMS:
-		if not wl.has(w):
-			news.append(w)
-	news.shuffle()
-	if not news.is_empty() and (wl.size() <= 2 or rng.randf() < 0.55):
-		var nw: String = news[0]
-		var na: Dictionary = ARMAS[nw]
-		options.append(_button("Arma nueva: %s\n%s." % [na["n"], na["d"]], true, _pick.bind("n:" + nw), true))
-	var n_arms := mini(arms.size(), 2 if arms.size() > 1 and rng.randf() < 0.5 else 1)
-	for i in n_arms:
-		var w: String = arms[i]
-		var a: Dictionary = ARMAS[w]
-		var lvl := int(wl[w])
-		var txt := ""
-		if lvl == 2:
-			txt = "Evolucionar %s → %s\nMás daño y %s." % [a["n"], a["evo"], a["e"]]
-		else:
-			txt = "Mejorar %s a nivel 2\n%s, con más daño." % [a["n"], a["d"]]
-		options.append(_button(txt, options.is_empty(), _pick.bind("w:" + w), true))
 	var i := 0
-	while options.size() < 3:
+	while offers.size() < 4:
 		var u: Dictionary = pool[i]
 		i += 1
-		options.append(_button("%s · %s\n%s" % [u["n"], u["d"], u["f"]], options.is_empty(), _pick.bind(String(u["id"])), true))
-	_panel(title, text, options)
+		offers.append({"id": String(u["id"]), "n": String(u["n"]), "d": "%s. %s" % [u["d"], u["f"]], "p": _price(10.0, 3.0)})
+	offers.shuffle()
+	for o in offers:
+		o["sold"] = false
 
 
-func _pick(id: String) -> void:
+func _reroll_cost() -> int:
+	return 3 + 3 * reroll_n
+
+
+func _run_shop() -> void:
+	var buttons: Array = []
+	for i in offers.size():
+		var o: Dictionary = offers[i]
+		var sold: bool = o["sold"]
+		var txt := "%s · %s\n%s" % [o["n"], "comprado" if sold else "%d fichas" % int(o["p"]), o["d"]]
+		var b := _button(txt, false, _buy_run.bind(i), true)
+		b.custom_minimum_size.y = 66
+		b.add_theme_font_size_override("font_size", 14)
+		b.disabled = sold or int(o["p"]) > chips
+		b.add_theme_color_override("font_disabled_color", C_OK if sold else Color(1, 1, 1, 0.38))
+		b.add_theme_stylebox_override("disabled", _flat(Color(1, 1, 1, 0.04), 18, 12))
+		if not b.disabled and String(o["id"]).contains(":"):
+			b.add_theme_stylebox_override("normal", _flat(Color(1, 0.71, 0.15, 0.2), 18, 12))
+		buttons.append(b)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var rr := _button("Cambiar · %d" % _reroll_cost(), false, _reroll)
+	rr.custom_minimum_size = Vector2(120, 50)
+	rr.add_theme_font_size_override("font_size", 15)
+	rr.disabled = chips < _reroll_cost()
+	rr.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.38))
+	rr.add_theme_stylebox_override("disabled", _flat(Color(1, 1, 1, 0.04), 18, 12))
+	var go_txt := "Seguir"
+	if comp["id"] != "mcu":
+		go_txt = "Ir a la oleada %d" % (wave + 1) if wave + 1 < WAVES else "Ir contra %s" % comp["jefe"]
+	var go := _button(go_txt, true, _shop_go)
+	go.custom_minimum_size = Vector2(182, 50)
+	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	go.add_theme_font_size_override("font_size", 16)
+	row.add_child(rr)
+	row.add_child(go)
+	buttons.append(row)
+	_panel(shop_title, "Tienda · %d fichas · armas %d de %d" % [chips, wl.size(), MAX_ARMS], buttons)
+
+
+func _buy_run(i: int) -> void:
+	var o: Dictionary = offers[i]
+	if bool(o["sold"]) or int(o["p"]) > chips:
+		_sfx("no")
+		return
+	if String(o["id"]).begins_with("n:") and wl.size() >= MAX_ARMS:
+		_sfx("no")
+		return
+	chips -= int(o["p"])
+	o["sold"] = true
+	_sfx("compra")
+	_pick(String(o["id"]))
+	_run_shop()
+
+
+func _reroll() -> void:
+	if chips < _reroll_cost():
+		_sfx("no")
+		return
+	chips -= _reroll_cost()
+	reroll_n += 1
+	_sfx("toma")
+	_roll()
+	_run_shop()
+
+
+func _shop_go() -> void:
 	_sfx("mejora")
+	if comp["id"] == "mcu":
+		_code_close()
+	else:
+		_next_wave()
+
+
+## Aplica lo comprado: arma nueva, subida de nivel o componente.
+func _pick(id: String) -> void:
 	if id.begins_with("n:"):
 		wl[id.substr(2)] = 1
 		wt[id.substr(2)] = 0.3
@@ -700,10 +795,6 @@ func _pick(id: String) -> void:
 			"bat":
 				p_hp = minf(p_max, p_hp + 40.0)
 				p_regen += 1.2
-	if comp["id"] == "mcu":
-		_code_close()
-	else:
-		_next_wave()
 
 
 func _finish(won: bool) -> void:
@@ -1093,7 +1184,7 @@ func _code_answer(ok: bool) -> void:
 			if int(e["k"]) != 5 and ep.distance_to(np) < 280.0:
 				e["hp"] = 0.0
 		if _clean_count() < NODES.size():
-			_offer("%s limpio" % NODES[code_node]["n"], "Núcleos limpios: %d de %d. Elige una mejora." % [_clean_count(), NODES.size()])
+			_offer("%s limpio" % NODES[code_node]["n"], "")
 		else:
 			_panel("Todos los núcleos limpios", "Ya no le queda dónde esconderse: Sobrecarga sale a pelear.", [_button("Cerrar la laptop", true, _code_close)])
 	else:

@@ -120,6 +120,18 @@ const ARMAS := {
 const EXTRA_ARMS := ["mina", "disco", "misil"]
 const MAX_ARMS := 6
 
+## Lo que muestra la tarjeta de cada arma en la tienda.
+const WSTATS := {
+	"chispa": ["Daño 10 por disparo", "Dispara a la falla más cercana, dos veces por segundo."],
+	"calor": ["Daño 14 por segundo", "Quema a las fallas que se te acercan."],
+	"arco": ["Daño 15 · salta entre 3 fallas", "Un rayo cada 1,5 s."],
+	"laser": ["Daño 24 · atraviesa todo", "Un haz en línea cada 2,1 s."],
+	"dron": ["Daño 9 por toque", "Dos drones giran a tu alrededor."],
+	"mina": ["Daño 30 en área", "Deja una mina cada 2,3 s; estalla al tocarla una falla."],
+	"disco": ["Daño 16 · va y vuelve", "Una sierra cada 2,6 s."],
+	"misil": ["Daño 20 en área", "Persigue a la falla; uno cada 1,9 s."],
+}
+
 ## Habilidades que activas tú. «need» es la amenaza mínima para tenerla.
 const ABS := [
 	{"id": "dash", "n": "Impulso", "cd": 3.0, "need": 0},
@@ -670,14 +682,14 @@ func _roll() -> void:
 		var lvl := int(wl[w])
 		var a: Dictionary = ARMAS[w]
 		if lvl == 1:
-			arms.append({"id": "w:" + w, "n": "%s a nivel 2" % a["n"], "d": "Arma: más daño.", "p": _price(20.0, 4.0)})
+			arms.append({"id": "w:" + w, "n": String(a["n"]), "c": "Subir a nivel 2", "l": ["+30 % de daño", String(a["d"]) + "."], "p": _price(20.0, 4.0)})
 		elif lvl == 2:
-			arms.append({"id": "w:" + w, "n": "%s → %s" % [a["n"], a["evo"]], "d": "Evolución: más daño y %s." % a["e"], "p": _price(36.0, 5.0)})
+			arms.append({"id": "w:" + w, "n": "%s → %s" % [a["n"], a["evo"]], "c": "Evolución", "l": ["+30 % de daño", "Además: %s." % a["e"]], "p": _price(36.0, 5.0)})
 	if wl.size() < MAX_ARMS:
 		for w in EXTRA_ARMS:
 			if not wl.has(w):
 				var a: Dictionary = ARMAS[w]
-				arms.append({"id": "n:" + w, "n": String(a["n"]), "d": "Arma nueva: %s." % String(a["d"]).to_lower(), "p": _price(16.0, 4.0)})
+				arms.append({"id": "n:" + w, "n": String(a["n"]), "c": "Arma nueva", "l": WSTATS[w], "p": _price(16.0, 4.0)})
 	arms.shuffle()
 	for i in mini(2, arms.size()):
 		offers.append(arms[i])
@@ -687,7 +699,7 @@ func _roll() -> void:
 	while offers.size() < 4:
 		var u: Dictionary = pool[i]
 		i += 1
-		offers.append({"id": String(u["id"]), "n": String(u["n"]), "d": "%s. %s" % [u["d"], u["f"]], "p": _price(10.0, 3.0)})
+		offers.append({"id": String(u["id"]), "n": String(u["n"]), "c": "Componente", "l": [String(u["d"]), String(u["f"])], "p": _price(10.0, 3.0)})
 	offers.shuffle()
 	for o in offers:
 		o["sold"] = false
@@ -698,24 +710,39 @@ func _reroll_cost() -> int:
 
 
 func _run_shop() -> void:
-	var buttons: Array = []
+	var wide := get_viewport_rect().size.x >= 800.0
+	var cw := 168.0 if wide else 151.0
+	var grid := GridContainer.new()
+	grid.columns = 4 if wide else 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
 	for i in offers.size():
 		var o: Dictionary = offers[i]
 		var sold: bool = o["sold"]
-		var txt := "%s · %s\n%s" % [o["n"], "comprado" if sold else "%d fichas" % int(o["p"]), o["d"]]
-		var b := _button(txt, false, _buy_run.bind(i), true)
-		b.custom_minimum_size.y = 66
-		b.add_theme_font_size_override("font_size", 14)
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(cw, 204)
 		b.disabled = sold or int(o["p"]) > chips
-		b.add_theme_color_override("font_disabled_color", C_OK if sold else Color(1, 1, 1, 0.38))
-		b.add_theme_stylebox_override("disabled", _flat(Color(1, 1, 1, 0.04), 18, 12))
-		if not b.disabled and String(o["id"]).contains(":"):
-			b.add_theme_stylebox_override("normal", _flat(Color(1, 0.71, 0.15, 0.2), 18, 12))
-		buttons.append(b)
+		var base := Color(0.02, 0.02, 0.03) if not sold else Color(0.03, 0.1, 0.07)
+		b.add_theme_stylebox_override("normal", _flat(base, 14, 0))
+		b.add_theme_stylebox_override("hover", _flat(base.lightened(0.06), 14, 0))
+		b.add_theme_stylebox_override("pressed", _flat(Color(0.2, 0.14, 0.03), 14, 0))
+		b.add_theme_stylebox_override("disabled", _flat(base, 14, 0))
+		b.pressed.connect(_buy_run.bind(i))
+		var art := Control.new()
+		art.set_anchors_preset(Control.PRESET_FULL_RECT)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.draw.connect(_draw_card.bind(art, i))
+		b.add_child(art)
+		grid.add_child(b)
+	var arms := Control.new()
+	arms.custom_minimum_size = Vector2(46.0 * MAX_ARMS, 64)
+	arms.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arms.draw.connect(_draw_arms.bind(arms))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	var rr := _button("Cambiar · %d" % _reroll_cost(), false, _reroll)
-	rr.custom_minimum_size = Vector2(120, 50)
+	rr.custom_minimum_size = Vector2(118, 50)
 	rr.add_theme_font_size_override("font_size", 15)
 	rr.disabled = chips < _reroll_cost()
 	rr.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.38))
@@ -724,13 +751,13 @@ func _run_shop() -> void:
 	if comp["id"] != "mcu":
 		go_txt = "Ir a la oleada %d" % (wave + 1) if wave + 1 < WAVES else "Ir contra %s" % comp["jefe"]
 	var go := _button(go_txt, true, _shop_go)
-	go.custom_minimum_size = Vector2(182, 50)
+	go.custom_minimum_size = Vector2(170, 50)
 	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	go.add_theme_font_size_override("font_size", 16)
 	row.add_child(rr)
 	row.add_child(go)
-	buttons.append(row)
-	_panel(shop_title, "Tienda · %d fichas · armas %d de %d" % [chips, wl.size(), MAX_ARMS], buttons)
+	var where := ("Núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]) if comp["id"] == "mcu" else "Oleada %d de %d" % [wave, WAVES]
+	_panel("Tienda", "%s · tienes %d fichas" % [where, chips], [grid, arms, row])
 
 
 func _buy_run(i: int) -> void:
@@ -1507,6 +1534,168 @@ func _draw_abilities() -> void:
 			hud.draw_rect(Rect2(o, Vector2(bw, 8)), Color(0, 0, 0, 0.55))
 			hud.draw_rect(Rect2(o, Vector2(bw * clampf(float(e["hp"]) / float(e["max"]), 0.0, 1.0), 8)), Color(1, 0.35, 0.3))
 			break
+
+
+# ───────────────────────── iconos de la tienda ─────────────────────────
+
+## Dibuja el icono de un arma o de un componente. Todos son propios de Tovel.
+func _icon(ci: CanvasItem, id: String, c: Vector2, s: float) -> void:
+	var silver := Color("C9CED6")
+	match id:
+		"chispa":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(3, -17) * s, c + Vector2(-10, 3) * s, c + Vector2(-1, 3) * s, c + Vector2(-5, 17) * s, c + Vector2(10, -4) * s, c + Vector2(1, -4) * s]), C_AMBER)
+		"calor":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -17) * s, c + Vector2(11, -2) * s, c + Vector2(10, 9) * s, c + Vector2(0, 16) * s, c + Vector2(-10, 9) * s, c + Vector2(-11, -2) * s, c + Vector2(-4, -6) * s]), C_ORANGE)
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -4) * s, c + Vector2(5, 6) * s, c + Vector2(0, 13) * s, c + Vector2(-5, 6) * s]), C_AMBER)
+		"arco":
+			ci.draw_polyline(PackedVector2Array([c + Vector2(-14, 8) * s, c + Vector2(-6, -8) * s, c + Vector2(0, 4) * s, c + Vector2(6, -10) * s, c + Vector2(14, 6) * s]), Color(0.6, 0.85, 1), 3.5 * s)
+			ci.draw_circle(c + Vector2(-14, 8) * s, 4.0 * s, silver)
+			ci.draw_circle(c + Vector2(14, 6) * s, 4.0 * s, silver)
+		"laser":
+			ci.draw_rect(Rect2(c + Vector2(-16, -7) * s, Vector2(13, 14) * s), Color("44444F"))
+			ci.draw_rect(Rect2(c + Vector2(-3, -4) * s, Vector2(5, 8) * s), silver)
+			ci.draw_line(c + Vector2(2, 0) * s, c + Vector2(17, 0) * s, Color(1, 0.3, 0.3, 0.5), 8.0 * s)
+			ci.draw_line(c + Vector2(2, 0) * s, c + Vector2(17, 0) * s, Color(1, 0.92, 0.92), 3.0 * s)
+		"dron":
+			for q in [Vector2(-11, -11), Vector2(11, -11), Vector2(-11, 11), Vector2(11, 11)]:
+				var qv: Vector2 = q
+				ci.draw_line(c, c + qv * s, Color("8A8E96"), 3.0 * s)
+				ci.draw_circle(c + qv * s, 5.5 * s, Color(1, 1, 1, 0.35))
+				ci.draw_circle(c + qv * s, 2.0 * s, C_PAPER)
+			ci.draw_circle(c, 7.0 * s, C_PAPER)
+			ci.draw_circle(c, 3.5 * s, Color("6C5CE7"))
+		"mina":
+			for i in 8:
+				ci.draw_line(c, c + Vector2.from_angle(TAU * i / 8.0) * 16.0 * s, Color("8A8E96"), 3.0 * s)
+			ci.draw_circle(c, 11.0 * s, Color("2A2A36"))
+			ci.draw_arc(c, 11.0 * s, 0.0, TAU, 20, C_AMBER, 2.0 * s)
+			ci.draw_circle(c, 4.0 * s, Color(1, 0.3, 0.3))
+		"disco":
+			for i in 10:
+				var a := TAU * i / 10.0
+				ci.draw_colored_polygon(PackedVector2Array([c + Vector2.from_angle(a) * 17.0 * s, c + Vector2.from_angle(a + 0.42) * 11.0 * s, c + Vector2.from_angle(a - 0.2) * 11.0 * s]), Color("DCE0E6"))
+			ci.draw_circle(c, 12.0 * s, Color("B8BCC4"))
+			ci.draw_circle(c, 4.0 * s, C_INK)
+		"misil":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(15, -15) * s, c + Vector2(4, -10) * s, c + Vector2(-10, 4) * s, c + Vector2(-4, 10) * s, c + Vector2(10, -4) * s]), C_PAPER)
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(15, -15) * s, c + Vector2(6, -12) * s, c + Vector2(12, -6) * s]), Color(1, 0.3, 0.3))
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-10, 4) * s, c + Vector2(-16, 6) * s, c + Vector2(-6, 16) * s, c + Vector2(-4, 10) * s]), Color("8A8E96"))
+			ci.draw_circle(c + Vector2(-12, 12) * s, 4.0 * s, C_AMBER)
+		"res":
+			ci.draw_line(c + Vector2(-18, 0) * s, c + Vector2(18, 0) * s, silver, 2.5 * s)
+			ci.draw_rect(Rect2(c + Vector2(-12, -7) * s, Vector2(24, 14) * s), Color("D9B98A"))
+			var bands: Array = [Color("8B4513"), C_INK, Color("D0342C"), C_PAD]
+			for j in 4:
+				var band: Color = bands[j]
+				ci.draw_rect(Rect2(c + Vector2(-9 + j * 5.5, -7) * s, Vector2(3, 14) * s), band)
+		"cri":
+			ci.draw_line(c + Vector2(-5, 6) * s, c + Vector2(-5, 17) * s, silver, 2.5 * s)
+			ci.draw_line(c + Vector2(5, 6) * s, c + Vector2(5, 17) * s, silver, 2.5 * s)
+			ci.draw_rect(Rect2(c + Vector2(-12, -12) * s, Vector2(24, 20) * s), silver)
+			ci.draw_rect(Rect2(c + Vector2(-9, -9) * s, Vector2(18, 14) * s), Color("E8ECF2"))
+			ci.draw_line(c + Vector2(-6, -2) * s, c + Vector2(6, -2) * s, Color("8A8E96"), 2.0 * s)
+		"bob":
+			ci.draw_line(c + Vector2(-18, 6) * s, c + Vector2(18, 6) * s, silver, 2.5 * s)
+			for j in 4:
+				ci.draw_arc(c + Vector2(-10.5 + j * 7.0, 4) * s, 5.0 * s, PI, TAU, 12, Color("D98A2B"), 3.5 * s)
+		"amp":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-11, -14) * s, c + Vector2(14, 0) * s, c + Vector2(-11, 14) * s]), C_PAPER)
+			ci.draw_line(c + Vector2(-18, -6) * s, c + Vector2(-11, -6) * s, silver, 2.5 * s)
+			ci.draw_line(c + Vector2(-18, 6) * s, c + Vector2(-11, 6) * s, silver, 2.5 * s)
+			ci.draw_line(c + Vector2(-7, -6) * s, c + Vector2(-2, -6) * s, C_INK, 2.0 * s)
+			ci.draw_line(c + Vector2(-4.5, -8.5) * s, c + Vector2(-4.5, -3.5) * s, C_INK, 2.0 * s)
+			ci.draw_line(c + Vector2(-7, 6) * s, c + Vector2(-2, 6) * s, C_INK, 2.0 * s)
+		"led":
+			ci.draw_line(c + Vector2(-4, 6) * s, c + Vector2(-4, 17) * s, silver, 2.5 * s)
+			ci.draw_line(c + Vector2(4, 6) * s, c + Vector2(4, 14) * s, silver, 2.5 * s)
+			ci.draw_circle(c + Vector2(0, -3) * s, 9.0 * s, Color(1, 0.3, 0.3))
+			ci.draw_rect(Rect2(c + Vector2(-9, -3) * s, Vector2(18, 9) * s), Color(1, 0.3, 0.3))
+			ci.draw_rect(Rect2(c + Vector2(-11, 5) * s, Vector2(22, 3) * s), Color(0.8, 0.2, 0.2))
+			ci.draw_circle(c + Vector2(-3, -6) * s, 2.5 * s, Color(1, 0.8, 0.8))
+			for a in [-2.2, -1.57, -0.94]:
+				var av: float = a
+				ci.draw_line(c + Vector2(0, -3) * s + Vector2.from_angle(av) * 12.0 * s, c + Vector2(0, -3) * s + Vector2.from_angle(av) * 16.0 * s, C_AMBER, 2.0 * s)
+		"fus":
+			ci.draw_rect(Rect2(c + Vector2(-10, -6) * s, Vector2(20, 12) * s), Color(0.75, 0.85, 0.95, 0.45))
+			ci.draw_line(c + Vector2(-10, 0) * s, c + Vector2(10, 0) * s, Color("8A8E96"), 1.5 * s)
+			ci.draw_rect(Rect2(c + Vector2(-17, -7) * s, Vector2(8, 14) * s), silver)
+			ci.draw_rect(Rect2(c + Vector2(9, -7) * s, Vector2(8, 14) * s), silver)
+		"ima":
+			ci.draw_arc(c + Vector2(0, -2) * s, 10.0 * s, PI, TAU, 16, Color(0.85, 0.2, 0.2), 7.0 * s)
+			ci.draw_rect(Rect2(c + Vector2(-13.5, -2) * s, Vector2(7, 10) * s), Color(0.85, 0.2, 0.2))
+			ci.draw_rect(Rect2(c + Vector2(6.5, -2) * s, Vector2(7, 10) * s), Color(0.85, 0.2, 0.2))
+			ci.draw_rect(Rect2(c + Vector2(-13.5, 8) * s, Vector2(7, 7) * s), silver)
+			ci.draw_rect(Rect2(c + Vector2(6.5, 8) * s, Vector2(7, 7) * s), silver)
+		"bat":
+			ci.draw_rect(Rect2(c + Vector2(-4, -17) * s, Vector2(8, 5) * s), silver)
+			ci.draw_rect(Rect2(c + Vector2(-9, -12) * s, Vector2(18, 28) * s), Color("2A2A36"))
+			ci.draw_rect(Rect2(c + Vector2(-9, -12) * s, Vector2(18, 9) * s), C_PAD)
+			ci.draw_rect(Rect2(c + Vector2(-5, 2) * s, Vector2(10, 3) * s), C_OK)
+			ci.draw_rect(Rect2(c + Vector2(-1.5, -1.5) * s, Vector2(3, 10) * s), C_OK)
+		_:
+			ci.draw_circle(c, 10.0 * s, silver)
+
+
+func _chip_icon(ci: CanvasItem, c: Vector2) -> void:
+	ci.draw_rect(Rect2(c - Vector2(8, 2.5), Vector2(16, 5)), C_PAD)
+	ci.draw_rect(Rect2(c - Vector2(2.5, 8), Vector2(5, 16)), C_PAD)
+	ci.draw_rect(Rect2(c - Vector2(5.5, 5.5), Vector2(11, 11)), C_INK)
+	ci.draw_rect(Rect2(c - Vector2(5.5, 5.5), Vector2(11, 11)), C_PAD, false, 1.0)
+
+
+func _offer_key(id: String) -> String:
+	return id.substr(2) if id.contains(":") else id
+
+
+func _draw_card(ci: Control, i: int) -> void:
+	var o: Dictionary = offers[i]
+	var id: String = o["id"]
+	var sold: bool = o["sold"]
+	var poor: bool = int(o["p"]) > chips and not sold
+	var w := ci.size.x
+	var h := ci.size.y
+	var is_arm := id.contains(":")
+	ci.draw_rect(Rect2(Vector2(8, 8), Vector2(46, 46)), Color("2A2A36"))
+	ci.draw_rect(Rect2(Vector2(8, 8), Vector2(46, 46)), C_AMBER if is_arm else Color(1, 1, 1, 0.25), false, 1.5)
+	_icon(ci, _offer_key(id), Vector2(31, 31), 1.05)
+	ci.draw_string(font, Vector2(62, 25), String(o["c"]), HORIZONTAL_ALIGNMENT_LEFT, w - 66.0, 12, C_AMBER if is_arm else Color(0.75, 0.85, 1))
+	if is_arm:
+		var lvl := int(wl.get(_offer_key(id), 0)) + (0 if sold else 1)
+		for k in 3:
+			ci.draw_rect(Rect2(Vector2(62 + k * 11, 34), Vector2(8, 6)), C_AMBER if k < lvl else Color(1, 1, 1, 0.18))
+	ci.draw_multiline_string(font, Vector2(9, 74), String(o["n"]), HORIZONTAL_ALIGNMENT_LEFT, w - 18.0, 15, 2, Color.WHITE)
+	var y := 74.0 + 19.0 * font.get_multiline_string_size(String(o["n"]), HORIZONTAL_ALIGNMENT_LEFT, w - 18.0, 15, 2).y / font.get_height(15) + 2.0
+	var lines: Array = o["l"]
+	for k in lines.size():
+		var txt := String(lines[k])
+		var col := Color(0.55, 0.95, 0.65) if k == 0 else Color(1, 1, 1, 0.62)
+		ci.draw_multiline_string(font, Vector2(9, y), txt, HORIZONTAL_ALIGNMENT_LEFT, w - 18.0, 12, 3, col)
+		y += 15.0 * font.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, w - 18.0, 12, 3).y / font.get_height(12) + 3.0
+	if sold:
+		ci.draw_string(font, Vector2(9, h - 11.0), "Comprado", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, C_OK)
+	else:
+		_chip_icon(ci, Vector2(18, h - 16.0))
+		ci.draw_string(font, Vector2(32, h - 10.0), str(int(o["p"])), HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(1, 0.45, 0.45) if poor else Color.WHITE)
+	if poor:
+		ci.draw_rect(Rect2(Vector2.ZERO, ci.size), Color(0.06, 0.06, 0.08, 0.45))
+
+
+func _draw_arms(ci: Control) -> void:
+	ci.draw_string(font, Vector2(0, 14), "Armas %d de %d" % [wl.size(), MAX_ARMS], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.75))
+	var x := 0.0
+	for k in MAX_ARMS:
+		var r := Rect2(Vector2(x, 22), Vector2(40, 40))
+		ci.draw_rect(r, Color("2A2A36"))
+		if k < wl.size():
+			var key: String = wl.keys()[k]
+			var lvl := int(wl[key])
+			ci.draw_rect(r, C_AMBER if lvl >= 3 else Color(1, 1, 1, 0.3), false, 1.5)
+			_icon(ci, key, r.get_center() + Vector2(0, -2), 0.85)
+			for j in 3:
+				ci.draw_rect(Rect2(Vector2(x + 7 + j * 9, 56), Vector2(7, 3)), C_AMBER if j < lvl else Color(1, 1, 1, 0.18))
+		else:
+			ci.draw_rect(r, Color(1, 1, 1, 0.12), false, 1.5)
+		x += 46.0
 
 
 # ───────────────────────── entrada ─────────────────────────
@@ -2598,9 +2787,10 @@ func _draw_hud() -> void:
 		for w in wl.keys():
 			var lvl := int(wl[w])
 			var a: Dictionary = ARMAS[w]
-			var txt := "%s · evolucionada" % a["evo"] if lvl >= 3 else "%s · nivel %d" % [a["n"], lvl]
-			hud.draw_string(font, Vector2(14, y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, C_AMBER if lvl >= 3 else Color(1, 1, 1, 0.75))
-			y += 17.0
+			var txt := String(a["evo"]) if lvl >= 3 else "%s %d" % [a["n"], lvl]
+			_icon(hud, w, Vector2(24, y - 4.0), 0.5)
+			hud.draw_string(font, Vector2(40, y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, C_AMBER if lvl >= 3 else Color(1, 1, 1, 0.75))
+			y += 21.0
 	if (state != PLAY and state != HUB) or joy_id == -1:
 		return
 	hud.draw_circle(joy_o, 46.0, Color(1, 1, 1, 0.1))

@@ -3,7 +3,7 @@ extends Node2D
 ## La placa es la base. Desde ahí el robot entra a cada componente tomado por las fallas,
 ## lo libera, gana un arma nueva y la amenaza sube. Todo se dibuja con formas.
 
-enum { MENU, HUB, INFO, PLAY, PICK, END, CODE }
+enum { MENU, HUB, INFO, PLAY, PICK, END, CODE, LVLUP }
 
 const HUB_RECT := Rect2(0, 0, 900, 900)
 const LVL_RECT := Rect2(0, 0, 1300, 1300)
@@ -62,6 +62,9 @@ const SITES := [
 	{"t": "soldar", "pos": Vector2(738, 423), "n": "Soldadura fría", "f": "Una soldadura fría se ve opaca y hace mal contacto; se arregla recalentándola."},
 	{"t": "cambiar", "pos": Vector2(450, 250), "n": "Resistencia SMD quemada", "f": "Una resistencia SMD quemada no se repara: se desuelda y se pone otra del mismo valor."},
 	{"t": "cambiar", "pos": Vector2(760, 610), "n": "Condensador hinchado", "f": "Un condensador hinchado perdió su capacidad; se cambia respetando la polaridad."},
+	{"t": "quiz", "pos": Vector2(200, 350), "n": "Resistencia sin marcar", "f": "El valor de una resistencia se lee en sus bandas: dos cifras y luego cuántos ceros."},
+	{"t": "ruta", "pos": Vector2(480, 520), "n": "Pista cortada", "f": "Una pista cortada se repara punto por punto, uniendo los tramos con estaño.",
+		"pts": [Vector2(480, 520), Vector2(510, 590), Vector2(540, 680), Vector2(540, 780)]},
 ]
 const SHOP := Rect2(402, 672, 96, 36)
 const TRAY := Rect2(374, 792, 152, 28)
@@ -119,6 +122,37 @@ const ARMAS := {
 ## Armas que no se ganan liberando: aparecen como «arma nueva» entre oleadas.
 const EXTRA_ARMS := ["mina", "disco", "misil"]
 const MAX_ARMS := 6
+
+## Robots para elegir. «need» es cuántos componentes hay que liberar para tenerlo.
+const HEROES := [
+	{"id": "tec", "n": "Técnico", "d": "Equilibrado: sin ventajas ni defectos.", "need": 0, "col": "F2542D"},
+	{"id": "vel", "n": "Veloz", "d": "+25 % de velocidad e Impulso cada 2 s. −30 de vida.", "need": 1, "col": "3FA7F2"},
+	{"id": "tan", "n": "Tanque", "d": "+60 de vida y un escudo por oleada. −15 % de velocidad.", "need": 2, "col": "6FBF4A"},
+	{"id": "ing", "n": "Ingeniero", "d": "La tienda cuesta 20 % menos. −10 % de daño.", "need": 3, "col": "B06CF2"},
+]
+
+## Familias de armas: dos o tres de la misma dan un extra.
+const FAM := {"chispa": "ele", "arco": "ele", "laser": "ele", "calor": "exp", "mina": "exp", "misil": "exp", "dron": "mec", "disco": "mec"}
+const FAM_N := {"ele": "Familia eléctrica", "exp": "Familia de calor", "mec": "Familia mecánica"}
+
+## Objetos raros: un efecto fuerte con su costo.
+const RARES := [
+	{"id": "r:sob", "n": "Sobretensión", "l": ["Daño ×1,5", "Tu vida máxima baja al 60 %."], "ic": "chispa"},
+	{"id": "r:sup", "n": "Supercondensador", "l": ["Cadencia ×1,4", "Te mueves 15 % más lento."], "ic": "cri"},
+	{"id": "r:rec", "n": "Reciclador", "l": ["Cada ficha que recoges te cura", "Sin costo: solo es difícil de encontrar."], "ic": "bat"},
+	{"id": "r:esp", "n": "Blindaje reactivo", "l": ["Las fallas que te tocan reciben 12 de daño", "Recibes 10 % más de daño."], "ic": "bli"},
+	{"id": "r:tur", "n": "Turbo", "l": ["Velocidad ×1,25", "Tu alcance baja a 0,8."], "ic": "mot"},
+]
+
+const FIN := {"id": "fin", "n": "Sin fin", "pos": Vector2(450, 700), "sz": Vector2(0, 0), "h": 0.0, "ref": "", "bg": Color("10343A"), "arma": "", "f": "", "jefe": "Sobrecarga"}
+const MINIS := [
+	{"id": "m:vid", "n": "+10 de vida máxima"}, {"id": "m:dmg", "n": "+5 % de daño"}, {"id": "m:rat", "n": "+5 % de cadencia"},
+	{"id": "m:vel", "n": "+4 % de velocidad"}, {"id": "m:alc", "n": "+6 % de alcance"},
+]
+const DAY_MODS := [
+	{"id": "fast", "n": "fallas 25 % más rápidas"}, {"id": "cheap", "n": "tienda a mitad de precio"}, {"id": "rich", "n": "doble de fichas"},
+	{"id": "half", "n": "vida a la mitad"}, {"id": "noab", "n": "sin habilidades"},
+]
 
 ## Puntos calientes de la Resistencia y aviso del peligro de cada componente.
 const HOT := [Vector2(330, 330), Vector2(970, 330), Vector2(650, 520), Vector2(330, 960), Vector2(970, 960), Vector2(650, 1090)]
@@ -235,6 +269,27 @@ var code_pool: Array = []
 var ab_cd: Dictionary = {}
 var offers: Array = []
 var level_t := 0.0
+var hero := "tec"
+var best_fin := 0
+var st: Dictionary = {}
+var daily_done := ""
+var daily_score := 0
+var mode := ""
+var mods: Dictionary = {}
+var syn_rate := 1.0
+var syn_dmg := 1.0
+var syn_speed := 1.0
+var syn_txt := ""
+var rare: Dictionary = {}
+var combo := 0
+var combo_t := 0.0
+var xp := 0
+var p_lvl := 1
+var lvl_pending := false
+var ev_t := -1.0
+var quiz: Array = [1, 0, 2]
+var quiz_gate := false
+var dark_t := 0.0
 var banner := ""
 var banner_t := 0.0
 var hurt_t := 0.0
@@ -286,6 +341,22 @@ func _ready() -> void:
 	_menu()
 	# solo en compilaciones de prueba: ?nivel=tra entra directo y ?tienda=90 abre la tienda con esas fichas
 	if OS.is_debug_build() and OS.has_feature("web"):
+		match String(JavaScriptBridge.eval("new URLSearchParams(location.search).get('pantalla')||''")):
+			"robots":
+				_heroes()
+			"coleccion":
+				st = {"w": {"chispa": true, "calor": true, "mina": true, "arco": true}, "k": {"0": true, "1": true, "2": true, "5": true}, "j": {"res": true}, "kills": 412, "combo": 31, "rep": 4, "evo": true}
+				_collection()
+			"reto":
+				_day_info()
+			"examen":
+				_hub()
+				_quiz("")
+			"sinfin":
+				_start_fin()
+				combo = 14
+				combo_t = 2.0
+				xp = 14
 		var lvl := String(JavaScriptBridge.eval("new URLSearchParams(location.search).get('nivel')||''"))
 		for c in COMPS:
 			if c["id"] == lvl:
@@ -360,7 +431,7 @@ func _build_ui() -> void:
 	hud.add_child(bar)
 
 	lbl_chips = _label("", 16)
-	lbl_chips.position = Vector2(14, 58)
+	lbl_chips.position = Vector2(14, 62)
 	hud.add_child(lbl_chips)
 
 	lbl_top = _label("", 16)
@@ -471,28 +542,61 @@ func _set_hud(play: bool, any: bool) -> void:
 	btn_pause.visible = play
 
 
+func _small(text: String, action: Callable, on := true) -> Button:
+	var b := _button(text, false, action)
+	b.custom_minimum_size = Vector2(151, 46)
+	b.add_theme_font_size_override("font_size", 14)
+	b.disabled = not on
+	b.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.35))
+	b.add_theme_stylebox_override("disabled", _flat(Color(1, 1, 1, 0.04), 18, 12))
+	return b
+
+
 func _menu() -> void:
 	state = MENU
+	mode = ""
+	mods.clear()
 	get_tree().paused = false
 	_set_world(HUB_RECT)
 	p_pos = Vector2(450, 748)
 	cam.position = Vector2(450, 450)
 	_set_hud(false, false)
 	var n := _threat()
-	var body := "Las fallas tomaron los componentes de la placa. Súbete a cada uno, libéralo y gana un arma nueva.\n\nEntre oleadas hay una tienda: con las fichas compras armas (hasta seis) y componentes. Las que no gastes sirven en el taller de la base.\n\nMuévete arrastrando el dedo o con las flechas. Las armas disparan solas; las habilidades están abajo a la derecha (Espacio, E y Q en el teclado)."
-	var buttons: Array = [_button("Entrar a la placa" if n == 0 else "Seguir: %d de %d liberados" % [n, COMPS.size()], true, _hub)]
-	if n > 0 or total_chips > 0:
-		buttons.append(_button("Empezar de cero", false, _reset))
-	buttons.append(_sound_button())
+	var body := "Las fallas tomaron la placa. Libera cada componente, compra armas entre oleadas y repara averías en la base."
+	var extra := n >= 1
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	grid.add_child(_small("Robot: %s" % _hero()["n"], _heroes))
+	grid.add_child(_small("Colección y logros", _collection))
+	grid.add_child(_small("Sin fin%s" % ((" · oleada %d" % best_fin) if best_fin > 0 else ""), _start_fin, extra))
+	grid.add_child(_small("Reto de hoy%s" % (" · hecho" if daily_done == _today() else ""), _day_info, extra))
+	grid.add_child(_small("Sonido: sí" if sound_on else "Sonido: no", _toggle_sound))
+	grid.add_child(_small("Empezar de cero", _reset, n > 0 or total_chips > 0))
 	toast_box.visible = false
-	_panel("Sobrecarga", body, buttons)
+	_panel("Sobrecarga", body, [_button("Entrar a la placa" if n == 0 else "Seguir: %d de %d liberados" % [n, COMPS.size()], true, _hub), grid])
+	if not extra:
+		box.add_child(_text("El modo sin fin y el reto de hoy se abren al liberar un componente.", 12, Color(1, 1, 1, 0.55)))
 	box.add_child(_text("Un juego de Tovel · Desarrollado por A.T.", 13, Color(1, 1, 1, 0.5)))
+
+
+func _day_info() -> void:
+	var p := _day_plan()
+	var body := "Hoy toca: %s.\nReglas: %s y %s.\n\nEs igual para todos durante el día. Puntos: fichas más el doble de fallas eliminadas." % [p["comp"]["n"], p["a"]["n"], p["b"]["n"]]
+	if daily_done == _today():
+		body += "\n\nYa lo superaste hoy con %d puntos. Puedes mejorar tu marca." % daily_score
+	_panel("Reto de hoy", body, [_button("Jugar el reto", true, _start_day), _button("Volver", false, _menu)])
 
 
 func _reset() -> void:
 	freed.clear()
 	perm.clear()
 	tasks.clear()
+	hero = "tec"
+	best_fin = 0
+	st.clear()
+	daily_done = ""
 	carrying = false
 	total_chips = 0
 	comp = {}
@@ -511,7 +615,7 @@ func _toggle_pause() -> void:
 		tree.paused = true
 		joy_id = -1
 		joy_v = Vector2.ZERO
-		_panel("Pausa", ("Microcontrolador · núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]) if comp["id"] == "mcu" else "%s · oleada %d de %d" % [comp["n"], wave, WAVES], [
+		_panel("Pausa", ("Microcontrolador · núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]) if comp["id"] == "mcu" else "%s · %s" % [comp["n"], _wave_txt()], [
 			_button("Seguir", true, _toggle_pause),
 			_button("Volver a la base", false, _hub),
 			_sound_button(),
@@ -583,7 +687,7 @@ func _info(c: Dictionary) -> void:
 				body += "\n\nPor dentro hay cinco núcleos infectados por un virus. Párate junto a cada uno, abre la laptop y elige la línea de código correcta para limpiarlo."
 			else:
 				body += "\n\nDespués, las fallas de toda la placa serán más fuertes."
-		buttons.append(_button("Entrar", true, _enter.bind(c)))
+		buttons.append(_button("Entrar", true, _enter_normal.bind(c)))
 	buttons.append(_button("Seguir en la base", false, _leave_info.bind(id)))
 	_panel(c["n"], body, buttons)
 
@@ -615,6 +719,25 @@ func _enter(c: Dictionary) -> void:
 	p_speed *= 1.0 + 0.05 * int(perm.get("mot", 0))
 	p_magnet *= 1.0 + 0.25 * int(perm.get("rec", 0))
 	p_regen = 0.5 * int(perm.get("aut", 0))
+	match hero:
+		"vel":
+			p_speed *= 1.25
+			p_max -= 30.0
+		"tan":
+			p_max += 60.0
+			p_speed *= 0.85
+			p_fuses += 1
+		"ing":
+			g_dmg *= 0.9
+	if mods.has("half"):
+		p_max *= 0.5
+	p_hp = p_max
+	rare.clear()
+	combo = 0
+	combo_t = 0.0
+	xp = 0
+	p_lvl = 1
+	lvl_pending = false
 	toast_box.visible = false
 	_sfx("entra")
 	chips = 0
@@ -645,6 +768,7 @@ func _enter(c: Dictionary) -> void:
 	node_gate = -1
 	stand_t = 0.0
 	boss_out = false
+	_resyn()
 	_next_wave()
 	level_t = 0.0
 	if comp["id"] == "mcu":
@@ -655,7 +779,9 @@ func _enter(c: Dictionary) -> void:
 
 func _next_wave() -> void:
 	wave += 1
-	wave_t = 20.0 + wave * 2.0
+	wave_t = minf(30.0, 20.0 + wave * 2.0)
+	ev_t = rng.randf_range(6.0, 13.0) if comp["id"] != "mcu" else -1.0
+	dark_t = 0.0
 	spawn_t = 0.6
 	p_shield = p_fuses
 	p_inv = 1.0
@@ -668,7 +794,7 @@ func _next_wave() -> void:
 	banner = "Oleada %d" % wave
 	banner_t = 1.8
 	music.pitch_scale = 1.0
-	if wave == WAVES:
+	if _boss_wave():
 		warns.append({"pos": _spawn_point(), "t": 1.3, "k": 5})
 		_sfx("jefe")
 		banner = String(comp["jefe"])
@@ -685,7 +811,7 @@ func _end_wave() -> void:
 	ebul.clear()
 	warns.clear()
 	fx.clear()
-	if wave >= WAVES:
+	if wave >= WAVES and mode != "fin":
 		_finish(true)
 		return
 	_offer("Oleada %d superada" % wave, "Elige una mejora. Llevas %d fichas." % chips)
@@ -704,7 +830,7 @@ func _offer(title: String, _text: String) -> void:
 
 func _price(base: float, per_wave: float) -> int:
 	var w := wave if comp["id"] != "mcu" else 1 + _clean_count()
-	return int(round((base + per_wave * w) * (1.0 + 0.2 * _threat())))
+	return int(round((base + per_wave * minf(w, 12.0)) * (1.0 + 0.2 * _th()) * (pow(1.07, wave) if mode == "fin" else 1.0) * (0.8 if hero == "ing" else 1.0) * (0.5 if mods.has("cheap") else 1.0)))
 
 
 func _roll() -> void:
@@ -732,6 +858,14 @@ func _roll() -> void:
 		var u: Dictionary = pool[i]
 		i += 1
 		offers.append({"id": String(u["id"]), "n": String(u["n"]), "c": "Componente", "l": [String(u["d"]), String(u["f"])], "p": _price(10.0, 3.0)})
+	if rng.randf() < 0.22:
+		var rs: Array = []
+		for r in RARES:
+			if not rare.has(r["id"]):
+				rs.append(r)
+		if not rs.is_empty():
+			var r: Dictionary = rs[rng.randi() % rs.size()]
+			offers[offers.size() - 1] = {"id": String(r["id"]), "n": String(r["n"]), "c": "Objeto raro", "l": r["l"], "p": _price(24.0, 5.0), "ic": String(r["ic"])}
 	offers.shuffle()
 	for o in offers:
 		o["sold"] = false
@@ -768,7 +902,7 @@ func _run_shop() -> void:
 		b.add_child(art)
 		grid.add_child(b)
 	var arms := Control.new()
-	arms.custom_minimum_size = Vector2(46.0 * MAX_ARMS, 102)
+	arms.custom_minimum_size = Vector2(46.0 * MAX_ARMS, 118)
 	arms.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	arms.draw.connect(_draw_arms.bind(arms))
 	var row := HBoxContainer.new()
@@ -781,14 +915,14 @@ func _run_shop() -> void:
 	rr.add_theme_stylebox_override("disabled", _flat(Color(1, 1, 1, 0.04), 18, 12))
 	var go_txt := "Seguir"
 	if comp["id"] != "mcu":
-		go_txt = "Ir a la oleada %d" % (wave + 1) if wave + 1 < WAVES else "Ir contra %s" % comp["jefe"]
+		go_txt = "Ir contra %s" % comp["jefe"] if ((wave + 1) % 5 == 0 if mode == "fin" else wave + 1 >= WAVES) else "Ir a la oleada %d" % (wave + 1)
 	var go := _button(go_txt, true, _shop_go)
 	go.custom_minimum_size = Vector2(170, 50)
 	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	go.add_theme_font_size_override("font_size", 16)
 	row.add_child(rr)
 	row.add_child(go)
-	var where := ("Núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]) if comp["id"] == "mcu" else "Oleada %d de %d" % [wave, WAVES]
+	var where := ("Núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]) if comp["id"] == "mcu" else _wave_txt().capitalize()
 	_panel("Tienda", "%s · tienes %d fichas" % [where, chips], [grid, arms, row])
 
 
@@ -831,9 +965,24 @@ func _pick(id: String) -> void:
 	if id.begins_with("n:"):
 		wl[id.substr(2)] = 1
 		wt[id.substr(2)] = 0.3
+	elif id.begins_with("r:"):
+		rare[id] = true
+		match id:
+			"r:sob":
+				g_dmg *= 1.5
+				p_max *= 0.6
+				p_hp = minf(p_hp, p_max)
+			"r:sup":
+				g_rate *= 1.4
+				p_speed *= 0.85
+			"r:tur":
+				p_speed *= 1.25
+				p_range *= 0.8
 	elif id.begins_with("w:"):
 		var w := id.substr(2)
 		wl[w] = int(wl[w]) + 1
+		if int(wl[w]) >= 3:
+			st["evo"] = true
 	else:
 		match id:
 			"res":
@@ -854,6 +1003,7 @@ func _pick(id: String) -> void:
 			"bat":
 				p_hp = minf(p_max, p_hp + 40.0)
 				p_regen += 1.2
+	_resyn()
 
 
 func _finish(won: bool) -> void:
@@ -865,6 +1015,24 @@ func _finish(won: bool) -> void:
 	var title := ""
 	var body := ""
 	var buttons: Array = []
+	if mode == "fin":
+		var record := wave > best_fin
+		best_fin = maxi(best_fin, wave)
+		_save()
+		_panel("Fin de la racha", "Llegaste a la oleada %d del modo sin fin. %d fichas · %d fallas eliminadas.\n\n%s" % [wave, chips, kills, "¡Nueva mejor marca!" if record else "Mejor marca: oleada %d." % best_fin], [
+			_button("Otra vez", true, _start_fin), _button("Volver a la base", false, _hub)])
+		return
+	if mode == "dia":
+		var score := chips + kills * 2
+		if won:
+			st["dia"] = int(st.get("dia", 0)) + (1 if daily_done != _today() else 0)
+			if daily_done != _today() or score > daily_score:
+				daily_score = score
+			daily_done = _today()
+		_save()
+		_panel("Reto de hoy superado" if won else "Reto de hoy fallido", "%s\n\nPuntos: %d (fichas más el doble de fallas eliminadas).%s" % [_day_txt(), score, ("\nTu mejor marca de hoy: %d." % daily_score) if daily_done == _today() else ""], [
+			_button("Intentar otra vez", true, _start_day), _button("Volver a la base", false, _hub)])
+		return
 	if won:
 		var first := not freed.has(id)
 		freed[id] = true
@@ -906,6 +1074,13 @@ func _load() -> void:
 		freed[String(id)] = true
 	total_chips = int(data.get("chips", 0))
 	sound_on = bool(data.get("sound", true))
+	hero = String(data.get("hero", "tec"))
+	best_fin = int(data.get("fin", 0))
+	daily_done = String(data.get("dia", ""))
+	daily_score = int(data.get("dia_p", 0))
+	var sd = data.get("st", {})
+	if typeof(sd) == TYPE_DICTIONARY:
+		st = sd
 	var pm = data.get("perm", {})
 	if typeof(pm) == TYPE_DICTIONARY:
 		for k in pm.keys():
@@ -915,7 +1090,7 @@ func _load() -> void:
 func _save() -> void:
 	var f := FileAccess.open(SAVE, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"freed": freed.keys(), "chips": total_chips, "perm": perm, "sound": sound_on}))
+		f.store_string(JSON.stringify({"freed": freed.keys(), "chips": total_chips, "perm": perm, "sound": sound_on, "hero": hero, "fin": best_fin, "dia": daily_done, "dia_p": daily_score, "st": st}))
 
 
 # ───────────────────────── sonido ─────────────────────────
@@ -1069,6 +1244,30 @@ func _repairs(dt: float, moving: bool) -> void:
 		var s: Dictionary = SITES[int(t["s"])]
 		var near := p_pos.distance_to(s["pos"]) < 40.0
 		var kind := String(s["t"])
+		if kind == "ruta":
+			# pasar por los cuatro puntos, en orden, soldando cada tramo
+			var idx := int(t.get("i", 0))
+			var pts: Array = s["pts"]
+			var goal: Vector2 = pts[idx]
+			if hint_s != int(t["s"]) and p_pos.distance_to(goal) < 90.0:
+				hint_s = int(t["s"])
+				_toast("Pista cortada. Pasa por los cuatro puntos en orden para soldarla.")
+			if p_pos.distance_to(goal) < 26.0:
+				t["i"] = idx + 1
+				t["p"] = float(idx + 1) / 4.0
+				_sfx("suelda")
+				_burst(goal, C_AMBER, 8)
+				if idx + 1 >= pts.size():
+					_task_done(i)
+			continue
+		if kind == "quiz":
+			var close := p_pos.distance_to(s["pos"]) < 44.0
+			if not close:
+				quiz_gate = false
+			elif not moving and not quiz_gate:
+				_quiz("")
+				return
+			continue
 		if kind == "cambiar" and not carrying:
 			needs_part = true
 		var working := near and not moving and (kind == "soldar" or carrying)
@@ -1083,6 +1282,7 @@ func _repairs(dt: float, moving: bool) -> void:
 				if kind == "cambiar":
 					carrying = false
 				total_chips += 12
+				st["rep"] = int(st.get("rep", 0)) + 1
 				_save()
 				_sfx("listo")
 				_burst(s["pos"], C_OK, 12)
@@ -1321,6 +1521,8 @@ func _draw_nodes() -> void:
 
 func _abilities() -> Array:
 	var out: Array = []
+	if mods.has("noab"):
+		return out
 	for a in ABS:
 		if _threat() >= int(a["need"]):
 			out.append(a)
@@ -1345,7 +1547,7 @@ func _use(id: String) -> void:
 		return
 	match id:
 		"dash":
-			ab_cd[id] = 3.0
+			ab_cd[id] = 2.0 if hero == "vel" else 3.0
 			dash_t = 0.18
 			dash_dir = p_face
 			p_inv = maxf(p_inv, 0.4)
@@ -1701,6 +1903,355 @@ func _draw_perm(ci: Control, i: int) -> void:
 			ci.draw_rect(Rect2(Vector2.ZERO, ci.size), Color(0.06, 0.06, 0.08, 0.45))
 
 
+# ───────────────────────── modos, robots, sinergias y eventos ─────────────────────────
+
+## Amenaza que se usa dentro de una partida: la real, la del modo sin fin o la del reto.
+func _th() -> int:
+	if mode == "fin":
+		return mini(4, int(wave / 3.0))
+	if mode == "dia":
+		return 2
+	return _threat()
+
+
+func _boss_wave() -> bool:
+	return wave % 5 == 0 if mode == "fin" else wave == WAVES
+
+
+func _wave_txt() -> String:
+	return "oleada %d" % wave if mode == "fin" else "oleada %d de %d" % [wave, WAVES]
+
+
+func _hero() -> Dictionary:
+	for h in HEROES:
+		if h["id"] == hero:
+			return h
+	return HEROES[0]
+
+
+func _enter_normal(c: Dictionary) -> void:
+	mode = ""
+	mods.clear()
+	_enter(c)
+
+
+func _start_fin() -> void:
+	mode = "fin"
+	mods.clear()
+	_enter(FIN)
+
+
+func _today() -> String:
+	var d := Time.get_date_dict_from_system()
+	return "%04d-%02d-%02d" % [int(d["year"]), int(d["month"]), int(d["day"])]
+
+
+## El reto cambia cada día: un componente y dos reglas, iguales para todos ese día.
+func _day_plan() -> Dictionary:
+	var d := Time.get_date_dict_from_system()
+	var day_n := int(d["year"]) * 372 + int(d["month"]) * 31 + int(d["day"])
+	var a := day_n % DAY_MODS.size()
+	var b := (a + 1 + (day_n / 5) % (DAY_MODS.size() - 1)) % DAY_MODS.size()
+	return {"comp": COMPS[day_n % 4], "a": DAY_MODS[a], "b": DAY_MODS[b]}
+
+
+func _day_txt() -> String:
+	var p := _day_plan()
+	return "%s · %s · %s" % [p["comp"]["n"], p["a"]["n"], p["b"]["n"]]
+
+
+func _start_day() -> void:
+	var p := _day_plan()
+	mode = "dia"
+	mods.clear()
+	mods[String(p["a"]["id"])] = true
+	mods[String(p["b"]["id"])] = true
+	_enter(p["comp"])
+
+
+## Sinergias: llevar dos o tres armas de la misma familia da un extra.
+func _resyn() -> void:
+	var n := {"ele": 0, "exp": 0, "mec": 0}
+	for w in wl.keys():
+		n[String(FAM[w])] = int(n[String(FAM[w])]) + 1
+		st_seen("w", w)
+	syn_rate = 1.25 if int(n["ele"]) >= 3 else (1.12 if int(n["ele"]) == 2 else 1.0)
+	syn_dmg = 1.25 if int(n["exp"]) >= 3 else (1.12 if int(n["exp"]) == 2 else 1.0)
+	syn_speed = 1.1 if int(n["mec"]) >= 2 else 1.0
+	var parts: Array = []
+	if syn_rate > 1.0:
+		parts.append("eléctricas +%d %% cadencia" % int(round((syn_rate - 1.0) * 100.0)))
+	if syn_dmg > 1.0:
+		parts.append("de calor +%d %% daño" % int(round((syn_dmg - 1.0) * 100.0)))
+	if syn_speed > 1.0:
+		parts.append("mecánicas +10 % velocidad")
+	syn_txt = "Sinergias: " + (", ".join(parts) if not parts.is_empty() else "ninguna (junta 2 armas de una familia)")
+	if wl.size() >= MAX_ARMS:
+		st["six"] = true
+
+
+func st_seen(group: String, key) -> void:
+	var g: Dictionary = st.get(group, {})
+	g[str(key)] = true
+	st[group] = g
+
+
+func _xp_need() -> int:
+	return 12 + 10 * p_lvl + 2 * p_lvl * p_lvl
+
+
+func _levelup() -> void:
+	lvl_pending = false
+	xp -= _xp_need()
+	p_lvl += 1
+	state = LVLUP
+	joy_id = -1
+	joy_v = Vector2.ZERO
+	_sfx("mejora")
+	var pool := MINIS.duplicate()
+	pool.shuffle()
+	var buttons: Array = []
+	for i in 3:
+		buttons.append(_button(String(pool[i]["n"]), i == 0, _mini.bind(String(pool[i]["id"]))))
+	_panel("Nivel %d" % p_lvl, "Subiste de nivel. Elige un ajuste rápido.", buttons)
+
+
+func _mini(id: String) -> void:
+	match id:
+		"m:vid":
+			p_max += 10.0
+			p_hp += 10.0
+		"m:dmg":
+			g_dmg *= 1.05
+		"m:rat":
+			g_rate *= 1.05
+		"m:vel":
+			p_speed *= 1.04
+		"m:alc":
+			p_range *= 1.06
+	state = PLAY
+	p_inv = maxf(p_inv, 0.6)
+	center.visible = false
+
+
+## A mitad de oleada pasa algo: un cofre, una falla dorada que huye o un apagón.
+func _event() -> void:
+	match rng.randi() % 3:
+		0:
+			drops.append({"pos": _spawn_point(), "v": 15 + 5 * wave, "c": true, "t": 14.0})
+			banner = "¡Cofre!"
+		1:
+			_add_enemy(0, _spawn_point())
+			var g: Dictionary = enemies[enemies.size() - 1]
+			g["gold"] = true
+			g["life"] = 11.0
+			g["hp"] = 55.0 * (1.0 + 0.28 * _th())
+			g["max"] = g["hp"]
+			g["sp"] = 150.0
+			g["r"] = 13.0
+			g.erase("el")
+			banner = "¡Falla dorada!"
+		2:
+			dark_t = 6.0
+			banner = "Apagón"
+	banner_t = 1.8
+	_sfx("toma")
+
+
+# ───────────────────────── robots, colección y averías con juego ─────────────────────────
+
+func _robot_art(ci: CanvasItem, c: Vector2, col: Color, s: float) -> void:
+	ci.draw_line(c + Vector2(0, -13) * s, c + Vector2(0, -22) * s, C_PAPER, 2.5 * s)
+	ci.draw_circle(c + Vector2(0, -23) * s, 4.0 * s, C_AMBER)
+	ci.draw_rect(Rect2(c + Vector2(-15, 10) * s, Vector2(8, 6) * s), C_INK)
+	ci.draw_rect(Rect2(c + Vector2(7, 10) * s, Vector2(8, 6) * s), C_INK)
+	ci.draw_rect(Rect2(c + Vector2(-13, -13) * s, Vector2(26, 26) * s), col)
+	ci.draw_rect(Rect2(c + Vector2(-9, -8) * s, Vector2(18, 10) * s), C_INK)
+	ci.draw_rect(Rect2(c + Vector2(-6, -5) * s, Vector2(4, 4) * s), C_PAPER)
+	ci.draw_rect(Rect2(c + Vector2(2, -5) * s, Vector2(4, 4) * s), C_PAPER)
+
+
+func _heroes() -> void:
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	for i in HEROES.size():
+		var h: Dictionary = HEROES[i]
+		var open := _threat() >= int(h["need"])
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(151, 150)
+		b.disabled = not open
+		var base := Color(0.2, 0.14, 0.03) if h["id"] == hero else Color(0.02, 0.02, 0.03)
+		b.add_theme_stylebox_override("normal", _flat(base, 14, 0))
+		b.add_theme_stylebox_override("hover", _flat(base.lightened(0.06), 14, 0))
+		b.add_theme_stylebox_override("pressed", _flat(Color(0.2, 0.14, 0.03), 14, 0))
+		b.add_theme_stylebox_override("disabled", _flat(base, 14, 0))
+		b.pressed.connect(_pick_hero.bind(String(h["id"])))
+		var art := Control.new()
+		art.set_anchors_preset(Control.PRESET_FULL_RECT)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.draw.connect(_draw_hero.bind(art, i))
+		b.add_child(art)
+		grid.add_child(b)
+	_panel("Elige tu robot", "Cada uno juega distinto. Se abren al liberar componentes.", [grid, _button("Volver", true, _menu)])
+
+
+func _draw_hero(ci: Control, i: int) -> void:
+	var h: Dictionary = HEROES[i]
+	var open := _threat() >= int(h["need"])
+	_robot_art(ci, Vector2(34, 40), Color(String(h["col"])) if open else Color("44444F"), 1.0)
+	ci.draw_string(font, Vector2(62, 34), String(h["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE if open else Color(1, 1, 1, 0.5))
+	if h["id"] == hero:
+		ci.draw_string(font, Vector2(62, 52), "En uso", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, C_AMBER)
+	var txt := String(h["d"]) if open else "Libera %d componente%s para usarlo." % [int(h["need"]), "" if int(h["need"]) == 1 else "s"]
+	ci.draw_multiline_string(font, Vector2(9, 84), txt, HORIZONTAL_ALIGNMENT_LEFT, ci.size.x - 18.0, 12, 4, Color(1, 1, 1, 0.75 if open else 0.45))
+
+
+func _pick_hero(id: String) -> void:
+	hero = id
+	_save()
+	_sfx("compra")
+	_heroes()
+
+
+func _achievements() -> Array:
+	var seen_j: Dictionary = st.get("j", {})
+	return [
+		["Primera liberación", _threat() >= 1],
+		["Placa a salvo", freed.has("mcu")],
+		["Racha de 25 bajas", int(st.get("combo", 0)) >= 25],
+		["Seis armas a la vez", bool(st.get("six", false))],
+		["Primera evolución", bool(st.get("evo", false))],
+		["Oleada 10 del modo sin fin", best_fin >= 10],
+		["Diez averías reparadas", int(st.get("rep", 0)) >= 10],
+		["Un reto del día superado", int(st.get("dia", 0)) >= 1],
+		["Vencer a los cinco jefes", seen_j.size() >= 5],
+	]
+
+
+func _collection() -> void:
+	var art := Control.new()
+	art.custom_minimum_size = Vector2(312, 412)
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.draw.connect(_draw_collection.bind(art))
+	_panel("Colección y logros", "", [art, _button("Volver", true, _menu)])
+
+
+func _draw_collection(ci: Control) -> void:
+	var seen_w: Dictionary = st.get("w", {})
+	var seen_k: Dictionary = st.get("k", {})
+	ci.draw_string(font, Vector2(0, 14), "Armas usadas: %d de %d" % [seen_w.size(), ARMAS.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.75))
+	var x := 0.0
+	for w in ARMAS.keys():
+		var r := Rect2(Vector2(x, 22), Vector2(35, 35))
+		ci.draw_rect(r, Color("2A2A36"))
+		if seen_w.has(w):
+			_icon(ci, w, r.get_center(), 0.75)
+		else:
+			ci.draw_string(font, r.get_center() + Vector2(-4, 6), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, 0.3))
+		x += 39.5
+	ci.draw_string(font, Vector2(0, 80), "Fallas vistas: %d de %d" % [seen_k.size(), KINDS.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.75))
+	x = 0.0
+	for k in KINDS.size():
+		var c := Vector2(x + 17.0, 106)
+		var col: Color = KINDS[k]["col"]
+		ci.draw_circle(c, 14.0, col if seen_k.has(str(k)) else Color("2A2A36"))
+		if seen_k.has(str(k)):
+			ci.draw_circle(c + Vector2(-4, -1), 2.5, C_INK)
+			ci.draw_circle(c + Vector2(4, -1), 2.5, C_INK)
+		x += 44.0
+	ci.draw_string(font, Vector2(0, 146), "Bajas: %d · mejor racha: %d · averías: %d · sin fin: oleada %d" % [int(st.get("kills", 0)), int(st.get("combo", 0)), int(st.get("rep", 0)), best_fin], HORIZONTAL_ALIGNMENT_LEFT, 312.0, 11, Color(1, 1, 1, 0.7))
+	var y := 176.0
+	for a in _achievements():
+		var done: bool = a[1]
+		ci.draw_rect(Rect2(Vector2(0, y - 12), Vector2(15, 15)), C_OK if done else Color(1, 1, 1, 0.14))
+		if done:
+			ci.draw_polyline(PackedVector2Array([Vector2(3, y - 5), Vector2(6.5, y - 1), Vector2(12, y - 9)]), C_INK, 2.2)
+		ci.draw_string(font, Vector2(24, y), String(a[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE if done else Color(1, 1, 1, 0.55))
+		y += 26.0
+
+
+## Código de colores de las resistencias: negro 0 … blanco 9.
+const BANDS := [Color("101014"), Color("8B4513"), Color("D0342C"), Color("F2852D"), Color("F2D32D"), Color("3FBF4A"), Color("2D6BF2"), Color("9B4DE0"), Color("8A8E96"), Color("F5F5F7")]
+
+
+func _ohms(v: int) -> String:
+	if v >= 1000000:
+		return ("%.1f MΩ" % (v / 1000000.0)).replace(".0", "").replace(".", ",")
+	if v >= 1000:
+		return ("%.1f kΩ" % (v / 1000.0)).replace(".0", "").replace(".", ",")
+	return "%d Ω" % v
+
+
+func _quiz(lead: String) -> void:
+	state = INFO
+	joy_id = -1
+	joy_v = Vector2.ZERO
+	quiz = [rng.randi_range(1, 9), rng.randi_range(0, 9), rng.randi_range(0, 4)]
+	var good := (int(quiz[0]) * 10 + int(quiz[1])) * int(pow(10, int(quiz[2])))
+	var opts: Array = [good, good * 10, (int(quiz[1]) * 10 + int(quiz[0])) * int(pow(10, int(quiz[2])))]
+	if int(opts[2]) == good or int(opts[2]) == 0:
+		opts[2] = maxi(1, good / 10) if good >= 10 else good * 100
+	opts.shuffle()
+	var art := Control.new()
+	art.custom_minimum_size = Vector2(312, 112)
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.draw.connect(_draw_quiz.bind(art))
+	var buttons: Array = [art]
+	for o in opts:
+		var b := _button(_ohms(int(o)), false, _quiz_answer.bind(int(o) == good))
+		b.custom_minimum_size.y = 44
+		buttons.append(b)
+	buttons.append(_button("Dejarlo para después", false, _quiz_close))
+	_panel("¿De cuánto es?", (lead + "\n\n" if lead != "" else "") + "Las dos primeras bandas son las cifras; la tercera, cuántos ceros se añaden.", buttons)
+
+
+func _draw_quiz(ci: Control) -> void:
+	ci.draw_line(Vector2(20, 30), Vector2(292, 30), Color("B8B8C0"), 4.0)
+	ci.draw_rect(Rect2(Vector2(76, 8), Vector2(160, 44)), Color("D9B98A"))
+	for j in 3:
+		var band: Color = BANDS[int(quiz[j])]
+		ci.draw_rect(Rect2(Vector2(98 + j * 34, 8), Vector2(16, 44)), band)
+		ci.draw_rect(Rect2(Vector2(98 + j * 34, 8), Vector2(16, 44)), Color(1, 1, 1, 0.35), false, 1.0)
+	ci.draw_rect(Rect2(Vector2(206, 8), Vector2(12, 44)), C_PAD)
+	for j in 10:
+		var sw: Color = BANDS[j]
+		ci.draw_rect(Rect2(Vector2(j * 31.2 + 2, 70), Vector2(27, 16)), sw)
+		ci.draw_rect(Rect2(Vector2(j * 31.2 + 2, 70), Vector2(27, 16)), Color(1, 1, 1, 0.3), false, 1.0)
+		ci.draw_string(font, Vector2(j * 31.2 + 11, 104), str(j), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.8))
+
+
+func _quiz_answer(ok: bool) -> void:
+	if not ok:
+		_sfx("no")
+		_quiz("No era ese valor. Prueba con esta otra.")
+		return
+	for i in tasks.size():
+		if String(SITES[int(tasks[i]["s"])]["t"]) == "quiz":
+			_task_done(i)
+			break
+	_quiz_close()
+
+
+func _quiz_close() -> void:
+	quiz_gate = true
+	state = HUB
+	center.visible = false
+
+
+func _task_done(i: int) -> void:
+	var s: Dictionary = SITES[int(tasks[i]["s"])]
+	tasks.remove_at(i)
+	total_chips += 12
+	st["rep"] = int(st.get("rep", 0)) + 1
+	_save()
+	_sfx("listo")
+	_burst(s["pos"], C_OK, 12)
+	_toast("Reparado: +12 fichas. %s" % s["f"])
+
+
 # ───────────────────────── iconos de la tienda ─────────────────────────
 
 ## Dibuja el icono de un arma o de un componente. Todos son propios de Tovel.
@@ -1843,11 +2394,19 @@ func _draw_card(ci: Control, i: int) -> void:
 	var poor: bool = int(o["p"]) > chips and not sold
 	var w := ci.size.x
 	var h := ci.size.y
-	var is_arm := id.contains(":")
+	var is_rare := id.begins_with("r:")
+	var is_arm := id.contains(":") and not is_rare
+	var violet := Color("B06CF2")
 	ci.draw_rect(Rect2(Vector2(8, 8), Vector2(46, 46)), Color("2A2A36"))
-	ci.draw_rect(Rect2(Vector2(8, 8), Vector2(46, 46)), C_AMBER if is_arm else Color(1, 1, 1, 0.25), false, 1.5)
-	_icon(ci, _offer_key(id), Vector2(31, 31), 1.05)
-	ci.draw_string(font, Vector2(62, 25), String(o["c"]), HORIZONTAL_ALIGNMENT_LEFT, w - 66.0, 12, C_AMBER if is_arm else Color(0.75, 0.85, 1))
+	ci.draw_rect(Rect2(Vector2(8, 8), Vector2(46, 46)), violet if is_rare else (C_AMBER if is_arm else Color(1, 1, 1, 0.25)), false, 1.5)
+	if is_rare:
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(31, 11), Vector2(51, 31), Vector2(31, 51), Vector2(11, 31)]), Color(0.69, 0.42, 0.95, 0.3))
+		_icon(ci, String(o["ic"]), Vector2(31, 31), 0.7)
+	else:
+		_icon(ci, _offer_key(id), Vector2(31, 31), 1.05)
+	ci.draw_string(font, Vector2(62, 25), String(o["c"]), HORIZONTAL_ALIGNMENT_LEFT, w - 66.0, 12, violet if is_rare else (C_AMBER if is_arm else Color(0.75, 0.85, 1)))
+	if is_arm:
+		ci.draw_string(font, Vector2(62, 54), String(FAM_N[FAM[_offer_key(id)]]), HORIZONTAL_ALIGNMENT_LEFT, w - 66.0, 10, Color(1, 1, 1, 0.5))
 	if is_arm:
 		var lvl := int(wl.get(_offer_key(id), 0)) + (0 if sold else 1)
 		for k in 3:
@@ -1889,6 +2448,7 @@ func _draw_arms(ci: Control) -> void:
 	var s2 := "Daño ×%.2f · Cadencia ×%.2f · Escudos %d" % [g_dmg, g_rate, p_fuses]
 	ci.draw_string(font, Vector2(0, 82), s1, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.7))
 	ci.draw_string(font, Vector2(0, 98), s2, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.7))
+	ci.draw_string(font, Vector2(0, 114), syn_txt, HORIZONTAL_ALIGNMENT_LEFT, ci.size.x, 11, Color(0.75, 0.85, 1))
 
 
 # ───────────────────────── entrada ─────────────────────────
@@ -1940,7 +2500,7 @@ func _move(dt: float) -> void:
 		return
 	if mv.length() > 0.05:
 		p_face = mv.normalized()
-		p_pos += mv * p_speed * dt
+		p_pos += mv * p_speed * syn_speed * dt
 		p_pos.x = clampf(p_pos.x, world.position.x + 18.0, world.end.x - 18.0)
 		p_pos.y = clampf(p_pos.y, world.position.y + 18.0, world.end.y - 18.0)
 
@@ -1957,7 +2517,7 @@ func _spawn_point() -> Vector2:
 
 
 func _spawn_kind() -> int:
-	var th := _threat()
+	var th := _th()
 	var r := rng.randf()
 	if th >= 3 and r < 0.09:
 		return 6
@@ -1974,11 +2534,13 @@ func _spawn_kind() -> int:
 
 func _add_enemy(k: int, at: Vector2) -> void:
 	var d: Dictionary = KINDS[k]
-	var th := float(_threat())
-	var hp: float = float(d["hp"]) * (1.0 + 0.28 * th) * (1.0 + 0.12 * (wave - 1))
+	var th := float(_th())
+	var hp: float = float(d["hp"]) * (1.0 + 0.28 * th) * (pow(1.2, wave - 1) if mode == "fin" else 1.0 + 0.12 * (wave - 1))
 	var r: float = float(d["r"])
 	if k == 5:
 		hp = float(d["hp"]) * (1.0 + 0.4 * th)
+		if mode == "fin":
+			hp *= pow(1.2, wave - 5)
 		if comp["id"] == "res":
 			hp *= 1.25
 			r = 54.0
@@ -1986,7 +2548,7 @@ func _add_enemy(k: int, at: Vector2) -> void:
 			hp *= 1.5
 	enemies.append({
 		"k": k, "pos": at, "hp": hp, "max": hp,
-		"sp": float(d["sp"]) * (1.0 + 0.05 * th) * rng.randf_range(0.9, 1.1),
+		"sp": float(d["sp"]) * (1.0 + 0.05 * th) * rng.randf_range(0.9, 1.1) * (1.25 if mods.has("fast") else 1.0),
 		"r": r, "hit": 0.0, "cd": 0.0, "ph": rng.randf() * TAU, "t": 1.5, "dash": 0.0, "slow": 0.0,
 		"dv": Vector2.ZERO, "fuse": 0.0,
 	})
@@ -2018,7 +2580,7 @@ func _hurt(dmg: float) -> void:
 		_sfx("escudo")
 		_burst(p_pos, C_AMBER, 14)
 		return
-	p_hp -= dmg * (1.0 + 0.06 * _threat())
+	p_hp -= dmg * (1.0 + 0.06 * _th()) * (1.0 + 0.05 * maxf(0.0, wave - 5.0) if mode == "fin" else 1.0) * (1.1 if rare.has("r:esp") else 1.0)
 	hurt_t = 0.35
 	_sfx("golpe")
 	_burst(p_pos, C_ORANGE, 8)
@@ -2028,11 +2590,11 @@ func _hurt(dmg: float) -> void:
 
 
 func _damage(e: Dictionary, dmg: float) -> void:
-	e["hp"] = float(e["hp"]) - dmg * g_dmg
+	e["hp"] = float(e["hp"]) - dmg * g_dmg * syn_dmg
 	e["hit"] = 0.1
 	if dmg >= 8.0 and nums.size() < 40:
 		var ep: Vector2 = e["pos"]
-		nums.append({"pos": ep + Vector2(rng.randf_range(-8, 8), -float(e["r"]) - 4.0), "v": dmg * g_dmg, "t": 0.6})
+		nums.append({"pos": ep + Vector2(rng.randf_range(-8, 8), -float(e["r"]) - 4.0), "v": dmg * g_dmg * syn_dmg, "t": 0.6})
 
 
 func _nearest(from: Vector2, max_d: float, skip: Array = []) -> Dictionary:
@@ -2052,7 +2614,7 @@ func _weapons(dt: float) -> void:
 	for w in wl.keys():
 		var lvl := int(wl[w])
 		var power := 1.0 + 0.3 * (lvl - 1)
-		wt[w] = float(wt[w]) - dt * g_rate
+		wt[w] = float(wt[w]) - dt * g_rate * syn_rate
 		if float(wt[w]) > 0.0:
 			continue
 		match w:
@@ -2160,6 +2722,15 @@ func _drones() -> Array:
 ## El jefe de cada componente se porta distinto: embiste, dispara en círculo o cría fallas.
 func _boss(e: Dictionary, dt: float, dir: Vector2) -> Vector2:
 	var id: String = comp["id"]
+	if not bool(e.get("ph2", false)) and float(e["hp"]) < float(e["max"]) * 0.5:
+		e["ph2"] = true
+		e["sp"] = float(e["sp"]) * 1.3
+		e["t"] = 0.6
+		banner = "¡Fase 2!"
+		banner_t = 1.6
+		flash = 0.3
+		_sfx("jefe")
+	var ph2 := bool(e.get("ph2", false))
 	if float(e["dash"]) > 0.0:
 		e["dash"] = float(e["dash"]) - dt
 		var dv: Vector2 = e["dv"]
@@ -2169,17 +2740,17 @@ func _boss(e: Dictionary, dt: float, dir: Vector2) -> Vector2:
 	if float(e["t"]) > 0.0:
 		return vel
 	var acts: Array = []
-	if id == "cap" or id == "mcu":
+	if id == "cap" or id == "mcu" or id == "fin" or (ph2 and id == "res"):
 		acts.append("dash")
-	if id == "dio" or id == "mcu":
+	if id == "dio" or id == "mcu" or id == "fin":
 		acts.append("radial")
-	if id == "tra" or id == "mcu":
+	if id == "tra" or id == "mcu" or id == "fin":
 		acts.append("cria")
 	if acts.is_empty():
 		e["t"] = 4.0
 		return vel
 	var act: String = acts[rng.randi() % acts.size()]
-	e["t"] = 2.3 if id == "mcu" else 3.0
+	e["t"] = (2.3 if (id == "mcu" or id == "fin") else 3.0) * (0.6 if ph2 else 1.0)
 	var at: Vector2 = e["pos"]
 	match act:
 		"dash":
@@ -2187,8 +2758,9 @@ func _boss(e: Dictionary, dt: float, dir: Vector2) -> Vector2:
 			e["dv"] = dir
 			fx.append({"k": "aviso", "a": at, "b": at + dir * 300.0, "t": 0.3})
 		"radial":
-			for i in 10:
-				ebul.append({"pos": at, "v": Vector2.from_angle(TAU * i / 10.0 + clock) * 150.0, "t": 4.0, "d": 9.0})
+			var nb := 14 if ph2 else 10
+			for i in nb:
+				ebul.append({"pos": at, "v": Vector2.from_angle(TAU * i / float(nb) + clock) * 150.0, "t": 4.0, "d": 9.0})
 		"cria":
 			for i in 3:
 				warns.append({"pos": at + Vector2.from_angle(rng.randf() * TAU) * 70.0, "t": 0.5, "k": 0})
@@ -2274,7 +2846,7 @@ func _process(dt: float) -> void:
 	else:
 		# oleada
 		wave_t -= dt
-		if wave == WAVES:
+		if _boss_wave():
 			if wave_t < 18.0 and not _boss_alive():
 				_end_wave()
 				return
@@ -2282,8 +2854,8 @@ func _process(dt: float) -> void:
 			_end_wave()
 			return
 		spawn_t -= dt
-		if spawn_t <= 0.0 and (wave == WAVES or wave_t > 1.5) and enemies.size() < 110:
-			spawn_t = maxf(0.34, 0.95 - 0.07 * wave - 0.04 * _threat()) * (2.3 if wave == WAVES else 1.0)
+		if spawn_t <= 0.0 and (_boss_wave() or wave_t > 1.5) and enemies.size() < 110:
+			spawn_t = maxf(0.34 if mode != "fin" else maxf(0.14, 0.34 - 0.012 * wave), 0.95 - 0.07 * minf(wave, 8.0) - 0.04 * _th()) * (2.3 if _boss_wave() else 1.0)
 			for i in 1 + int(wave / 3.0):
 				var k := _spawn_kind()
 				var at := _spawn_point()
@@ -2336,6 +2908,12 @@ func _process(dt: float) -> void:
 		else:
 			var side := Vector2(-dir.y, dir.x) * sin(clock * 2.0 + float(e["ph"])) * 0.45
 			vel = (dir + side) * float(e["sp"])
+		if e.has("gold"):
+			vel = -dir * float(e["sp"])
+			e["life"] = float(e["life"]) - dt
+			if float(e["life"]) <= 0.0:
+				e["gone"] = true
+				e["hp"] = 0.0
 		if float(e["slow"]) > 0.0:
 			e["slow"] = float(e["slow"]) - dt
 			vel *= 0.65
@@ -2347,6 +2925,8 @@ func _process(dt: float) -> void:
 		e["cd"] = maxf(0.0, float(e["cd"]) - dt)
 		if k != 6 and dist < float(e["r"]) + 13.0 and float(e["cd"]) <= 0.0:
 			e["cd"] = 0.5
+			if rare.has("r:esp"):
+				_damage(e, 12.0)
 			_hurt(float(KINDS[k]["dmg"]))
 			if state != PLAY:
 				return
@@ -2356,6 +2936,14 @@ func _process(dt: float) -> void:
 	_hazards(dt, p_pos - was)
 	if state != PLAY:
 		return
+	combo_t -= dt
+	if combo_t <= 0.0:
+		combo = 0
+	dark_t = maxf(0.0, dark_t - dt)
+	if ev_t > 0.0 and not _boss_wave():
+		ev_t -= dt
+		if ev_t <= 0.0:
+			_event()
 
 	# disparos del robot
 	for i in range(bullets.size() - 1, -1, -1):
@@ -2410,8 +2998,16 @@ func _process(dt: float) -> void:
 				_sfx("listo")
 			else:
 				chips += int(d["v"])
-				_sfx("ficha", 0.03)
+				_sfx("listo" if d.has("c") else "ficha", 0.03)
+				if d.has("c"):
+					_burst(dp, C_PAD, 22)
+				if rare.has("r:rec"):
+					p_hp = minf(p_max, p_hp + 0.6 * float(d["v"]))
 			drops.remove_at(i)
+		elif d.has("c"):
+			d["t"] = float(d["t"]) - dt
+			if float(d["t"]) <= 0.0:
+				drops.remove_at(i)
 		elif gap < p_magnet:
 			d["pos"] = dp.move_toward(p_pos, (260.0 + (p_magnet - gap) * 4.0) * dt)
 
@@ -2429,6 +3025,8 @@ func _process(dt: float) -> void:
 		if float(fx[i]["t"]) <= 0.0:
 			fx.remove_at(i)
 
+	if lvl_pending and state == PLAY:
+		_levelup()
 	cam.position = p_pos
 	cam.offset = Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * shake * 22.0
 	bar.max_value = p_max
@@ -2436,10 +3034,10 @@ func _process(dt: float) -> void:
 	lbl_chips.text = "%d fichas" % chips
 	if comp["id"] == "mcu":
 		lbl_top.text = "Acaba con Sobrecarga" if boss_out else "Núcleos limpios: %d de %d" % [_clean_count(), NODES.size()]
-	elif wave == WAVES:
+	elif _boss_wave():
 		lbl_top.text = "%s · acaba con %s" % [comp["n"], comp["jefe"]]
 	else:
-		lbl_top.text = "%s · oleada %d de %d · %d s" % [comp["n"], wave, WAVES, int(ceil(maxf(wave_t, 0.0)))]
+		lbl_top.text = "%s · %s · %d s" % [comp["n"], _wave_txt(), int(ceil(maxf(wave_t, 0.0)))]
 	hud.queue_redraw()
 	queue_redraw()
 
@@ -2457,9 +3055,24 @@ func _boss_alive() -> bool:
 func _kill(index: int) -> void:
 	var e: Dictionary = enemies[index]
 	var k: Dictionary = KINDS[int(e["k"])]
+	if bool(e.get("gone", false)):
+		enemies.remove_at(index)
+		return
 	kills += 1
+	combo += 1
+	combo_t = 2.6
+	st["kills"] = int(st.get("kills", 0)) + 1
+	st["combo"] = maxi(int(st.get("combo", 0)), combo)
+	st_seen("k", int(e["k"]))
+	var val := (25 if e.has("gold") else int(k["val"])) + (2 if combo >= 25 else (1 if combo >= 10 else 0))
+	if mods.has("rich"):
+		val *= 2
+	xp += int(k["val"])
+	if xp >= _xp_need():
+		lvl_pending = true
 	_sfx("baja", 0.04)
 	if int(e["k"]) == 5:
+		st_seen("j", String(comp["id"]))
 		flash = 0.7
 		shake = 0.5
 		for j in 5:
@@ -2472,9 +3085,9 @@ func _kill(index: int) -> void:
 	if bool(e.get("el", false)):
 		drops.append({"pos": e["pos"] + Vector2(14, 0), "v": 0, "h": true})
 	if drops.size() < 220:
-		drops.append({"pos": e["pos"], "v": int(k["val"])})
+		drops.append({"pos": e["pos"], "v": val})
 	else:
-		chips += int(k["val"])
+		chips += val
 	enemies.remove_at(index)
 
 
@@ -2554,6 +3167,12 @@ func _draw() -> void:
 
 	for d in drops:
 		var dp: Vector2 = d["pos"]
+		if d.has("c"):
+			draw_circle(dp, 26.0 + 3.0 * sin(clock * 5.0), Color(1, 0.8, 0.2, 0.18))
+			draw_rect(Rect2(dp + Vector2(-15, -4), Vector2(30, 16)), Color("8A5A1E"))
+			draw_rect(Rect2(dp + Vector2(-16, -12), Vector2(32, 9)), C_PAD)
+			draw_rect(Rect2(dp + Vector2(-3, -6), Vector2(6, 8)), C_INK)
+			continue
 		if d.has("h"):
 			draw_circle(dp, 9.0 + sin(clock * 6.0), Color(0.25, 0.75, 0.5, 0.35))
 			draw_rect(Rect2(dp - Vector2(6, 2), Vector2(12, 4)), C_OK)
@@ -2615,6 +3234,8 @@ func _draw() -> void:
 
 	_draw_extras()
 	_draw_robot()
+	if dark_t > 0.0:
+		draw_arc(p_pos, 1690.0, 0.0, TAU, 72, Color(0, 0, 0, 0.92 * minf(1.0, dark_t)), 3000.0)
 
 
 ## Una caja con volumen: sombra, cara lateral y cara de arriba (desplazada por su altura).
@@ -2758,11 +3379,27 @@ func _draw_sites() -> void:
 	for t in tasks:
 		var s: Dictionary = SITES[int(t["s"])]
 		var at: Vector2 = s["pos"]
+		if String(s["t"]) == "ruta":
+			var pts: Array = s["pts"]
+			var done_n := int(t.get("i", 0))
+			for j in pts.size():
+				var pt: Vector2 = pts[j]
+				draw_circle(pt, 9.0, C_BOARD)
+				if j < done_n:
+					draw_circle(pt, 7.0, Color("C9CED6"))
+				else:
+					draw_arc(pt, 10.0 + (3.0 * absf(sin(clock * 5.0)) if j == done_n else 0.0), 0.0, TAU, 20, C_AMBER if j == done_n else Color(1, 0.71, 0.15, 0.4), 2.5)
+					draw_string(font, pt + Vector2(-4, 5), str(j + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+			continue
+		if String(s["t"]) == "quiz":
+			draw_line(at + Vector2(-26, 0), at + Vector2(26, 0), Color("B8B8C0"), 3.0)
+			draw_rect(Rect2(at + Vector2(-15, -7), Vector2(30, 14)), Color("D9B98A"))
+			draw_string(font, at + Vector2(-4, 5), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, C_INK)
 		# chispas o humo donde está la avería
 		if String(s["t"]) == "soldar":
 			if int(clock * 9.0) % 3 == 0:
 				draw_circle(at + Vector2(rng.randf_range(-8, 8), rng.randf_range(-8, 8)), 2.5, C_AMBER)
-		else:
+		elif String(s["t"]) == "cambiar":
 			for i in 3:
 				var k := fmod(clock * 0.6 + i * 0.33, 1.0)
 				draw_circle(at + Vector2(sin(clock * 2.0 + i) * 5.0, -8.0 - k * 26.0), 4.0 + k * 5.0, Color(0.8, 0.8, 0.8, 0.35 * (1.0 - k)))
@@ -2861,6 +3498,9 @@ func _draw_bug(e: Dictionary) -> void:
 	var r := float(e["r"])
 	var k := int(e["k"])
 	var col: Color = KINDS[k]["col"]
+	if e.has("gold"):
+		col = Color("FFD23F")
+		draw_circle(pos, r + 9.0 + 2.0 * sin(clock * 9.0), Color(1, 0.82, 0.25, 0.25))
 	if float(e["hit"]) > 0.0:
 		col = Color.WHITE
 	var step := sin(clock * 14.0 + float(e["ph"])) * 0.35
@@ -2923,9 +3563,10 @@ func _draw_robot() -> void:
 	draw_line(pos + Vector2(0, -13 + bob), pos + Vector2(0, -23 + bob), C_PAPER, 2.5)
 	draw_circle(pos + Vector2(0, -24 + bob), 8.0 + 2.0 * sin(clock * 7.0), Color(1, 0.71, 0.15, 0.22))
 	draw_circle(pos + Vector2(0, -24 + bob), 4.0, C_AMBER)
-	draw_rect(body, C_ORANGE)
-	draw_rect(Rect2(body.position + Vector2(-3, 7), Vector2(3, 12)), C_ORANGE.darkened(0.25))
-	draw_rect(Rect2(body.position + Vector2(26, 7), Vector2(3, 12)), C_ORANGE.darkened(0.25))
+	var pc := Color(String(_hero()["col"]))
+	draw_rect(body, pc)
+	draw_rect(Rect2(body.position + Vector2(-3, 7), Vector2(3, 12)), pc.darkened(0.25))
+	draw_rect(Rect2(body.position + Vector2(26, 7), Vector2(3, 12)), pc.darkened(0.25))
 	var eye := pos + Vector2(p_face.x * 4.0, -3.0 + bob + p_face.y * 3.0)
 	draw_rect(Rect2(eye - Vector2(9, 5), Vector2(18, 10)), C_INK)
 	draw_rect(Rect2(eye + Vector2(-6, -2), Vector2(4, 4)), C_PAPER)
@@ -2976,6 +3617,9 @@ func _draw_nav() -> void:
 			var sp: Vector2 = s["pos"]
 			var goal := sp
 			var name := String(s["n"])
+			if String(s["t"]) == "ruta":
+				var rp: Array = s["pts"]
+				goal = rp[mini(int(t.get("i", 0)), rp.size() - 1)]
 			if String(s["t"]) == "cambiar" and not carrying:
 				goal = TRAY.get_center()
 				name = "Ir por repuesto"
@@ -3055,6 +3699,19 @@ func _draw_hud() -> void:
 		_draw_nav()
 	if state == PLAY:
 		_draw_abilities()
+	if state == PLAY:
+		# experiencia bajo la vida y racha de bajas
+		hud.draw_rect(Rect2(Vector2(14, 56), Vector2(150, 4)), Color(0, 0, 0, 0.45))
+		hud.draw_rect(Rect2(Vector2(14, 56), Vector2(150.0 * clampf(float(xp) / float(_xp_need()), 0.0, 1.0), 4)), Color(0.55, 0.8, 1))
+		hud.draw_string(font, Vector2(170, 62), "Nv %d" % p_lvl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.75, 0.88, 1))
+		if combo >= 3:
+			var ctxt := "Racha ×%d%s" % [combo, "  +2 fichas" if combo >= 25 else ("  +1 ficha" if combo >= 10 else "")]
+			var cw := font.get_string_size(ctxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+			var cx := (hud.size.x - cw) / 2.0
+			var cy := hud.size.y - 78.0
+			hud.draw_string(font, Vector2(cx + 1.0, cy + 1.0), ctxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0, 0, 0, 0.6))
+			hud.draw_string(font, Vector2(cx, cy), ctxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, C_AMBER if combo >= 10 else Color.WHITE)
+			hud.draw_rect(Rect2(Vector2(cx, cy + 5.0), Vector2(cw * clampf(combo_t / 2.6, 0.0, 1.0), 3)), C_AMBER)
 	if state == PLAY:
 		# armas que llevas, con su nivel
 		var y := 96.0

@@ -312,7 +312,7 @@ h2 span[style*="#C2360F"]{background:linear-gradient(#F2542D,#F2542D) 0 100%/0% 
 <nav aria-label="En producción" style="display: grid; gap: 12px; align-content: start; font: 500 15px/1.2 var(--f)"><b style="font-weight: 700">En producción</b><a href="https://facmit.com">Facmit</a><a href="https://vytra.fit">VYTRAFIT</a><a href="https://radicalapparel.club">RADICAL</a><a href="https://clickshopse.com">Click S&amp;E</a><a href="demos/monitor/">Monitor de facturas</a></nav>
 <nav aria-label="El desarrollador" style="display: grid; gap: 12px; align-content: start; font: 500 15px/1.2 var(--f)"><b style="font-weight: 700">El desarrollador</b><a href="desarrollador/">Perfil</a><a href="https://github.com/AnderssonT-var">GitHub</a><a href="#contacto">Contacto</a></nav>
 </div>
-<p style="margin: 40px 0 0; padding-top: 18px; border-top: 1px solid #D2D2D7; font: 600 14px/1.4 var(--f)">© 2026 Tovel · Desarrollado por A.T.</p>
+<p style="margin: 40px 0 0; padding-top: 18px; border-top: 1px solid #D2D2D7; font: 600 14px/1.4 var(--f)">© <span data-anio>2027</span> Tovel · Desarrollado por A.T.</p>
 </footer>
 
 </div>
@@ -430,5 +430,7 @@ const need=$('need'),wa=$('wa');
 if(need&&wa&&!quieto)need.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[b,wa].forEach(el=>{el.classList.remove('salta');void el.offsetWidth;el.classList.add('salta')})});
 })();
 </script>
+<script>/* Año al día sin tocar nada: cada 1 de enero el pie cambia solo. */
+(function(){var a=new Date().getFullYear();document.querySelectorAll('[data-anio]').forEach(function(e){e.textContent=a})})();</script>
 </body>
 </html>

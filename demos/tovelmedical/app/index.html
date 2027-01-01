@@ -256,10 +256,12 @@
 </main>
 
 <footer class="wrap site-foot">
-    <span>© 2026 TovelMedical</span>
+    <span>© <span data-anio>2027</span> TovelMedical</span>
     <span>Desarrollado por A.T.</span>
 </footer>
     <div id="toasts" class="toasts" role="region" aria-label="Notificaciones"></div>
     <div id="anuncios" class="sr-only" aria-live="polite"></div>
-    </body>
+    <script>/* Año al día sin tocar nada: cada 1 de enero el pie cambia solo. */
+(function(){var a=new Date().getFullYear();document.querySelectorAll('[data-anio]').forEach(function(e){e.textContent=a})})();</script>
+</body>
 </html>

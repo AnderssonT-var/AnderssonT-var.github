@@ -86,3 +86,5 @@ if('IntersectionObserver' in window){
   const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.2});sks.forEach(c=>io2.observe(c));
 }else{$$('.rv').forEach(el=>el.classList.add('in'));sks.forEach(c=>c.classList.add('on'))}
 })();
+/* Año al día sin tocar nada: cada 1 de enero el pie cambia solo. */
+(function(){var a=new Date().getFullYear();document.querySelectorAll('[data-anio]').forEach(function(e){e.textContent=a})})();
